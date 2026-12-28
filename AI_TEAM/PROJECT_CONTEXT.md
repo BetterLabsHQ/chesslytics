@@ -51,6 +51,10 @@ Chesslytics soll Partien direkt von den Schachplattformen abrufen:
 
 Die Plattformen können Partiedaten intern in einem Format wie PGN bereitstellen. Eine solche interne Verarbeitung ist erlaubt und stellt keinen PGN-Dateiupload durch den Nutzer dar.
 
+**Regel für Chess.com während der Entwicklung:** Chess.com bleibt eine geplante Plattform. Die Integration darf bereits vor dem öffentlichen Launch entwickelt und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Sie muss nicht allein wegen des unveröffentlichten Status aus dem Code entfernt oder im Prototyp deaktiviert werden.
+
+Der noch nicht erfolgte Launch ist keine pauschale rechtliche Freigabe für jede API-Nutzung. Vor dem öffentlichen Einsatz müssen die dann geltenden offiziellen Nutzungsbedingungen und API-Vorgaben von Chess.com geprüft werden; insbesondere sind die KI-Beschränkungen in Abschnitt 4.D der Chess.com User Agreement zu berücksichtigen. Falls die Zulässigkeit der konkreten Nutzung unklar bleibt, muss sie vor dem öffentlichen Einsatz schriftlich geklärt werden.
+
 Die tatsächliche Verfügbarkeit, Abrufgrenzen und Nutzungsbedingungen der jeweiligen Plattform-Schnittstellen müssen anhand aktueller offizieller Dokumentation geprüft werden. Es darf nicht vorausgesetzt werden, dass private oder nicht öffentlich verfügbare Partien ohne entsprechende Berechtigung abrufbar sind.
 
 ### 3.2 Schachanalyse
@@ -160,7 +164,7 @@ Der wichtigste Entwicklungsschwerpunkt ist die zuverlässige Partieanalyse.
 
 Priorisierte Themen:
 
-1. Benutzername-basierte Anbindung an Chess.com und Lichess planen und technisch prüfen.
+1. Lichess zuerst integrieren; Chess.com bereits in der Entwicklungsphase vorbereiten und intern testen, mit Prüfung der Plattformvorgaben vor dem öffentlichen Einsatz.
 2. Partien zuverlässig über die Plattform-Schnittstellen abrufen und intern einlesen.
 3. Stockfish zuverlässig integrieren.
 4. Stellungen und Züge korrekt analysieren.
