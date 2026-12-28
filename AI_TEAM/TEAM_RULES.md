@@ -1,6 +1,6 @@
 # Chesslytics – Verbindliche Teamregeln
 
-**Version:** 1.0 · **Stand:** 28.12.2026
+**Version:** 1.1 · **Stand:** 28.12.2026
 
 ## 1. Gemeinsames Ziel
 Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werden. Spieler sollen verstehen, warum ein Zug gut oder schlecht war – nicht nur Zahlen oder Pfeile sehen. Qualität, Nachvollziehbarkeit und technische Zuverlässigkeit haben Vorrang.
@@ -35,6 +35,10 @@ Ausführliche Profile liegen in `AI_TEAM/ROLES/`.
 
 ## 5. GitHub und Dateien
 GitHub ist die zentrale Quelle des Projektstands. Vor Änderungen wird der aktuelle Branch geprüft. Dateien dürfen nicht unkoordiniert parallel bearbeitet oder ohne Grund gelöscht werden. Größere Codeänderungen erfolgen möglichst über Branches und Pull Requests. Änderungen an `main` benötigen die Freigabe des Projektverantwortlichen. Secrets und API-Schlüssel gehören niemals ins öffentliche Repository. Unbekannte Archive/Skripte nicht ungeprüft ausführen.
+- Jeder Agent kennzeichnet seine Commit-Betreffzeile mit `[Claude]`, `[Copilot]`, `[DeepSeek]`, `[Perplexity]` oder `[ChatGPT]`.
+- Der GitHub Actions **Agent Change Watcher** protokolliert Akteur, Commits und geänderte Dateien in der Workflow-Zusammenfassung.
+- Fehlt die Kennzeichnung, wird der Agent als **UNVERIFIED** ausgewiesen. Eine GitHub-Account-Angabe allein beweist nicht, welche KI ein gemeinsames Konto verwendet hat.
+- Der Watcher ist nur lesend; Freigabe, Merge und Rücknahme bleiben menschlich kontrolliert.
 
 ## 6. Entwicklungsprioritäten
 1. Technische Zuverlässigkeit.
