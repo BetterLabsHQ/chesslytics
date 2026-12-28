@@ -24,7 +24,7 @@ Die SHA-256-Prüfsummen der Originaldateien aus dem ZIP:
 |---|---:|---|
 | `index.html` | 11.301 | `b72ed0288290a8b744993e05338b33251248c7ad3542f2b96acf383cb380494a` |
 | `chess.js` | 107.052 | `76c7c34f0e2e9ab076521a5d6fe786a9cce537bb1b6f29d32a9c9970b5b232d2` |
-| `stockfish-18-lite-single.js` | 21.429 | `5243fd9b276cab7dfe3ad1d43ab9ead73568fac76468c61468c614977a210c4a391` |
+| `stockfish-18-lite-single.js` | 21.429 | `5243fd9b276cab7dfe3ad1d43ab9ead73568fac76468c614242977a210c4a391` |
 | `stockfish-18-lite-single.wasm` | 7.295.411 | `a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1` |
 | `Copying.txt` | 35.821 | `0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b` |
 | `chess-js-LICENSE.txt` | 1.315 | `0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186` |
@@ -50,6 +50,6 @@ Der gelieferte Code enthält Chess.com-Importlogik. Diese bleibt bis zur schrift
 5. Klassifikationsgrenzen und Genauigkeitsformel fachlich validieren; nicht als endgültig freigegeben ansehen.
 6. Erst nach Tests in die Chesslytics-Hauptanwendung integrieren.
 
-Die vollständige technische Übergabe steht in [AI_TEAM/PARTIEANALYSE_HANDOVER.md](../../../AI_TEAM/PARTIEANALYSE_HANDOVER.md).
+Die vollständige technische Übergabe steht in [AI_TEAM/PARTIEANALYSE_HANDOVER.md](../../AI_TEAM/PARTIEANALYSE_HANDOVER.md).
 
 **Nicht als produktionsbereit behandeln.** Die technische Übergabe ist noch keine Freigabe zur Veröffentlichung.
