@@ -31,7 +31,7 @@ jobs:
           script: |
             const payload = context.payload;
             const comment = payload.comment;
-            const issueNumber = payload.issue?.number || payload.pull_request?.number || issueNumber;
+            const issueNumber = payload.issue?.number || payload.pull_request?.number || payload.number;
             if (!comment || !comment.body) {
               core.info('No comment body; nothing to do.');
               return;
