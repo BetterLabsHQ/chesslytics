@@ -46,7 +46,7 @@ Chess.com remains a planned platform and may be implemented and internally teste
 | `codes/` | Prototype and application source, when present |
 
 ## Team
-ChatGPT coordinates; Claude is the primary developer; GitHub Copilot supports coding and tests; Perplexity researches and verifies sources; DeepSeek performs independent reviews. Wix is a website platform, not an AI agent. The final website/hosting architecture is not fixed.
+ChatGPT coordinates; Claude is the primary developer; GitHub Copilot supports coding and tests; Perplexity researches and verifies sources; DeepSeek performs independent reviews. Figma is the selected tool for interface design and UI prototypes. Wix/Velo is excluded from the Chesslytics project. The product will be built as a custom-coded web application. Vercel is a possible hosting option, but the final hosting architecture is not fixed.
 
 ## Current status
 Use `AI_TEAM/TASK_BOARD.md` for actual task status. Documentation alone does not prove that a feature is implemented. The prototype ZIP referenced by earlier audit prompts was not found in the inspected `main` tree; its location or upload status still needs checking.
