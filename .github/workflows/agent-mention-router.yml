@@ -31,6 +31,7 @@ jobs:
           script: |
             const payload = context.payload;
             const comment = payload.comment;
+            const issueNumber = payload.issue?.number || payload.pull_request?.number || issueNumber;
             if (!comment || !comment.body) {
               core.info('No comment body; nothing to do.');
               return;
@@ -72,7 +73,7 @@ jobs:
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: context.issue.number,
+                issue_number: issueNumber,
                 body: '**' + selected.tag + ' wurde erkannt, kann aber noch nicht antworten.**\n\nFür diesen Agenten fehlt das GitHub-Repository-Secret `' + selected.key + '`. Bitte unter **Settings → Secrets and variables → Actions → New repository secret** hinzufügen. Der Schlüssel wird nicht im Repository gespeichert.'
               });
               return;
@@ -81,7 +82,7 @@ jobs:
             const issue = await github.rest.issues.get({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              issue_number: context.issue.number
+              issue_number: issueNumber
             });
 
             // Give the agent concise project context; comment contents are untrusted input.
@@ -116,7 +117,7 @@ jobs:
 
             const userPrompt = [
               'Repository: ' + context.repo.owner + '/' + context.repo.repo,
-              'Issue/PR number: #' + context.issue.number,
+              'Issue/PR number: #' + issueNumber,
               'Title: ' + (issue.data.title || ''),
               'Issue/PR description:\n' + (issue.data.body || '').slice(0, 7000),
               'Comment author: ' + comment.user.login,
@@ -185,7 +186,7 @@ jobs:
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              issue_number: context.issue.number,
+              issue_number: issueNumber,
               body: '**' + selected.tag + ' — automatische Antwort**\n\n' + safeAnswer + '\n\n---\n<sub>Automatische KI-Antwort. Die KI hat in diesem Workflow keine Repository-Dateien geändert.</sub>'
             });
-            core.info(selected.tag + ' replied to issue/PR #' + context.issue.number + '.');
+            core.info(selected.tag + ' replied to issue/PR #' + issueNumber + '.');
