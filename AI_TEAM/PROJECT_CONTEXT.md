@@ -3,6 +3,18 @@
 > **Slogan:** Think Deeper. Play Better.  
 > **Zweck dieses Dokuments:** Zentrale, aktuelle Projektgrundlage für alle am Projekt beteiligten KI-Tools und Personen.
 
+## 0. Veröffentlichungsstatus
+
+**Die Chesslytics-Website ist noch nicht öffentlich veröffentlicht.** Das Projekt befindet sich weiterhin in der Entwicklung. Es gibt derzeit keine vom Projektverantwortlichen bestätigte öffentliche Produktions-URL.
+
+Verbindliche Regeln für alle KI-Agenten und Mitwirkenden:
+
+- Preview-, Test- und temporäre Deployment-URLs sind keine offizielle öffentliche Website.
+- Eine nicht erreichbare URL oder eine 404-Antwort vor dem offiziellen Launch ist für sich allein kein Beleg für einen Fehler im Anwendungscode.
+- Die Website darf nicht als öffentlich verfügbar, live oder veröffentlicht bezeichnet werden, solange der Projektverantwortliche den Launch nicht ausdrücklich bestätigt hat.
+- Vor der Veröffentlichung müssen das Produktionsdeployment, die Domain-Konfiguration und die tatsächlichen Anwendungsrouten geprüft werden.
+- Website- und Deployment-Audits müssen den unveröffentlichten Entwicklungsstatus berücksichtigen und dürfen fehlende öffentliche Erreichbarkeit nicht als Release-Fehler einstufen.
+
 ## 1. Projektübersicht
 
 **Chesslytics** ist eine Plattform zur Analyse und Verbesserung des eigenen Schachspiels. Sie soll nicht nur anzeigen, welcher Zug gut oder schlecht war, sondern verständlich erklären, warum eine Entscheidung problematisch oder stark war und wie sich Spieler langfristig verbessern können.
