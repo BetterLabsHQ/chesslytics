@@ -1,0 +1,233 @@
+<b>Status:</b> Preliminary draft — not an approved implementation contract<br /><b>Date:</b> 2026-12-28<br /><b>Inputs:</b> DeepSeek independent prototype review; Perplexity chess/engine research; current GitHub prototype and project decisions.
+
+## 1. Purpose and scope
+
+This document defines a testable technical baseline for Chesslytics game analysis. It consolidates current research and review findings; it does not silently approve unresolved product or architecture choices.
+
+Goals:
+
+- Produce reproducible, engine-backed move evaluations.
+- Normalize scores consistently across White/Black and across game states.
+- Distinguish confirmed implementation facts from hypotheses requiring runtime tests.
+- Keep source-platform imports separate from the shared analysis pipeline.
+- Ensure AI explanations are grounded in Stockfish output and never invent evaluations.
+
+Out of scope:
+
+- User-uploaded PGN files or manual local-file import.
+- Final approval of classification thresholds, accuracy formula, missed-opportunity rules, or engine budgets.
+- Public [Chess.com](http://Chess.com) enablement before its permission/terms gate is resolved.
+
+## 2. Product and architecture constraints
+
+- Lichess and [Chess.com](http://Chess.com) have equal product priority and must be investigated and developed to the same scope and quality standard.
+- Use platform-specific import adapters feeding a shared canonical game schema and platform-neutral analysis pipeline.
+- Do not deactivate either integration merely because the website is not publicly launched.
+- [Chess.com](http://Chess.com) may be developed and internally tested, but written clarification/authorisation is required before public production use if current terms remain ambiguous. Permission is not confirmed.
+- Lichess production use must also meet its documented User-Agent, serial-request, rate-limit, and data-handling requirements.
+- Stockfish is the source of chess evaluations and principal variations. AI may explain engine-backed findings but must not fabricate them.
+- GitHub remains the source of truth for implementation and merged code.
+
+Proposed pipeline:
+
+1. Platform adapter retrieves games by username.
+2. Preserve the raw platform response and retrieval metadata.
+3. Parse/normalize into a canonical game representation.
+4. Validate legality and game metadata; deduplicate and track sync state.
+5. Enqueue validated games for Stockfish analysis.
+6. Store engine results separately from source-platform annotations.
+7. Generate explanations and reports from validated analysis records.
+
+This is the target architecture. The current browser-side prototype is not evidence that the production architecture is complete.
+
+## 3. Stockfish UCI score handling
+
+### 3.1 Score perspective
+
+UCI <code>score cp</code> and <code>score mate</code> are reported from the engine's side-to-move perspective. Normalize every score to one explicit internal perspective before comparing positions.
+
+Recommended internal representation:
+
+- Store the raw UCI score and the side to move.
+- Store a normalized White-perspective score.
+- Derive a mover-perspective score only when needed, using the mover colour explicitly.
+- Keep centipawn and mate scores as distinct typed values; do not coerce mate into an ordinary centipawn value in storage.
+
+For centipawns, if the side to move is Black, invert the sign to obtain White's perspective. If White is to move, retain the sign.
+
+### 3.2 Mate scores
+
+Mate values represent mate distance in moves, not centipawns. Preserve the signed mate value and its original perspective. Normalize the mating side/losing side before mapping it to any probability or classification scale.
+
+For display or a bounded probability transform, map a confirmed forced win/loss to the appropriate positive/negative ceiling only after perspective normalization. Do not treat <code>mate 0</code>, <code>bestmove (none)</code>, or a missing score as an ordinary zero-centipawn evaluation.
+
+### 3.3 Bounds and missing scores
+
+- UCI lowerbound/upperbound scores are bounds, not exact evaluations. Mark them explicitly and exclude them from ordinary exact-score comparisons unless the comparison logic accounts for the bound.
+- Never initialize an absent score to 0 cp and silently accept it as a valid evaluation.
+- If no valid score is received before bestmove/timeout/engine failure, return a typed analysis failure or incomplete result.
+- Record depth, seldepth, nodes, MultiPV index, bound flags, and engine build for each accepted result.
+
+### 3.4 Terminal positions and draws
+
+The chess-rules layer must identify checkmate, stalemate, insufficient material, repetition, and move-count draw conditions. A PGN result header alone is not sufficient to infer the evaluation of every position.
+
+Pass the complete move history to Stockfish using the UCI position command where possible; Stockfish documentation notes that move history is required for correct threefold-repetition detection. The application rules layer remains responsible for complete game-state semantics and platform result metadata.
+
+## 4. Win-probability mapping
+
+The prototype currently uses a Lichess-style logistic transform:
+
+<code>Win%(cp) = 100 / (1 + exp(-0.00368208 × cp))</code>
+
+This is a transparent baseline, not an approved Chesslytics model. It was fitted to a particular population and engine scale and does not directly represent an individual human player's real-world win chance. Stockfish's own WDL model is based on engine-vs-engine data and must not be presented as human win odds.
+
+Requirements:
+
+- Define the score scale and perspective before applying the transform.
+- Clamp or explicitly handle extreme values and mate scores.
+- Version the formula and document its source, calibration population, and limitations.
+- Benchmark it against the bundled Stockfish 18 Lite build and representative human games before approval.
+- Keep engine WDL, platform expected-points models, and Chesslytics Win% as distinct concepts.
+
+## 5. Evaluation loss and move classification
+
+### 5.1 Candidate methods
+
+<b>Method A — consecutive-position comparison:</b> compare the normalized evaluation before and after the played move. This resembles the Lichess-style approach and is relatively inexpensive, but separate searches can introduce evaluation noise.
+
+<b>Method B — best-versus-played from the same pre-move position:</b> compare the engine's best continuation with the played move from the same starting position. This can reduce some cross-search inconsistencies but costs additional engine work. Consider it as a benchmark or targeted second pass, not an assumed requirement.
+
+Both methods must be tested on the same position set before selecting the production method.
+
+### 5.2 Units and thresholds
+
+The current prototype classifies drops at 5, 10, and 20 percentage points of its Win% scale. These values are not currently approved.
+
+Important distinction:
+
+- Lichess publishes thresholds in its own winning-chances/Win% framework; its commonly cited 5/10/15 percentage-point interpretation is not identical to [Chess.com](http://Chess.com)'s model.
+- [Chess.com](http://Chess.com) publishes expected-points classification bands (0.05–0.10 inaccuracy, 0.10–0.20 mistake, at least 0.20 blunder) using a rating-conditioned model. These are not interchangeable with raw Win% percentage-point drops.
+- Do not claim that the prototype's 5/10/20 thresholds reproduce either platform.
+
+Before approval, specify:
+
+- Evaluation unit and player perspective.
+- Classification boundaries and boundary inclusivity.
+- Treatment of forced moves, mate transitions, terminal positions, and bound scores.
+- Whether thresholds vary by rating, game phase, or position context.
+- Formula/model version and calibration dataset.
+
+## 6. Accuracy
+
+The prototype currently computes per-move accuracy using:
+
+<code>Accuracy(drop) = 103.1668 × exp(-0.04354 × drop) − 3.1669</code>
+
+and takes an arithmetic mean over a player's moves.
+
+This is not equivalent to Lichess game accuracy. Lichess documents a more involved method using sliding windows/volatility and a harmonic mean; its public explanation and source implementation should be pinned to a specific revision before any attempt to reproduce it. The public formula and implementation details must be compared carefully, including any uncertainty bonus.
+
+Open design questions:
+
+- Use a transparent Chesslytics-specific metric or reproduce a pinned public method?
+- How should game length, forced moves, position difficulty, and outlier moves affect aggregation?
+- Should the UI show a percentage, a rating-conditioned measure, or a descriptive label?
+- How will the metric be calibrated and versioned?
+
+Do not describe the current arithmetic mean as Lichess accuracy or [Chess.com](http://Chess.com) CAPS2.
+
+## 7. Missed opportunities
+
+A missed opportunity is a product-level concept that needs a precise, testable definition. A candidate definition is: an opponent error creates or preserves a meaningful advantage, but the player fails to choose a move that retains or increases that advantage.
+
+Before implementation, define:
+
+- Which side's opportunity is measured.
+- Minimum advantage/swing and confidence thresholds.
+- Whether the best move must be unique or whether equivalent moves count.
+- How to treat forced moves, tactical sequences, mate threats, and noisy evaluations.
+- Whether a second MultiPV/searchmoves pass is justified for flagged positions.
+
+Do not infer a missed opportunity from a single noisy evaluation swing. Validate the rule against curated positions and complete games.
+
+## 8. Engine configuration and reproducibility
+
+- MultiPV 1 should be the default for best-move strength; higher MultiPV values can weaken the search allocated to the top line.
+- Do not enable MultiPV greater than 1 for every position without evidence. Test targeted candidate-move analysis separately.
+- Compare fixed-depth and fixed-node budgets. A fixed node budget may improve resource-budget comparability but does not guarantee identical outputs across hardware, engine builds, or thread settings.
+- Record engine version/build, NNUE network, depth, seldepth, nodes, threads, hash, MultiPV, search limit, score type, bound flags, and analysis timestamp.
+- Pin the actual bundled engine version. Research about Stockfish 19/current master must not automatically be applied to the prototype's Stockfish 18 Lite build.
+
+## 9. Prototype findings to validate
+
+The current prototype review identified these implementation facts or risks:
+
+| Finding | Current evidence | Required follow-up |
+| --- | --- | --- |
+| UCI initialization may send <code>uci</code> and <code>isready</code> without waiting for <code>uciok</code> | Static code review | Verify handshake sequencing in browser runtime |
+| Missing score can default to 0 cp | Static code review | Treat as incomplete/error; test no-score and timeout paths |
+| Fixed depth 12, single-PV flow | Static code review | Benchmark search quality and runtime |
+| WASM preflight checks HEAD/content type | Static code review | Test real hosting MIME types and HEAD behavior |
+| Draw handling is partial | Static code review | Test agreement draw, repetition, move-count draw, stalemate and insufficient material |
+| API import has limited history and no robust 429 backoff | Static code review | Implement/test pagination, checkpointing, Retry-After and retries |
+| Browser directly fetches both platform APIs | Static code review | Reconcile with DEC-004 server-side proxy target before production |
+| Per-move accuracy uses arithmetic mean | Static code review | Decide and validate aggregation |
+| Engine message handler/timeout cleanup may be fragile | Static review risk | Test cancellation, timeout, overlapping requests and cleanup |
+| <code>chess.js</code> named export/runtime integration | Not conclusively verified | Import the actual module in browser/runtime and inspect exports |
+
+Positive static observations:
+
+- Side-to-move to White-perspective sign normalization appears mechanically correct.
+- Mate sign handling and score-loss sign logic appear consistent on static inspection.
+- The prototype uses textContent rather than innerHTML in reviewed rendering paths.
+- Position replay includes FEN plus move history.
+
+These are static-review observations, not runtime test results.
+
+## 10. Required validation matrix
+
+| ID | Test | Expected result |
+| --- | --- | --- |
+| T-01 | Import <code>chess.js</code> and inspect named exports | Runtime confirms the expected Chess export |
+| T-02 | Parse PGN and inspect verbose history | Legal, complete move sequence and metadata |
+| T-03 | Load worker and WASM over HTTP | Engine initializes and responds |
+| T-04 | UCI handshake | Wait for <code>uciok</code>, then <code>readyok</code> |
+| T-05 | Empty move list / initial position | Valid position command and result |
+| T-06 | WASM MIME and HEAD variations | No false deployment rejection |
+| T-07 | No score before bestmove / timeout | Typed incomplete/error result, never 0 cp |
+| T-08 | Promotion and bestmove formatting | Legal move parsing and matching |
+| T-09 | Checkmate and mate-in-N | Correct signed mate semantics |
+| T-10 | Stalemate and insufficient material | Correct terminal draw state |
+| T-11 | Threefold repetition with full history | Correct repetition handling |
+| T-12 | Agreement draw / 50-move rule | Correct rules-layer result |
+| T-13 | HTTP 429 and Retry-After | Controlled backoff; no request storm |
+| T-14 | Cancellation and engine timeout | Handler cleanup and recoverable state |
+| T-15 | Equal best moves / forced move / quiet blunder | Stable classification and no false missed opportunity |
+| T-16 | Curated benchmark positions and complete games | Reproducible, documented evaluation outcomes |
+
+No test in this table is claimed to have been run as part of this document.
+
+## 11. Acceptance criteria
+
+The analysis subsystem is not ready for production until:
+
+- Engine initialization, UCI sequencing, module exports, worker/WASM loading, and failure handling pass runtime tests.
+- Score perspective, mate handling, bounds, and terminal states are covered by automated tests.
+- The move-loss method, classification thresholds, accuracy formula, and missed-opportunity definition are explicitly approved and versioned.
+- Benchmark positions and complete games produce reproducible results under a pinned engine configuration.
+- Import adapters for Lichess and [Chess.com](http://Chess.com) meet the same contract and error-handling standards.
+- The production import architecture matches the approved server-side/shared-pipeline design.
+- Platform-specific API and permission gates are satisfied before public enablement.
+
+## 12. Open decisions
+
+1. Select Method A, Method B, or a staged hybrid for move evaluation loss.
+2. Approve a classification scale and thresholds, with explicit units.
+3. Choose and version the game-accuracy model and aggregation method.
+4. Define missed-opportunity criteria and validation set.
+5. Choose fixed-depth, fixed-node, or adaptive search limits after benchmarking.
+6. Decide whether targeted second-pass analysis is needed for flagged moves.
+7. Confirm exact storage and pipeline architecture in implementation design.
+
+<b>Decision status:</b> None of the above open decisions is approved by this draft. This document records a technical proposal and validation requirements only.
