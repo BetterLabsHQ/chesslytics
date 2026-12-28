@@ -57,7 +57,7 @@ The watcher is read-only: it does not edit, approve, merge or revert changes.
 
 Add keys under **Settings → Secrets and variables → Actions → New repository secret**. Never commit API keys to files. Optional model overrides can be configured as Actions variables: `CLAUDE_MODEL`, `OPENAI_MODEL`, `DEEPSEEK_MODEL`, and `PERPLEXITY_MODEL`.
 
-Only repository collaborators with write-level access or higher can trigger provider calls. Bot comments are ignored to prevent loops. The workflow sends the issue/PR title, description, triggering comment, and selected Chesslytics context/rules to the chosen provider. It is comment-only: it does not edit files, commit code, or open pull requests.
+Only comments whose GitHub author association is OWNER, MEMBER, or COLLABORATOR can trigger provider calls; comments from public visitors are ignored. Bot comments are ignored to prevent loops. The workflow sends the issue/PR title, description, triggering comment, and selected Chesslytics context/rules to the chosen provider. It is comment-only: it does not edit files, commit code, or open pull requests.
 
 **API billing is separate from ChatGPT/Claude website subscriptions.** A provider API key may incur usage charges. A missing key produces a setup note instead of an API call.
 
