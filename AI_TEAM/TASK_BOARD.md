@@ -6,7 +6,9 @@
 
 ## Aktueller Fokus
 
-**Priorität 1: Eine zuverlässige Partieanalyse auf Basis von Chess.com- und Lichess-Partien aufbauen.**
+**Aktueller nächster Schritt: CH-013/CH-014 – den vorhandenen Analyse-Prototyp technisch untersuchen. Claude hat CH-013 begonnen, kann die Arbeit aktuell aber wegen seines Nutzungslimits nicht abschließen. DeepSeek übernimmt mit CH-014 eine unabhängige Prüfung.**
+
+**Priorität 1: Eine zuverlässige Partieanalyse auf Basis von Lichess (zuerst) und – nach schriftlicher Klärung – Chess.com aufbauen.**
 
 Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Upload oder manueller Import von PGN-Dateien ist nicht vorgesehen. PGN darf intern verarbeitet werden, falls die Plattformdaten in diesem Format bereitgestellt werden.
 
@@ -25,7 +27,13 @@ Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Up
 | CH-009 | Hoch | Zugklassifikationen anhand der freigegebenen Chesslytics-Spezifikation umsetzen. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-010 | Mittel | Kritische Züge und verpasste Chancen verständlich und engine-basiert erklären. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-011 | Mittel | Tests für Partien, Sonderfälle, Importfehler und Analyseergebnisse erstellen. | Claude | Copilot, DeepSeek | Offen |
-| CH-012 | Mittel | Technische Entscheidungen und bestätigte Architektur im DECISIONS-Dokument festhalten. | ChatGPT | Claude, Perplexity | Offen |
+| CH-012 | Mittel | Technische Entscheidungen und bestätigte Architektur im DECISIONS-Dokument festhalten. | ChatGPT | Claude, Perplexity | In Bearbeitung |
+| CH-013 | Hoch | Vorhandenen ZIP-Prototyp statisch untersuchen und Ist-Zustand von Projektstruktur, Import, Stockfish, Analyse und Klassifikationen dokumentieren. Keine Codeänderungen. | Claude | ChatGPT, DeepSeek | In Bearbeitung (durch Nutzungslimit unterbrochen) |
+| CH-014 | Hoch | Unabhängiges technisches Audit des ZIP-Prototyps: Import, Datenmodell, Stockfish/UCI, Analysequalität, Sicherheit, Lizenz und Architektur-Fit prüfen. Keine Codeänderungen. | DeepSeek | ChatGPT, Claude (Übergabe) | Offen |
+
+## Aktueller Arbeitsauftrag
+
+Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Der ergänzende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md`](PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md). DeepSeek erstellt einen unabhängigen Bericht unter `AI_TEAM/DEEPSEEK_REVIEW_CH-014.md`. Beide Aufgaben sind reine Bestandsaufnahme/Review; bestehender Anwendungscode darf nicht verändert werden.
 
 ## Regeln zur Aufgabenbearbeitung
 
