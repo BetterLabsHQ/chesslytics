@@ -28,15 +28,17 @@ Nicht vorgesehen:
 
 PGN darf intern verarbeitet werden, wenn eine Plattform die Partiedaten in diesem Format bereitstellt.
 
-### DEC-002 – Lichess zuerst, Chess.com erst nach Freigabe
+### DEC-002 – Lichess zuerst; Chess.com-Entwicklung vor dem öffentlichen Launch erlaubt
 
-**Status:** Festgelegt für die MVP-Reihenfolge
+**Status:** Festgelegt für MVP-Reihenfolge und Entwicklungsphase
 
-Lichess wird zuerst integriert. Der öffentliche Partienexport ist dokumentiert und kann ohne Nutzer-Login genutzt werden.
+Lichess bleibt die erste vollständig zu integrierende Plattform. Der öffentliche Partienexport ist dokumentiert und kann ohne Nutzer-Login genutzt werden.
 
-Die Chess.com-Integration bleibt blockiert, bis die konkrete Nutzung durch Chesslytics schriftlich mit Chess.com geklärt ist. Die KI-Beschränkungen in Abschnitt 4.D der Chess.com User Agreement dürfen nicht ignoriert werden.
+Chess.com bleibt eine geplante Plattform und darf bereits vor dem öffentlichen Launch entwickelt und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Chess.com muss deshalb weder aus dem Projekt entfernt noch allein wegen des noch nicht erfolgten Launchs im Prototyp deaktiviert werden.
 
-Das ist eine technische Projektentscheidung zur Risikobegrenzung und keine rechtliche Bewertung.
+Die Tatsache, dass Chesslytics noch nicht öffentlich veröffentlicht ist, ist allerdings keine pauschale rechtliche Freigabe für jede API-Nutzung. Vor dem öffentlichen Launch bzw. bevor Chess.com-Nutzung für öffentliche Nutzer aktiviert wird, müssen die dann geltenden Chess.com-Nutzungsbedingungen und API-Vorgaben geprüft werden. Insbesondere sind die KI-Beschränkungen in Abschnitt 4.D der Chess.com User Agreement zu berücksichtigen. Falls die Zulässigkeit der konkreten Nutzung unklar bleibt, ist vor dem öffentlichen Einsatz eine schriftliche Klärung einzuholen.
+
+Diese Regel trennt interne Entwicklung und Tests vom öffentlichen Produktbetrieb. Sie ist keine rechtliche Bewertung.
 
 ## 3. Architektur-Baseline für den MVP
 
@@ -44,7 +46,7 @@ Das ist eine technische Projektentscheidung zur Risikobegrenzung und keine recht
 
 **Status:** Architektur-Baseline
 
-Der Import wird in plattformspezifische Adapter aufgeteilt. Der erste Adapter ist Lichess. Ein späterer Chess.com-Adapter darf die Analysekomponenten nicht von plattformspezifischen API-Antworten abhängig machen.
+Der Import wird in plattformspezifische Adapter aufgeteilt. Lichess ist der erste Integrationsschwerpunkt. Ein Chess.com-Adapter darf bereits während der unveröffentlichten Entwicklungsphase vorbereitet, implementiert und intern getestet werden. Beide Adapter dürfen die Analysekomponenten nicht von plattformspezifischen API-Antworten abhängig machen.
 
 Aufgaben des Import-Layers:
 - Benutzernamen validieren und normalisieren, soweit die Plattformregeln dies erlauben.
@@ -170,7 +172,7 @@ Der Ablauf beschreibt die logische Trennung. Er schreibt keine konkrete Programm
 | Internes Spielformat spezifizieren | Claude, ChatGPT | Datenmodell mit Feldtypen und Normalisierungsregeln |
 | Importgrenze und Fortsetzung entwerfen | Claude | Begrenzter, fortsetzbarer Import |
 | Stockfish-Ausführungsort vergleichen | Claude, Perplexity | Browser/WASM vs. Backend mit Laufzeit- und Hostingvergleich |
-| Chess.com-Nutzung schriftlich klären | Projektverantwortlicher | Schriftliche Rückmeldung bzw. Freigabe vor Implementierung |
+| Chess.com-API- und Nutzungsbedingungen prüfen | Projektverantwortlicher, bei Bedarf mit Perplexity | Aktuelle Vorgaben dokumentieren; offene Fragen vor öffentlichem Einsatz schriftlich klären. Interne Entwicklung und Tests dürfen vorher stattfinden. |
 
 ## 7. Änderungsregel
 
@@ -178,4 +180,4 @@ Der Ablauf beschreibt die logische Trennung. Er schreibt keine konkrete Programm
 
 ---
 
-**Leitprinzip:** Erst einen zuverlässigen und überprüfbaren Lichess-Import mit sauber getrennter Analyse bauen. Weitere Plattformen und konkrete Infrastruktur folgen erst nach technischer bzw. rechtlicher Klärung.
+**Leitprinzip:** Lichess bleibt der erste Integrationsschwerpunkt. Chess.com darf parallel in der unveröffentlichten Entwicklungs- und Testphase vorbereitet und intern getestet werden. Vor dem öffentlichen Einsatz werden die geltenden Plattformvorgaben geprüft und offene Zulässigkeitsfragen geklärt.
