@@ -56,15 +56,10 @@ jobs:
               return;
             }
 
-            // Do not let arbitrary public commenters trigger paid API usage.
-            const permission = await github.rest.repos.getCollaboratorPermissionLevel({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              username: comment.user.login
-            }).catch(() => null);
-            const level = permission?.data?.permission;
-            if (!['admin', 'maintain', 'write'].includes(level)) {
-              core.info('Comment author does not have write access; mention ignored.');
+            // Only trusted repository members may trigger provider API usage.
+            const allowedAssociations = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+            if (!allowedAssociations.includes(comment.author_association)) {
+              core.info('Comment author is not an owner/member/collaborator; mention ignored.');
               return;
             }
 
