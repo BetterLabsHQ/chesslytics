@@ -24,14 +24,22 @@ Chesslytics soll:
 
 ## 3. Geplante Kernfunktionen
 
-### 3.1 Partieimport
+### 3.1 Partieimport über Benutzernamen
 
-- Partien von Chess.com importieren.
-- Partien von Lichess importieren.
-- PGN-Dateien hochladen und verarbeiten.
-- Importierte Partien korrekt Spielern, Zügen und Metadaten zuordnen.
+Chesslytics soll Partien direkt von den Schachplattformen abrufen:
 
-Die tatsächliche Verfügbarkeit und die Bedingungen der jeweiligen Plattform-APIs müssen anhand aktueller offizieller Dokumentation geprüft werden.
+- **Chess.com:** Nutzer gibt seinen Chess.com-Benutzernamen ein. Chesslytics ruft die verfügbaren Partien dieses Accounts über die offiziellen bzw. zulässigen Schnittstellen ab.
+- **Lichess:** Nutzer gibt seinen Lichess-Benutzernamen ein. Chesslytics ruft die verfügbaren Partien dieses Accounts über die offiziellen bzw. zulässigen Schnittstellen ab.
+
+**Ausdrückliche Produktentscheidung:**
+- Kein Upload von PGN-Dateien durch Nutzer.
+- Kein manueller PGN-Dateiimport.
+- Der Nutzer soll lediglich die Plattform auswählen und seinen Benutzernamen eingeben müssen.
+- Die Partien sollen anschließend direkt von Chess.com oder Lichess geladen werden.
+
+Die Plattformen können Partiedaten intern in einem Format wie PGN bereitstellen. Eine solche interne Verarbeitung ist erlaubt und stellt keinen PGN-Dateiupload durch den Nutzer dar.
+
+Die tatsächliche Verfügbarkeit, Abrufgrenzen und Nutzungsbedingungen der jeweiligen Plattform-Schnittstellen müssen anhand aktueller offizieller Dokumentation geprüft werden. Es darf nicht vorausgesetzt werden, dass private oder nicht öffentlich verfügbare Partien ohne entsprechende Berechtigung abrufbar sind.
 
 ### 3.2 Schachanalyse
 
@@ -77,7 +85,8 @@ Die konkrete technische Architektur und der aktuelle Technologie-Stack müssen a
 Bis dahin gelten folgende Leitlinien:
 
 - Stockfish soll für die eigentliche Schachbewertung eingesetzt werden.
-- PGN-Verarbeitung muss robust und testbar sein.
+- Die von Chess.com und Lichess abgerufenen Partiedaten müssen intern robust eingelesen, validiert und verarbeitet werden.
+- Ein internes PGN-Parsing ist zulässig, sofern die Plattformen Partien in diesem Format bereitstellen. Ein Nutzer-Upload von PGN-Dateien ist nicht vorgesehen.
 - Frontend, Backend und Analysekomponenten sollen klar getrennte Verantwortlichkeiten haben.
 - Externe APIs müssen gemäß ihrer aktuellen Dokumentation und Nutzungsbedingungen verwendet werden.
 - Fehlerzustände, fehlende Daten und nicht verfügbare Dienste müssen sauber behandelt werden.
@@ -139,12 +148,13 @@ Der wichtigste Entwicklungsschwerpunkt ist die zuverlässige Partieanalyse.
 
 Priorisierte Themen:
 
-1. PGN-Dateien korrekt einlesen und validieren.
-2. Stockfish zuverlässig integrieren.
-3. Stellungen und Züge korrekt analysieren.
-4. Zugklassifikationen konsistent und testbar umsetzen.
-5. Analyseergebnisse verständlich erklären und darstellen.
-6. Erst danach weitere Trainings-, Statistik- und Komfortfunktionen ausbauen.
+1. Benutzername-basierte Anbindung an Chess.com und Lichess planen und technisch prüfen.
+2. Partien zuverlässig über die Plattform-Schnittstellen abrufen und intern einlesen.
+3. Stockfish zuverlässig integrieren.
+4. Stellungen und Züge korrekt analysieren.
+5. Zugklassifikationen konsistent und testbar umsetzen.
+6. Analyseergebnisse verständlich erklären und darstellen.
+7. Erst danach weitere Trainings-, Statistik- und Komfortfunktionen ausbauen.
 
 ## 10. Offene Punkte und ausdrücklich nicht bestätigte Angaben
 
@@ -153,7 +163,8 @@ Die folgenden Punkte müssen im weiteren Projektverlauf geprüft und dokumentier
 - Aktueller Implementierungsstand der einzelnen Kernfunktionen.
 - Verbindlicher Technologie-Stack und Systemarchitektur.
 - Konkrete Hosting- und Datenbanklösung.
-- Aktuelle API- und Importmöglichkeiten von Chess.com und Lichess.
+- Aktuelle API- und Importmöglichkeiten von Chess.com und Lichess, insbesondere Abruf per Benutzername.
+- Umgang mit privaten Partien, Rate Limits und Plattform-Berechtigungen.
 - Verbindliche Definitionen und Grenzwerte aller Zugklassifikationen.
 - Automatisierte Tests und CI/CD-Abläufe.
 - Umfang und Verfügbarkeit der GitHub-Integrationen für die einzelnen KI-Tools.
