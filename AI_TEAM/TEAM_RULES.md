@@ -1,6 +1,6 @@
 # Chesslytics – Verbindliche Teamregeln
 
-**Version:** 1.1 · **Stand:** 28.12.2026
+**Version:** 1.2 · **Stand:** 28.12.2026
 
 ## 1. Gemeinsames Ziel
 Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werden. Spieler sollen verstehen, warum ein Zug gut oder schlecht war – nicht nur Zahlen oder Pfeile sehen. Qualität, Nachvollziehbarkeit und technische Zuverlässigkeit haben Vorrang.
@@ -33,12 +33,46 @@ Ausführliche Profile liegen in `AI_TEAM/ROLES/`.
 - Ergebnisse werden mit konkreten Änderungen und offenen Punkten übergeben.
 - Eine Aufgabe gilt nicht allein aufgrund einer Statusmeldung als erledigt.
 
-## 5. GitHub und Dateien
+## 5. GitHub, Kennzeichnungen und Agent Watcher
 GitHub ist die zentrale Quelle des Projektstands. Vor Änderungen wird der aktuelle Branch geprüft. Dateien dürfen nicht unkoordiniert parallel bearbeitet oder ohne Grund gelöscht werden. Größere Codeänderungen erfolgen möglichst über Branches und Pull Requests. Änderungen an `main` benötigen die Freigabe des Projektverantwortlichen. Secrets und API-Schlüssel gehören niemals ins öffentliche Repository. Unbekannte Archive/Skripte nicht ungeprüft ausführen.
-- Jeder Agent kennzeichnet seine Commit-Betreffzeile mit `[Claude]`, `[Copilot]`, `[DeepSeek]`, `[Perplexity]` oder `[ChatGPT]`.
-- Der GitHub Actions **Agent Change Watcher** protokolliert Akteur, Commits und geänderte Dateien in der Workflow-Zusammenfassung.
-- Fehlt die Kennzeichnung, wird der Agent als **UNVERIFIED** ausgewiesen. Eine GitHub-Account-Angabe allein beweist nicht, welche KI ein gemeinsames Konto verwendet hat.
-- Der Watcher ist nur lesend; Freigabe, Merge und Rücknahme bleiben menschlich kontrolliert.
+
+### 5.1 Verbindliche Kennzeichnung jeder KI
+Jede KI muss ihre Änderungen eindeutig kennzeichnen. Für **jeden Commit** muss der Commit-Betreff (erste Zeile der Commit-Nachricht) mit genau einer der folgenden Kennzeichnungen beginnen:
+
+| KI | Verbindliche Kennzeichnung |
+|---|---|
+| ChatGPT | `[ChatGPT]` |
+| Claude | `[Claude]` |
+| GitHub Copilot | `[GitHub Copilot]` |
+| Perplexity | `[Perplexity]` |
+| DeepSeek | `[DeepSeek]` |
+
+Beispiele:
+- `[Claude] Implement Lichess importer`
+- `[GitHub Copilot] Add importer tests`
+- `[DeepSeek] Review Stockfish integration`
+- `[Perplexity] Verify Lichess API limits`
+- `[ChatGPT] Update project documentation`
+
+Regeln:
+- Die Kennzeichnung steht **am Anfang** der ersten Commit-Zeile, nicht nur im Beschreibungstext.
+- Jeder Commit erhält genau eine Kennzeichnung. Bei mehreren beteiligten KIs werden getrennte Commits erstellt, damit die Urheberschaft nachvollziehbar bleibt.
+- Die KI, die die Änderung tatsächlich vorgenommen hat, kennzeichnet den Commit. Nicht die Person, die den Auftrag erteilt oder den Commit lediglich hochgeladen hat.
+- Pull Requests mit mehreren Commits müssen in jedem Commit die passende Kennzeichnung enthalten.
+- Wix ist eine Plattform und keine KI. Änderungen, die direkt über Wix erfolgen, können mit `[Wix]` gekennzeichnet werden; der Watcher ordnet dies als Plattformänderung und nicht als KI-Agent ein.
+- Fehlt die Kennzeichnung oder ist sie unbekannt, muss der Watcher den Urheber als **UNVERIFIED** melden. Er darf den Agenten nicht anhand des GitHub-Kontos erraten.
+
+### 5.2 Pflichten des Agent Change Watcher
+Der GitHub Actions **Agent Change Watcher** muss:
+- Pushes und Pull Requests überwachen.
+- die Kennzeichnung am Anfang jeder Commit-Betreffzeile auslesen und den passenden Agenten anzeigen;
+- GitHub-Akteur, Commit-Autor, Commit-SHA, Commit-Nachricht und betroffene Dateien protokollieren;
+- Commits ohne gültige Kennzeichnung als **UNVERIFIED** markieren;
+- `[Wix]` als **PLATFORM (Wix)** und nicht als KI-Agent ausweisen;
+- direkte Pushes auf `main` sichtbar hervorheben;
+- eine verständliche Zusammenfassung im GitHub-Actions-Run bereitstellen.
+
+Der Watcher ist nur lesend; Freigabe, Merge und Rücknahme bleiben menschlich kontrolliert. Die Kennzeichnung ist eine nachvollziehbare Selbstangabe im Commit, kein kryptografischer Identitätsnachweis. Ein GitHub-Konto allein beweist nicht, welche KI verwendet wurde.
 
 ## 6. Entwicklungsprioritäten
 1. Technische Zuverlässigkeit.
