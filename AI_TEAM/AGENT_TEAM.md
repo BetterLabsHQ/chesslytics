@@ -21,7 +21,6 @@
 | ChatGPT | Projektkoordination und technische Planung | Anforderungen präzisieren, Aufgaben schneiden, Architekturfragen koordinieren, Reviews zusammenführen und Dokumentation pflegen | Führt keine Tests als ausgeführt auf, wenn sie nicht tatsächlich gelaufen sind |
 | Claude | Lead Developer | Hauptimplementierung, Refactoring, Fehlerbehebung und technische Umsetzung | Muss bestehende Projektentscheidungen beachten und Änderungen über Branch/PR liefern |
 | GitHub Copilot | Coding Assistant und Reviewer | Codevorschläge, Debugging, Testgenerierung und unabhängige Prüfung von PRs | Nicht automatisch mit dem Mention-Router gleichzusetzen; native Copilot-Funktionen separat verwenden |
-| OpenHands | Autonomer Coding-Agent | Klar abgegrenzte Issues bearbeiten, Tests ausführen, Fehler reproduzieren und Änderungen in einem eigenen Branch vorbereiten | Zunächst nur Pilotbetrieb; Änderungen vor Merge vollständig prüfen |
 | OpenCode | Alternative agentische Entwicklungsumgebung | Isolierte Implementierungsaufgaben, Fehleranalyse und Zweitimplementierung | Nicht gleichzeitig mit Claude dieselben Dateien bearbeiten lassen |
 | Aider | Git-orientierter Coding-Assistent | Kleine, gezielte Änderungen, Refactoring und testbegleitete Commits | Nur für eng definierte Aufgaben; Commit-Kennzeichnung und Branch-Regeln einhalten |
 | DeepSeek | Unabhängiger Reviewer | Zweitmeinung zu Architektur, Analyse-Logik, Datenmodell und kritischen Änderungen | Review ist keine Umsetzung; Befunde müssen konkret und reproduzierbar sein |
@@ -36,7 +35,7 @@
 1. **Aufgabe definieren:** ChatGPT oder der Projektverantwortliche beschreibt Ziel, Umfang, Akzeptanzkriterien und betroffene Komponenten.
 2. **Verantwortlichen bestimmen:** Genau ein Agent erhält die Implementierungsverantwortung.
 3. **Recherche bei Bedarf:** Perplexity prüft aktuelle offizielle Dokumentation; Ergebnisse und Quellen werden festgehalten.
-4. **Implementierung:** Claude übernimmt regulär die Hauptentwicklung. OpenHands, OpenCode oder Aider können nach ausdrücklicher Zuweisung abgegrenzte Aufgaben übernehmen.
+4. **Implementierung:** Claude übernimmt regulär die Hauptentwicklung. OpenCode oder Aider können nach ausdrücklicher Zuweisung abgegrenzte Aufgaben übernehmen.
 5. **Selbstprüfung:** Der implementierende Agent führt passende Tests aus und dokumentiert exakte Befehle und Ergebnisse.
 6. **Pull Request:** Änderungen werden in einem separaten Branch bereitgestellt. Der PR nennt geänderte Dateien, Tests, Risiken und offene Punkte.
 7. **Unabhängiges Review:** Copilot prüft den Code; DeepSeek kann bei kritischer Analyse-, Import- oder Sicherheitslogik eine zusätzliche Prüfung durchführen.
@@ -58,7 +57,7 @@
 
 **Ziel ist ein möglichst kostenloser Entwicklungsablauf; kostenlose Software bedeutet jedoch nicht automatisch kostenlose KI-Inferenz.**
 
-- OpenHands, OpenCode und Aider sind Werkzeuge, deren Modellzugriff je nach Konfiguration einen separaten Modellanbieter oder API-Schlüssel benötigen kann.
+- OpenCode und Aider sind Werkzeuge, deren Modellzugriff je nach Konfiguration einen separaten Modellanbieter oder API-Schlüssel benötigen kann.
 - GitHub Copilot und GitHub Actions können Nutzungsgrenzen, Kontingente oder planabhängige Einschränkungen haben.
 - Hosting, Build-Minuten, Speicher und externe APIs können unabhängig von der Agentensoftware Kosten verursachen.
 - Vor der Aktivierung eines Agenten prüfen: benötigter Anbieter, Authentifizierung, Free-Tier-Grenzen, Datenschutz und mögliche Kosten.
@@ -74,20 +73,13 @@
 - Perplexity recherchiert bei Bedarf offizielle Schnittstellen.
 - DeepSeek prüft kritische Änderungen unabhängig.
 
-### Phase 2 – OpenHands als Pilot
-- Ein einzelnes, klar begrenztes Issue auswählen.
-- Eigenen Branch verwenden.
-- Änderungen und Tests vollständig reviewen.
-- Kosten, Berechtigungen und Zuverlässigkeit dokumentieren.
-- Erst nach erfolgreichem Pilot weitere Aufgaben freigeben.
-
-### Phase 3 – OpenCode und Aider gezielt ergänzen
+### Phase 2 – OpenCode und Aider gezielt ergänzen
 - OpenCode für eine isolierte alternative Implementierung oder Fehleranalyse einsetzen.
 - Aider für kleine, präzise Git-Änderungen einsetzen.
 - Nicht mehrere Coding-Agenten gleichzeitig an derselben Aufgabe arbeiten lassen.
 - Nur den Agenten dauerhaft nutzen, dessen Nutzen und Kosten im Pilot nachvollziehbar sind.
 
-### Phase 4 – Automatisierte Qualitätssicherung
+### Phase 3 – Automatisierte Qualitätssicherung
 - GitHub Actions für reproduzierbare Tests, Linting und Builds konfigurieren.
 - CI-Ergebnisse als Pflichtprüfung für relevante Pull Requests erwägen.
 - Stockfish-bezogene Tests mit festen Positionen und erwarteten Engine-Eigenschaften aufbauen.
@@ -120,4 +112,4 @@ Eine Aufgabe ist erst abgeschlossen, wenn:
 
 ---
 
-**Leitlinie:** Claude entwickelt primär, Copilot und DeepSeek prüfen, ChatGPT koordiniert, Perplexity recherchiert. OpenHands, OpenCode und Aider werden schrittweise und nur für klar abgegrenzte Aufgaben eingeführt. GitHub Actions automatisiert Prüfungen; Stockfish analysiert Schachstellungen.
+**Leitlinie:** Claude entwickelt primär, Copilot und DeepSeek prüfen, ChatGPT koordiniert, Perplexity recherchiert. OpenCode und Aider können bei Bedarf für klar abgegrenzte Aufgaben eingesetzt werden. GitHub Actions automatisiert Prüfungen; Stockfish analysiert Schachstellungen.
