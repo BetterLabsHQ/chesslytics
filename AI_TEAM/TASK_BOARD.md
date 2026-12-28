@@ -8,7 +8,7 @@
 
 **Aktueller nächster Schritt: CH-013/CH-014 – den vorhandenen Analyse-Prototyp technisch untersuchen. Claude hat CH-013 begonnen, kann die Arbeit aktuell aber wegen seines Nutzungslimits nicht abschließen. DeepSeek übernimmt mit CH-014 eine unabhängige Prüfung.**
 
-**Priorität 1: Eine zuverlässige Partieanalyse auf Basis von Lichess (zuerst) und – nach schriftlicher Klärung – Chess.com aufbauen.**
+**Priorität 1: Eine zuverlässige, plattformneutrale Partieanalyse aufbauen und Lichess sowie Chess.com als gleichwertige Importziele mit demselben Umfang und Qualitätsstandard integrieren. Die öffentliche Freigabe erfolgt je Plattform nach ihren technischen, Zuverlässigkeits- und Permission-Gates.**
 
 Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Upload oder manueller Import von PGN-Dateien ist nicht vorgesehen. PGN darf intern verarbeitet werden, falls die Plattformdaten in diesem Format bereitgestellt werden.
 
@@ -16,12 +16,12 @@ Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Up
 
 | ID | Priorität | Aufgabe | Verantwortlich | Unterstützt durch | Status |
 |---|---|---|---|---|---|
-| CH-001 | Hoch | Offizielle Schnittstellen von Chess.com prüfen: Partien anhand eines Benutzernamens abrufen, verfügbare Daten, Grenzen und Nutzungsbedingungen dokumentieren. | Perplexity | ChatGPT | Offen |
-| CH-002 | Hoch | Offizielle Lichess-Schnittstellen prüfen: Partien anhand eines Benutzernamens abrufen, verfügbare Daten, Grenzen und Nutzungsbedingungen dokumentieren. | Perplexity | ChatGPT | Offen |
+| CH-001 | Hoch | Chess.com-PubAPI und Nutzungsbedingungen prüfen: Benutzername, Monatsarchive, Datenfelder, Cache/Rate Limits und Permission-Anforderungen dokumentieren. | Perplexity | ChatGPT | Offen |
+| CH-002 | Hoch | Lichess-Game-Export prüfen: Benutzername, Stream-Formate, Filter, Datenfelder, Rate Limits und Nutzungsbedingungen dokumentieren. | Perplexity | ChatGPT | Offen |
 | CH-003 | Hoch | Technischen Ablauf für Benutzereingabe, Plattformauswahl, Abruf und Fehlerbehandlung entwerfen. | ChatGPT | Claude, Perplexity | Offen |
 | CH-004 | Hoch | Technische Architektur für die Partieanalyse und Stockfish-Integration festlegen. | ChatGPT | Claude, Perplexity | Offen |
-| CH-005 | Hoch | Import von Chess.com-Partien anhand eines Benutzernamens implementieren. | Claude | Copilot | Offen |
-| CH-006 | Hoch | Import von Lichess-Partien anhand eines Benutzernamens implementieren. | Claude | Copilot | Offen |
+| CH-005 | Hoch | Chess.com-Source-Adapter anhand eines Benutzernamens implementieren und gegen den gemeinsamen Importvertrag testen; öffentliche Freigabe erst nach Permission-Gate. | Claude | Copilot | Offen |
+| CH-006 | Hoch | Lichess-Source-Adapter anhand eines Benutzernamens implementieren und gegen denselben gemeinsamen Importvertrag testen. | Claude | Copilot | Offen |
 | CH-007 | Hoch | Datenmodell und interne Verarbeitung der abgerufenen Partien festlegen und testen. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-008 | Hoch | Stockfish integrieren und reproduzierbare Stellungsbewertungen erzeugen. | Claude | Copilot, DeepSeek | Offen |
 | CH-009 | Hoch | Zugklassifikationen anhand der freigegebenen Chesslytics-Spezifikation umsetzen. | Claude | ChatGPT, DeepSeek | Offen |
@@ -33,7 +33,7 @@ Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Up
 
 ## Aktueller Arbeitsauftrag
 
-Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Der ergänzende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md`](PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md). DeepSeek erstellt einen unabhängigen Bericht unter `AI_TEAM/DEEPSEEK_REVIEW_CH-014.md`. Beide Aufgaben sind reine Bestandsaufnahme/Review; bestehender Anwendungscode darf nicht verändert werden.
+Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Der bestehende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md`](PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md) und betrifft das unabhängige Prototyp-Review. Der zusätzlich vorliegende Vergleich der Importplattformen wird separat als Plattform-Audit dokumentiert. **Hinweis zur Aufgaben-ID:** Die Bezeichnung CH-014 wurde in der bisherigen Prompt-/Projektkommunikation auch für den Plattformvergleich verwendet; das aktuelle Repository-Board weist CH-014 jedoch dem Prototyp-Review zu. Diese ID-Zuordnung muss vor einer Statusänderung geklärt werden. Beide Reviews bleiben read-only; Anwendungscode darf dadurch nicht verändert werden.
 
 ## Regeln zur Aufgabenbearbeitung
 

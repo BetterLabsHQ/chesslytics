@@ -51,9 +51,11 @@ Chesslytics soll Partien direkt von den Schachplattformen abrufen:
 
 Die Plattformen können Partiedaten intern in einem Format wie PGN bereitstellen. Eine solche interne Verarbeitung ist erlaubt und stellt keinen PGN-Dateiupload durch den Nutzer dar.
 
-**Regel für Chess.com während der Entwicklung:** Chess.com bleibt eine geplante Plattform. Die Integration darf bereits vor dem öffentlichen Launch entwickelt und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Sie muss nicht allein wegen des unveröffentlichten Status aus dem Code entfernt oder im Prototyp deaktiviert werden.
+**Gleichwertige Plattformziele:** Lichess und Chess.com sind gleichwertige Zielplattformen. Beide Adapter sollen mit demselben Funktionsumfang und Qualitätsstandard untersucht, entwickelt und getestet werden. Sie übergeben Daten an ein gemeinsames internes Spielformat und dieselbe plattformneutrale Analysepipeline. Die Entwicklung soll parallel erfolgen, soweit praktisch möglich.
 
-Der noch nicht erfolgte Launch ist keine pauschale rechtliche Freigabe für jede API-Nutzung. Vor dem öffentlichen Einsatz müssen die dann geltenden offiziellen Nutzungsbedingungen und API-Vorgaben von Chess.com geprüft werden; insbesondere sind die KI-Beschränkungen in Abschnitt 4.D der Chess.com User Agreement zu berücksichtigen. Falls die Zulässigkeit der konkreten Nutzung unklar bleibt, muss sie vor dem öffentlichen Einsatz schriftlich geklärt werden.
+**Produktionsfreigabe:** Die Reihenfolge der öffentlichen Aktivierung wird getrennt von der Produktpriorität anhand der technischen Reife, Zuverlässigkeit, API-Vorgaben, Datenschutz- und Permission-Gates je Plattform bestimmt. Eine Plattform, die ihre Freigabebedingungen früher erfüllt, darf zuerst live gehen; daraus folgt keine dauerhafte Priorität.
+
+Chess.com darf bereits vor dem öffentlichen Launch entwickelt und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Der unveröffentlichte Status ist keine pauschale rechtliche Freigabe. Vor öffentlichem Produktionseinsatz müssen die dann geltenden Nutzungsbedingungen und API-Vorgaben geprüft werden; falls die Zulässigkeit der geplanten kommerziellen Engine-/KI-Analyse unklar bleibt, ist eine schriftliche Klärung/Autorisierung einzuholen. Eine solche Erlaubnis ist derzeit nicht bestätigt.
 
 Die tatsächliche Verfügbarkeit, Abrufgrenzen und Nutzungsbedingungen der jeweiligen Plattform-Schnittstellen müssen anhand aktueller offizieller Dokumentation geprüft werden. Es darf nicht vorausgesetzt werden, dass private oder nicht öffentlich verfügbare Partien ohne entsprechende Berechtigung abrufbar sind.
 
@@ -120,9 +122,9 @@ Die Rollen sind folgendermaßen verteilt:
 | GitHub Copilot | Unterstützung beim Programmieren, Debugging und Testen |
 | Perplexity | Recherche, Dokumentation und Quellenprüfung |
 | DeepSeek | Unabhängiges Code-Review und technische Zweitmeinung |
-| Wix | Website-Plattform, Hosting und Integrationsumgebung; keine KI im engeren Sinne |
+| Wix | Für Chesslytics ausgeschlossen; nicht als Website- oder Anwendungsplattform verwenden |
 
-Die Rollenbeschreibungen und gemeinsamen Regeln liegen im Repository im Bereich `KI zusammenarbeit/`. Bei Abweichungen gilt die zuletzt ausdrücklich freigegebene Projektentscheidung.
+Die Rollenbeschreibungen und gemeinsamen Regeln liegen im Repository im Bereich `AI_TEAM/`. Bei Abweichungen gilt die zuletzt ausdrücklich freigegebene Projektentscheidung.
 
 ## 7. Arbeitsablauf
 
@@ -164,7 +166,7 @@ Der wichtigste Entwicklungsschwerpunkt ist die zuverlässige Partieanalyse.
 
 Priorisierte Themen:
 
-1. Lichess zuerst integrieren; Chess.com bereits in der Entwicklungsphase vorbereiten und intern testen, mit Prüfung der Plattformvorgaben vor dem öffentlichen Einsatz.
+1. Lichess und Chess.com als gleichwertige Plattformen parallel integrieren; die öffentliche Freigabe pro Plattform anhand ihrer eigenen technischen, Zuverlässigkeits- und Permission-Gates entscheiden.
 2. Partien zuverlässig über die Plattform-Schnittstellen abrufen und intern einlesen.
 3. Stockfish zuverlässig integrieren.
 4. Stellungen und Züge korrekt analysieren.
