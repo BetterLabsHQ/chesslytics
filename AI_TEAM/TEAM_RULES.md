@@ -10,8 +10,9 @@ Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werde
 - **Kein PGN-Datei-Upload, kein manueller PGN-Import und kein Import lokaler Dateien durch Nutzer.**
 - PGN darf intern verarbeitet werden, wenn eine unterstützte Plattform es als Datenformat liefert.
 - Stockfish liefert Engine-Bewertungen und Varianten. KI darf diese erläutern, aber keine Engine-Ausgaben erfinden.
-- Lichess hat in der MVP-Reihenfolge Vorrang.
-- Chess.com wird für die geplante Analyseverwendung erst nach schriftlicher Klärung integriert.
+- Lichess und Chess.com sind gleichwertige Produkt- und Integrationsziele; beide Adapter werden mit gleichem Umfang und Qualitätsstandard entwickelt und getestet.
+- Die Reihenfolge der öffentlichen Freigabe ist gate-driven und richtet sich nach technischen, Zuverlässigkeits-, API- und Permission-Anforderungen je Plattform.
+- Chess.com darf intern entwickelt und getestet werden; vor der produktiven Nutzung der geplanten Analysefunktion ist bei fortbestehender Unklarheit eine schriftliche Klärung/Autorisierung erforderlich. Eine Erlaubnis gilt nicht als bestätigt.
 - Framework, Datenbank, Hosting und konkrete Architektur gelten nur dann als beschlossen, wenn sie in `DECISIONS.md` freigegeben dokumentiert sind.
 
 ## 3. Rollen
