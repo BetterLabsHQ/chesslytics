@@ -22,7 +22,23 @@ jobs:
           script: |
             const event = context.eventName;
             const payload = context.payload;
-            const agentPattern = /\[(Claude|ChatGPT|Copilot|DeepSeek|Perplexity|Wix)\]/i;
+            // A valid marker must be the first token in the commit subject.
+            const markerPattern = /^\[(ChatGPT|Claude|GitHub Copilot|Perplexity|DeepSeek|Wix)\]\s+/i;
+            const agentNames = {
+              chatgpt: 'ChatGPT',
+              claude: 'Claude',
+              'github copilot': 'GitHub Copilot',
+              perplexity: 'Perplexity',
+              deepseek: 'DeepSeek',
+              wix: 'PLATFORM (Wix)'
+            };
+            function identifyCommit(message) {
+              const subject = (message || '').split('\n')[0];
+              const match = subject.match(markerPattern);
+              if (!match) return 'UNVERIFIED';
+              return agentNames[match[1].toLowerCase()] || 'UNVERIFIED';
+            }
+
             const lines = [
               '# Chesslytics – Agent Change Watcher',
               '',
@@ -46,12 +62,12 @@ jobs:
                 pull_number: pr.number,
                 per_page: 100
               });
-              lines.push('## Commits');
+              lines.push('## Commits and agent attribution');
               for (const c of commits) {
-                const message = c.commit.message.split('\n')[0];
-                const match = message.match(agentPattern);
-                const agent = match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED';
-                lines.push('- **' + agent + '** — ' + (c.author?.login || c.commit.author?.name || 'unknown author') + ' — ' + c.sha.slice(0,7) + ' — ' + message);
+                const subject = c.commit.message.split('\n')[0];
+                lines.push('- **' + identifyCommit(c.commit.message) + '** — ' +
+                  (c.author?.login || c.commit.author?.name || 'unknown author') +
+                  ' — ' + c.sha.slice(0,7) + ' — ' + subject);
               }
               const files = await github.paginate(github.rest.pulls.listFiles, {
                 owner: context.repo.owner,
@@ -63,14 +79,13 @@ jobs:
               lines.push('## Changed files');
               for (const f of files) lines.push('- ' + f.status + ': ' + f.filename + ' (+' + f.additions + '/-' + f.deletions + ')');
             } else {
-              lines.push('## Push commits');
+              lines.push('## Push commits and agent attribution');
               for (const c of (payload.commits || [])) {
-                const message = c.message.split('\n')[0];
-                const match = message.match(agentPattern);
-                lines.push('### ' + (match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED'));
+                const subject = c.message.split('\n')[0];
+                lines.push('### ' + identifyCommit(c.message));
                 lines.push('- **Git author:** ' + (c.author?.username || c.author?.name || 'unknown'));
                 lines.push('- **Commit:** ' + c.id.slice(0,7));
-                lines.push('- **Message:** ' + message);
+                lines.push('- **Subject:** ' + subject);
                 lines.push('- **Files:**');
                 for (const f of [...(c.added || []).map(x => ['added', x]), ...(c.modified || []).map(x => ['modified', x]), ...(c.removed || []).map(x => ['removed', x])]) {
                   lines.push('  - ' + f[0] + ': ' + f[1]);
@@ -84,6 +99,9 @@ jobs:
             }
 
             lines.push('');
-            lines.push('## Attribution rule');
-            lines.push('The agent name is only confirmed when the commit subject includes a marker such as [Claude] or [Copilot]. Otherwise the watcher marks the agent as UNVERIFIED; the GitHub account alone does not prove which AI tool made the change.');
+            lines.push('## Attribution rules');
+            lines.push('A valid marker must appear at the very beginning of the first commit-message line: [ChatGPT], [Claude], [GitHub Copilot], [Perplexity], [DeepSeek] or [Wix].');
+            lines.push('The five AI markers are reported under their agent names. [Wix] is reported as PLATFORM (Wix), not as an AI agent.');
+            lines.push('Missing, misspelled or non-leading markers are reported as UNVERIFIED. The watcher does not guess an agent from the GitHub account.');
+            lines.push('Markers are self-reported metadata, not cryptographic proof of which tool made the change.');
             await core.summary.addRaw(lines.join('\n')).write();
