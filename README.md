@@ -4,6 +4,15 @@
 
 Chesslytics is a chess game-analysis and improvement platform. Its goal is to help players understand their decisions through reliable, engine-backed analysis.
 
+## Current release status
+
+**The Chesslytics website has not been publicly launched yet.** The project is still in development. There is currently no confirmed public production URL.
+
+- Preview, test, or temporary deployment URLs must not be treated as the official public website.
+- An unavailable URL or a 404 response before launch does not by itself prove that the application code is broken.
+- Do not describe the website as publicly available or released until the project owner explicitly confirms the launch.
+- Before a release, verify the production deployment, domain configuration, and the actual application routes.
+
 ## Current priority
 1. Import completed Lichess games by username.
 2. Normalize platform data into one internal game model.
