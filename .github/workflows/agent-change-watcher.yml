@@ -23,21 +23,22 @@ jobs:
             const event = context.eventName;
             const payload = context.payload;
             const agentPattern = /\[(Claude|ChatGPT|Copilot|DeepSeek|Perplexity|Wix)\]/i;
-            const lines = [];
-            lines.push('# Chesslytics – Agent Change Watcher');
-            lines.push('');
-            lines.push(\`- **Event:** \${event}\`);
-            lines.push(\`- **GitHub actor:** \${context.actor}\`);
-            lines.push(\`- **Branch/ref:** \${context.ref}\`);
-            lines.push(\`- **Run:** \${context.serverUrl}/\${context.repo.owner}/\${context.repo.repo}/actions/runs/\${context.runId}\`);
-            lines.push('');
+            const lines = [
+              '# Chesslytics – Agent Change Watcher',
+              '',
+              '- **Event:** ' + event,
+              '- **GitHub actor:** ' + context.actor,
+              '- **Branch/ref:** ' + context.ref,
+              '- **Run:** ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId,
+              ''
+            ];
 
             if (event === 'pull_request') {
               const pr = payload.pull_request;
-              lines.push(\`## Pull request #\${pr.number}: \${pr.title}\`);
-              lines.push(\`- **Opened/updated by:** \${pr.user.login}\`);
-              lines.push(\`- **Source branch:** \${pr.head.ref}\`);
-              lines.push(\`- **Target branch:** \${pr.base.ref}\`);
+              lines.push('## Pull request #' + pr.number + ': ' + pr.title);
+              lines.push('- **Opened/updated by:** ' + pr.user.login);
+              lines.push('- **Source branch:** ' + pr.head.ref);
+              lines.push('- **Target branch:** ' + pr.base.ref);
               lines.push('');
               const commits = await github.paginate(github.rest.pulls.listCommits, {
                 owner: context.repo.owner,
@@ -49,7 +50,8 @@ jobs:
               for (const c of commits) {
                 const message = c.commit.message.split('\n')[0];
                 const match = message.match(agentPattern);
-                lines.push(\`- \${match ? '**Agent marker: ' + match[1] + '**' : '**Agent: UNVERIFIED**'} — \${c.author?.login || c.commit.author?.name || 'unknown author'} — \\\`\${c.sha.slice(0,7)}\\\` — \${message}\`);
+                const agent = match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED';
+                lines.push('- **' + agent + '** — ' + (c.author?.login || c.commit.author?.name || 'unknown author') + ' — ' + c.sha.slice(0,7) + ' — ' + message);
               }
               const files = await github.paginate(github.rest.pulls.listFiles, {
                 owner: context.repo.owner,
@@ -59,19 +61,19 @@ jobs:
               });
               lines.push('');
               lines.push('## Changed files');
-              for (const f of files) lines.push(\`- \${f.status}: \\\`\${f.filename}\\\` (+\${f.additions}/-\${f.deletions})\`);
+              for (const f of files) lines.push('- ' + f.status + ': ' + f.filename + ' (+' + f.additions + '/-' + f.deletions + ')');
             } else {
               lines.push('## Push commits');
               for (const c of (payload.commits || [])) {
                 const message = c.message.split('\n')[0];
                 const match = message.match(agentPattern);
-                lines.push(\`### \${match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED'}\`);
-                lines.push(\`- **Git author:** \${c.author?.username || c.author?.name || 'unknown'}\`);
-                lines.push(\`- **Commit:** \\\`\${c.id.slice(0,7)}\\\`\`);
-                lines.push(\`- **Message:** \${message}\`);
+                lines.push('### ' + (match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED'));
+                lines.push('- **Git author:** ' + (c.author?.username || c.author?.name || 'unknown'));
+                lines.push('- **Commit:** ' + c.id.slice(0,7));
+                lines.push('- **Message:** ' + message);
                 lines.push('- **Files:**');
                 for (const f of [...(c.added || []).map(x => ['added', x]), ...(c.modified || []).map(x => ['modified', x]), ...(c.removed || []).map(x => ['removed', x])]) {
-                  lines.push(\`  - \${f[0]}: \\\`\${f[1]}\\\`\`);
+                  lines.push('  - ' + f[0] + ': ' + f[1]);
                 }
               }
               if (!(payload.commits || []).length) lines.push('- No commit details were included in the push payload.');
