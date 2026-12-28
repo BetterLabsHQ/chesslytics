@@ -26,3 +26,14 @@
 - Leere Duplikat-Platzhalter entfernt.
 - Keine Anwendungslogik und keinen Prototyp-Code verändert.
 - Keine Anwendungstests ausgeführt; die Änderung betrifft ausschließlich Dokumentation und Repository-Struktur.
+
+
+## 2026-12-28 – Dual-track Importstrategie beschlossen
+- Der Projektverantwortliche hat Lichess und Chess.com als gleichwertige Zielplattformen bestätigt.
+- Die frühere Lichess-first-Produktpriorität wurde durch gleichwertige Source-Adapter mit gemeinsamem kanonischem Spielformat und gemeinsamer Analysepipeline ersetzt.
+- Beide Adapter sollen parallel entwickelt und gegen denselben Contract getestet werden.
+- Die öffentliche Produktionsfreigabe bleibt gate-driven und wird pro Plattform anhand von API-Konformität, Zuverlässigkeit, Datenschutz und Permission entschieden.
+- Für Chess.com ist die schriftliche Klärung/Autorisierung der geplanten öffentlichen Analyseverwendung weiterhin offen; sie gilt nicht als erteilt.
+- Der vergleichende Plattform-Audit wurde als Recherchebericht dokumentiert. Seine API- und Rechtsaussagen müssen vor Implementierung/Produktion gegen aktuelle offizielle Quellen geprüft werden.
+- Dokumentationsänderungen werden in einem separaten Branch vorbereitet; keine Anwendungslogik, Engine-Dateien oder Deployment-Einstellungen wurden geändert.
+- Keine Anwendungstests ausgeführt; diese Änderungen betreffen ausschließlich Dokumentation.
