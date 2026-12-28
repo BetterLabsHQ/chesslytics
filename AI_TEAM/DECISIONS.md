@@ -37,17 +37,19 @@ Nicht vorgesehen:
 
 PGN darf intern verarbeitet werden, wenn eine Plattform die Partiedaten in diesem Format bereitstellt.
 
-### DEC-002 – Lichess zuerst; Chess.com-Entwicklung vor dem öffentlichen Launch erlaubt
+### DEC-002 – Gleichwertige Importziele: Lichess und Chess.com
 
-**Status:** Festgelegt für MVP-Reihenfolge und Entwicklungsphase
+**Status:** Festgelegt am 28.12.2026
 
-Lichess bleibt die erste vollständig zu integrierende Plattform. Der öffentliche Partienexport ist dokumentiert und kann ohne Nutzer-Login genutzt werden.
+Lichess und Chess.com sind gleichwertige Zielplattformen von Chesslytics. Beide müssen mit derselben fachlichen Tiefe, demselben Funktionsumfang und denselben Qualitätsanforderungen untersucht, geplant und entwickelt werden. Keine Plattform erhält automatisch eine höhere Produktpriorität.
 
-Chess.com bleibt eine geplante Plattform und darf bereits vor dem öffentlichen Launch entwickelt und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Chess.com muss deshalb weder aus dem Projekt entfernt noch allein wegen des noch nicht erfolgten Launchs im Prototyp deaktiviert werden.
+Beide Plattformen erhalten getrennte Source-Adapter, die in ein gemeinsames internes Spielformat und dieselbe plattformneutrale Analysepipeline übergeben. Die Entwicklung und Contract-Tests beider Adapter sollen parallel erfolgen, soweit dies praktisch möglich ist.
 
-Die Tatsache, dass Chesslytics noch nicht öffentlich veröffentlicht ist, ist allerdings keine pauschale rechtliche Freigabe für jede API-Nutzung. Vor dem öffentlichen Launch bzw. bevor Chess.com-Nutzung für öffentliche Nutzer aktiviert wird, müssen die dann geltenden Chess.com-Nutzungsbedingungen und API-Vorgaben geprüft werden. Insbesondere sind die KI-Beschränkungen in Abschnitt 4.D der Chess.com User Agreement zu berücksichtigen. Falls die Zulässigkeit der konkreten Nutzung unklar bleibt, ist vor dem öffentlichen Einsatz eine schriftliche Klärung einzuholen.
+Die Reihenfolge der öffentlichen Produktionsfreigabe ist von der Produktpriorität getrennt. Sie wird anhand nachgewiesener technischer Reife, Zuverlässigkeit, API-Vorgaben, Datenschutz und Permission-Gates für jede Plattform einzeln festgelegt. Eine aktuell früher erfüllte Freigabebedingung ist keine dauerhafte Plattformpräferenz.
 
-Diese Regel trennt interne Entwicklung und Tests vom öffentlichen Produktbetrieb. Sie ist keine rechtliche Bewertung.
+Chess.com darf vor dem öffentlichen Launch implementiert und in einer nicht öffentlichen Entwicklungs- bzw. Testumgebung intern getestet werden. Der unveröffentlichte Status ist jedoch keine pauschale rechtliche Freigabe. Vor dem Produktionseinsatz für öffentliche Nutzer müssen die dann geltenden Chess.com-Nutzungsbedingungen und API-Vorgaben geprüft werden. Bleibt die Zulässigkeit der geplanten kommerziellen Engine-/KI-Analyse unklar, ist vor der Freigabe eine schriftliche Klärung/Autorisierung einzuholen. Eine solche Erlaubnis ist derzeit nicht bestätigt.
+
+Diese Regel trennt gleichwertige Produktziele, interne Entwicklung und öffentliche Produktionsfreigabe. Sie ist keine rechtliche Bewertung.
 
 ## 3. Architektur-Baseline für den MVP
 
@@ -55,7 +57,7 @@ Diese Regel trennt interne Entwicklung und Tests vom öffentlichen Produktbetrie
 
 **Status:** Architektur-Baseline
 
-Der Import wird in plattformspezifische Adapter aufgeteilt. Lichess ist der erste Integrationsschwerpunkt. Ein Chess.com-Adapter darf bereits während der unveröffentlichten Entwicklungsphase vorbereitet, implementiert und intern getestet werden. Beide Adapter dürfen die Analysekomponenten nicht von plattformspezifischen API-Antworten abhängig machen.
+Der Import wird in plattformspezifische Adapter aufgeteilt. Lichess und Chess.com sind gleichwertige Integrationsziele; beide Adapter sollen mit gleichem Umfang und Qualitätsstandard entwickelt und getestet werden. Beide Adapter übergeben normalisierte Daten an dieselbe plattformneutrale Analysepipeline und dürfen die Analysekomponenten nicht von plattformspezifischen API-Antworten abhängig machen.
 
 Aufgaben des Import-Layers:
 - Benutzernamen validieren und normalisieren, soweit die Plattformregeln dies erlauben.
@@ -67,11 +69,11 @@ Aufgaben des Import-Layers:
 
 **Status:** Architektur-Baseline
 
-Der Lichess-Abruf soll über einen serverseitigen Endpunkt erfolgen, nicht direkt aus dem Browser.
+Die Abrufe beider Plattformen sollen über serverseitige Endpunkte erfolgen, nicht direkt aus dem Browser.
 
 Begründung:
-- Lichess verlangt einen aussagekräftigen User-Agent.
-- Der Server kann Anfragen serialisieren und Rate Limits zentral behandeln.
+- Plattformvorgaben wie User-Agent, plattformspezifische Serialisierung, Rate Limits und Caching können zentral durchgesetzt werden.
+- Der Server kann die unterschiedlichen Request- und Cache-Modelle der beiden APIs kontrolliert behandeln.
 - API-Fehler und Wiederholungsversuche lassen sich kontrolliert handhaben.
 - Die Importlogik bleibt vom Frontend getrennt.
 
@@ -105,8 +107,9 @@ Zeitstempel und Einheiten müssen beim Import normalisiert werden. Insbesondere 
 Der MVP darf nicht voraussetzen, dass eine komplette Account-Historie in einem einzigen Request geladen werden kann.
 
 Vorgaben:
-- Lichess-Anfragen seriell ausführen.
-- Importumfang begrenzen und Fortsetzung ermöglichen.
+- Lichess-Requests entsprechend der aktuellen Dokumentation serialisieren und begrenzen.
+- Chess.com-Requests konservativ seriell ausführen und Cache-Validatoren nutzen.
+- Beide Imports begrenzen und fortsetzbar gestalten.
 - Bei 429 mindestens die dokumentierte Wartezeit beachten und anschließend kontrolliert erneut versuchen.
 - Keine feste maximale API-Durchsatzrate annehmen.
 - Doppelte Partien anhand einer Kombination aus Quellplattform und plattformspezifischer Partie-ID erkennen.
@@ -155,7 +158,7 @@ Folgende Punkte werden nicht ohne technische Prüfung festgelegt:
       |
       v
     Plattformspezifischer Adapter
-      | Lichess (MVP)
+      | Lichess- und Chess.com-Adapter (gleichwertige Ziele)
       v
     Validierung + Normalisierung
       |
@@ -190,4 +193,4 @@ Der Ablauf beschreibt die logische Trennung. Er schreibt keine konkrete Programm
 
 ---
 
-**Leitprinzip:** Lichess bleibt der erste Integrationsschwerpunkt. Chess.com darf parallel in der unveröffentlichten Entwicklungs- und Testphase vorbereitet und intern getestet werden. Vor dem öffentlichen Einsatz werden die geltenden Plattformvorgaben geprüft und offene Zulässigkeitsfragen geklärt.
+**Leitprinzip:** Lichess und Chess.com sind gleichwertige Integrationsziele und werden parallel gegen ein gemeinsames Datenmodell entwickelt und getestet. Die öffentliche Freigabe jeder Plattform richtet sich nach ihren eigenen technischen, Zuverlässigkeits- und Permission-Gates.
