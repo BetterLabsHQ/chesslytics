@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chesslyt – Partie-Analyse</title>
+<style>
+:root{color-scheme:dark;--bg:#151a1c;--card:#20272a;--fg:#e8edea;--dim:#9aa8a2;--acc:#85c7a0}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:460px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+h1{font-size:1.6rem;margin:0 0 12px}
+select,input,button{font:inherit;color:inherit;background:var(--card);border:1px solid #37433f;border-radius:8px;padding:10px;cursor:pointer}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;cursor:text}
+#go{width:100%;margin-top:8px;background:var(--acc);border:0;color:#0e1a13;font-weight:600}
+#list button{display:block;width:100%;margin-top:8px;text-align:left}
+small,#status,footer{color:var(--dim)}
+#board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;container-type:inline-size;margin:8px 0}
+#board div{display:flex;align-items:center;justify-content:center;font-size:9.5cqw;line-height:1;background:#d5dccf;overflow:hidden}
+#board .dk{background:#6c8a79}
+#board .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+#board .b{color:#0b0b0b}
+#board .hl{box-shadow:inset 0 0 0 40px #e6c54f80}
+#bar{height:8px;background:#000;border-radius:4px;overflow:hidden}
+#fill{display:block;height:100%;width:50%;background:#fff}
+#text{min-height:4.4em}
+#moves{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+#moves button{padding:3px 7px;font-size:.9rem}
+#moves .on{border-color:var(--acc)}
+a{color:var(--acc)}
+footer{font-size:.8rem;margin-top:20px}
+#status{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 0;margin:4px 0}
+button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<h1>Analysiere dein Spiel</h1>
+<div class="row">
+  <select id="site" aria-label="Schachseite"><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option></select>
+  <input id="user" placeholder="Benutzername" aria-label="Benutzername" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+</div>
+<button id="go">Partien analysieren</button>
+<p id="status" role="status"></p>
+<div id="list"></div>
+<section id="view" hidden>
+  <p id="summary"></p>
+  <div id="board"></div>
+  <div id="bar" title="Gewinnchance Weiß"><i id="fill"></i></div>
+  <p id="text"></p>
+  <div class="row"><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Vor">▶</button><button id="err" style="flex:1">Nächster Fehler</button></div>
+  <div id="moves"></div>
+</section>
+<footer>Engine: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (Quellcode)</a>, Lizenz: <a href="Copying.txt">GPLv3</a>. Zugregeln: <a href="chess-js-LICENSE.txt">chess.js</a>.</footer>
+
+<script>if(location.protocol==='file:')document.getElementById('status').textContent='Als Datei geöffnet funktioniert die Seite nicht. Bitte lade sie online hoch.'</script>
+<script type="module">
+import {Chess} from './chess.js';
+const $=id=>document.getElementById(id);
+const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+const say=t=>$('status').textContent=t;
+const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const NAMES={'??':'Grober Fehler','?':'Fehler','?!':'Ungenauigkeit'};
+const de=s=>s.replace(/[QRBN]/g,c=>({Q:'D',R:'T',B:'L',N:'S'})[c]);
+const toMove=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
+let fens=[],moves=[],res=[],info=[],pos=0,flip=false,busy=false;
+const lock=on=>{busy=on;document.querySelectorAll('#go,#list button').forEach(b=>b.disabled=on)};
+
+async function get(url,options){
+  const r=await fetch(url,options).catch(()=>null);
+  if(r?.ok)return r;
+  throw new Error(r?.status===404?'Diesen Benutzernamen gibt es dort nicht.':'Der Schachserver antwortet nicht. Versuch es gleich noch einmal.');
+}
+async function lichess(user){
+  const r=await get(`https://lichess.org/api/games/user/${encodeURIComponent(user)}?max=10&pgnInJson=true&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence`,{headers:{Accept:'application/x-ndjson'}});
+  const name=p=>p.user?.name||(p.aiLevel?'Computer':'Anonym');
+  return (await r.text()).split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(g=>g.variant==='standard')
+    .map(g=>({pgn:g.pgn,white:name(g.players.white),black:name(g.players.black),date:g.createdAt}));
+}
+async function chesscom(user){
+  const {archives}=await (await get(`https://api.chess.com/pub/player/${encodeURIComponent(user.toLowerCase())}/games/archives`)).json();
+  const games=[];
+  for(const url of archives.slice(-3).reverse()){
+    const month=await (await get(url)).json();
+    games.push(...month.games.reverse().filter(g=>g.rules==='chess'&&g.pgn));
+    if(games.length>=10)break;
+  }
+  return games.slice(0,10).map(g=>({pgn:g.pgn,white:g.white.username,black:g.black.username,date:g.end_time*1000}));
+}
+
+$('go').onclick=async()=>{
+  const user=$('user').value.trim();
+  if(!user)return say('Gib zuerst einen Benutzernamen ein.');
+  if(busy)return;
+  lock(true);
+  say('Lade Partien …');$('list').replaceChildren();$('view').hidden=true;
+  try{
+    const games=await ($('site').value==='lichess'?lichess:chesscom)(user);
+    say(games.length?'Wähle eine Partie aus.':'Keine normalen Schachpartien gefunden.');
+    for(const g of games){
+      const b=el('button',`${g.white} gegen ${g.black}`);
+      const result=g.pgn.match(/\[Result "([^"]+)"\]/)?.[1]||'';
+      b.append(el('br'),el('small',`${result}, ${new Date(g.date).toLocaleDateString('de-DE')}`));
+      b.onclick=()=>review(g,user);
+      $('list').append(b);
+    }
+  }catch(e){say(e.message)}
+  lock(false);
+};
+$('user').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+
+let engine;
+const ask=(cmds,read,ms)=>new Promise((done,fail)=>{
+  const stop=()=>{clearTimeout(t);fail(new Error('Stockfish antwortet nicht. Tippe die Partie noch einmal an.'))};
+  const t=setTimeout(stop,ms);
+  engine.onerror=stop;
+  engine.onmessage=e=>{const out=read(String(e.data));if(out){clearTimeout(t);done(out)}};
+  cmds.forEach(c=>engine.postMessage(c));
+});
+async function startEngine(){
+  const r=await fetch('stockfish-18-lite-single.wasm',{method:'HEAD'}).catch(()=>null);
+  if(!r?.ok||!r.headers.get('content-type')?.includes('application/wasm'))
+    throw new Error('Stockfish konnte nicht geladen werden: Die .wasm-Datei fehlt oder der Server liefert sie falsch aus.');
+  engine=new Worker('stockfish-18-lite-single.js');
+  await ask(['uci','isready'],line=>line==='readyok',90000);
+}
+const analyse=position=>{
+  let score={t:'cp',v:0};
+  return ask([position,'go depth 12'],line=>{
+    const m=line.match(/score (cp|mate) (-?\d+)/);
+    if(m&&!line.includes('bound'))score={t:m[1],v:+m[2]};
+    return line.startsWith('bestmove')&&{...score,best:line.split(' ')[1]};
+  },60000);
+};
+function whiteWin(fen,r){
+  if(r.draw)return 50;
+  const c=new Chess(fen),white=c.turn()==='w';
+  if(c.isCheckmate())return white?0:100;
+  if(c.isStalemate()||c.isInsufficientMaterial())return 50;
+  let cp=r.t==='mate'?(r.v>0?10000:-10000):r.v;
+  if(!white)cp=-cp;
+  return 100/(1+Math.exp(-0.00368208*cp));
+}
+
+async function review(g,user){
+  if(busy)return;
+  lock(true);$('view').hidden=true;
+  try{
+    const game=new Chess();game.loadPgn(g.pgn);
+    moves=game.history({verbose:true});
+    if(!moves.length)throw new Error('Diese Partie hat keine Züge.');
+    fens=[moves[0].before,...moves.map(m=>m.after)];
+    if(!engine){say('Stockfish wird geladen …');await startEngine()}
+    const uci=moves.map(m=>m.from+m.to+(m.promotion||''));
+    // Nur das Spielobjekt kennt den Verlauf und damit die Zugwiederholung
+    const drawn=game.isDraw()&&g.pgn.includes('[Result "1/2-1/2"]');
+    res=[];
+    for(const [i,fen] of fens.entries()){
+      say(`Stockfish prüft Stellung ${i+1} von ${fens.length} …`);
+      if(drawn&&i===moves.length)res.push({draw:true});
+      else res.push(new Chess(fen).moves().length?await analyse(`position fen ${fens[0]} moves ${uci.slice(0,i).join(' ')}`):{});
+    }
+    const sum={w:{acc:[],'??':0,'?':0,'?!':0},b:{acc:[],'??':0,'?':0,'?!':0}};
+    info=moves.map((m,i)=>{
+      const diff=whiteWin(fens[i],res[i])-whiteWin(fens[i+1],res[i+1]);
+      const best=m.from+m.to+(m.promotion||'')===res[i].best;
+      const drop=best?0:Math.max(0,m.color==='w'?diff:-diff);
+      const mark=drop>=20?'??':drop>=10?'?':drop>=5?'?!':'';
+      sum[m.color].acc.push(Math.min(100,Math.max(0,103.1668*Math.exp(-0.04354*drop)-3.1669)));
+      if(mark)sum[m.color][mark]++;
+      return {best,mark};
+    });
+    const line=(s,n)=>s.acc.length?`${n}: Genauigkeit ${Math.round(s.acc.reduce((a,b)=>a+b)/s.acc.length)} %, grobe Fehler ${s['??']}, Fehler ${s['?']}, Ungenauigkeiten ${s['?!']}`:'';
+    $('summary').replaceChildren(line(sum.w,'Weiß'),el('br'),line(sum.b,'Schwarz'));
+    $('moves').replaceChildren(...moves.map((m,i)=>{
+      const b=el('button',`${i%2?'':i/2+1+'. '}${de(m.san)}${info[i].mark}`);
+      b.onclick=()=>show(i+1);
+      return b;
+    }));
+    const none=!info.some(x=>x.mark);
+    $('err').disabled=none;$('err').textContent=none?'Keine Fehler gefunden':'Nächster Fehler';
+    flip=g.black.toLowerCase()===user.toLowerCase();
+    say(`${g.white} gegen ${g.black}`);
+    $('view').hidden=false;show(0);
+    $('view').scrollIntoView();
+  }catch(e){say(e.message);if(e.message.startsWith('Stockfish')){engine?.terminate();engine=null}}
+  lock(false);
+}
+
+function explain(i){
+  if(i<0)return 'Tippe auf ▶ oder auf „Nächster Fehler“.';
+  const {best,mark}=info[i];
+  if(best)return 'Das war der beste Zug.';
+  if(!mark)return 'Ein guter Zug.';
+  let t=`${NAMES[mark]}. Besser war ${de(new Chess(fens[i]).move(toMove(res[i].best)).san)}.`;
+  const after=res[i+1];
+  if(res[i].t==='mate'&&res[i].v>0)t+=' Hier war ein Matt möglich.';
+  if(after.t==='mate'&&after.v>0)t+=' Jetzt kann die Gegenseite mattsetzen.';
+  else if(after.best){
+    const reply=new Chess(fens[i+1]).move(toMove(after.best));
+    if(reply.captured)t+=` Achtung: Die Gegenseite kann mit ${de(reply.san)} schlagen.`;
+  }
+  if(after.draw)t+=' Dadurch wurde es nur Remis.';
+  return t;
+}
+
+function show(n){
+  pos=Math.max(0,Math.min(n,moves.length));
+  const cells=[];
+  fens[pos].split(' ')[0].split('/').forEach((row,r)=>{
+    let f=0;
+    for(const ch of row){
+      if(ch>='1'&&ch<='8')for(let k=0;k<+ch;k++)cells.push(['',r,f++]);
+      else cells.push([ch,r,f++]);
+    }
+  });
+  if(flip)cells.reverse();
+  const last=moves[pos-1];
+  $('board').replaceChildren(...cells.map(([ch,r,f])=>{
+    const square='abcdefgh'[f]+(8-r);
+    const cls=[(r+f)%2?'dk':'',ch?(ch===ch.toUpperCase()?'w':'b'):'',last&&(square===last.from||square===last.to)?'hl':''].join(' ');
+    return el('div',ch?G[ch.toLowerCase()]+'\uFE0E':'',cls);
+  }));
+  $('fill').style.width=whiteWin(fens[pos],res[pos])+'%';
+  $('text').textContent=(last?`${de(last.san)}: `:'')+explain(pos-1);
+  [...$('moves').children].forEach((b,i)=>b.classList.toggle('on',i===pos-1));
+}
+$('prev').onclick=()=>show(pos-1);
+$('next').onclick=()=>show(pos+1);
+$('err').onclick=()=>{
+  const bad=info.map((x,i)=>x.mark?i+1:0).filter(Boolean);
+  if(bad.length)show(bad.find(n=>n>pos)??bad[0]);
+};
+</script>
+</body>
+</html>
