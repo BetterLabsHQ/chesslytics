@@ -62,7 +62,27 @@ Regeln:
 - Wix ist eine Plattform und keine KI. Änderungen, die direkt über Wix erfolgen, können mit `[Wix]` gekennzeichnet werden; der Watcher ordnet dies als Plattformänderung und nicht als KI-Agent ein.
 - Fehlt die Kennzeichnung oder ist sie unbekannt, muss der Watcher den Urheber als **UNVERIFIED** melden. Er darf den Agenten nicht anhand des GitHub-Kontos erraten.
 
-### 5.2 Pflichten des Agent Change Watcher
+### 5.2 Automatische KI-Erwähnungen in GitHub
+
+Der Workflow `.github/workflows/agent-mention-router.yml` verarbeitet neue Kommentare in Issues und Pull Requests. Bei einer unterstützten Erwähnung leitet er den Kommentar automatisch an den passenden API-Anbieter weiter und veröffentlicht die Antwort als GitHub-Kommentar.
+
+| Erwähnung | Agent |
+|---|---|
+| `@Claude` | Claude |
+| `@ChatGPT` | ChatGPT über die OpenAI-API |
+| `@DeepSeek` | DeepSeek |
+| `@Perplexity` | Perplexity |
+| `@Copilot` | GitHub Copilot über die native GitHub-Copilot-Agent-Funktion |
+
+Voraussetzungen und Grenzen:
+- Für Claude, ChatGPT, DeepSeek und Perplexity muss der jeweilige API-Schlüssel als GitHub-Repository-Secret hinterlegt sein. Website-Abonnements enthalten nicht automatisch API-Guthaben; API-Aufrufe können separat kostenpflichtig sein.
+- Nur Projektmitglieder mit Schreibrechten oder höher dürfen API-Aufrufe auslösen. Bot-Kommentare werden ignoriert.
+- Der Router antwortet derzeit nur in Kommentaren. Er ändert keine Dateien, erstellt keine Commits und öffnet keine Pull Requests.
+- GitHub Copilot wird über die native Copilot-Agent-Funktion gestartet; die Verfügbarkeit hängt von den aktivierten Copilot-Funktionen und dem passenden Plan ab.
+- Wix ist keine KI und erhält keinen KI-API-Aufruf.
+- Die erste erkannte Agenten-Erwähnung im Kommentar wird verarbeitet.
+
+### 5.3 Pflichten des Agent Change Watcher
 Der GitHub Actions **Agent Change Watcher** muss:
 - Pushes und Pull Requests überwachen.
 - die Kennzeichnung am Anfang jeder Commit-Betreffzeile auslesen und den passenden Agenten anzeigen;
