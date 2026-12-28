@@ -504,3 +504,34 @@ Im Repository liegt codes/gamereview/chesslyt-analyse-gefixt.zip. Die Recherche 
 - Keine feste API-Durchsatzrate voraussetzen.
 - Große Importe müssen begrenzt und fortsetzbar sein.
 - Der tatsächliche Prototyp und dessen Engine-Integration müssen vor einer Festlegung des konkreten Technologie-Stacks geprüft werden.
+
+
+---
+
+## R-002 · Vergleichender Plattform-Audit: Lichess und Chess.com
+
+| Feld | Inhalt |
+|---|---|
+| Bearbeitet von | Vergleichender Review-Bericht, vom Projektverantwortlichen zur Dokumentation freigegeben |
+| Stand | 28.12.2026 |
+| Status | Als Research Finding erfasst; offizielle Quellen und aktuelle Vertragslage vor Umsetzung erneut prüfen |
+| Entscheidung | Lichess und Chess.com sind gleichwertige Produktziele; öffentliche Freigabe ist pro Plattform gate-driven |
+
+### Kernergebnis
+
+Der bereitgestellte Vergleich bewertet beide öffentlichen Importpfade als technisch machbar. Die wesentlichen Unterschiede liegen im Exportmodell und in der Klarheit der Nutzungsbedingungen:
+
+- **Lichess:** gestreamter PGN-/NDJSON-Export mit Filtern; der Bericht bewertet die kommerzielle Nutzungsposition als klarer. Engineering-Schwerpunkte sind User-Agent, serielle Requests, Rate Limits, Streaming und Checkpointing.
+- **Chess.com:** PubAPI mit Archivindex und Monatsarchiven; der Bericht beschreibt den technischen Abruf als machbar, weist aber auf mögliche Spannungen zwischen PubAPI-Hinweisen und User Agreement/Developer Agreement zu automatisiertem bzw. KI-bezogenem Zugriff hin. Schriftliche Klärung/Autorisierung bleibt vor dem Produktionseinsatz der geplanten Analyseverwendung erforderlich. Eine Erlaubnis ist nicht bestätigt.
+- **Gemeinsame Architektur:** plattformspezifische Source-Adapter → kanonisches internes Spielformat → gemeinsame, plattformneutrale Stockfish-Analysepipeline.
+- **Freigabereihenfolge:** nach Erfüllung der jeweiligen technischen, Zuverlässigkeits-, Datenschutz- und Permission-Gates. Das ist keine Lichess-first-Produktentscheidung.
+
+### Wichtige Einschränkung
+
+Dieser Eintrag dokumentiert den bereitgestellten Audit-Bericht und stellt weder eine unabhängige rechtliche Prüfung noch eine verbindliche Bestätigung sämtlicher API-Details dar. Rate-Limit-Werte, Cache-Zeiten, Datenfelder, Endpoint-Verhalten und Vertragsauslegung müssen vor der Implementierung anhand aktueller offizieller Quellen verifiziert werden. Keine Rechtsberatung.
+
+Ausführlicher Bericht: `AI_TEAM/REVIEWS/COMPARATIVE-IMPORT-PLATFORM-AUDIT.md`.
+
+### Offener Dokumentationspunkt
+
+Das Repository weist CH-014 derzeit dem unabhängigen Prototyp-Review zu. In der jüngsten Projektkommunikation wurde CH-014 auch für den Plattformvergleich verwendet. Diese Aufgaben-ID-Kollision ist vor einer Statusänderung zu klären; die Reviews dürfen nicht stillschweigend zusammengelegt werden.
