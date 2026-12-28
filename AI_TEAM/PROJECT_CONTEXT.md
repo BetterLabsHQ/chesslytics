@@ -122,9 +122,9 @@ Die Rollen sind folgendermaßen verteilt:
 | GitHub Copilot | Unterstützung beim Programmieren, Debugging und Testen |
 | Perplexity | Recherche, Dokumentation und Quellenprüfung |
 | DeepSeek | Unabhängiges Code-Review und technische Zweitmeinung |
-| Wix | Website-Plattform, Hosting und Integrationsumgebung; keine KI im engeren Sinne |
+| Wix | Für Chesslytics ausgeschlossen; nicht als Website- oder Anwendungsplattform verwenden |
 
-Die Rollenbeschreibungen und gemeinsamen Regeln liegen im Repository im Bereich `KI zusammenarbeit/`. Bei Abweichungen gilt die zuletzt ausdrücklich freigegebene Projektentscheidung.
+Die Rollenbeschreibungen und gemeinsamen Regeln liegen im Repository im Bereich `AI_TEAM/`. Bei Abweichungen gilt die zuletzt ausdrücklich freigegebene Projektentscheidung.
 
 ## 7. Arbeitsablauf
 
