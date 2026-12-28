@@ -14,14 +14,14 @@ Chesslytics is a chess game-analysis and improvement platform. Its goal is to he
 - Before a release, verify the production deployment, domain configuration, and the actual application routes.
 
 ## Current priority
-1. Prioritize the Lichess username-based import.
-2. Prepare and internally test the Chess.com integration during development.
-3. Normalize platform data into one internal game model.
+1. Develop the Lichess and Chess.com username-based source adapters as equal product priorities.
+2. Normalise both platforms into one canonical internal game model and shared analysis pipeline.
+3. Make imports bounded, resumable, observable, and compliant with each platform's request and caching requirements.
 4. Analyse positions and moves with Stockfish.
 5. Apply the approved Chesslytics move classifications consistently.
 6. Explain critical decisions and missed opportunities accurately.
 
-Chess.com remains a planned platform and may be implemented and internally tested in the unreleased development environment. The fact that the website is not public yet is not blanket legal clearance: before enabling Chess.com for public users, check the then-current Chess.com terms and API requirements, including section 4.D of the User Agreement, and obtain written clarification if the intended use remains unclear.
+Both platform adapters should be investigated, implemented, and tested in parallel where practical. The order of public production enablement is a separate, evidence-based decision determined by each platform's permission, API, reliability, privacy, and end-to-end test gates. Lichess currently appears to have a clearer permission position in the supplied research; this is not a permanent platform-priority decision. Chess.com may be developed and internally tested before launch, but written clarification/authorisation is required before production use if the current terms remain ambiguous. Permission has not been confirmed.
 
 ## Product rules
 - Users import games directly from Chess.com or Lichess by entering a username.
