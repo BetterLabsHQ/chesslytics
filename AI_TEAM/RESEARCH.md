@@ -442,3 +442,65 @@ Eigene Fehlermeldungen auf Deutsch anzeigen. Die APIs liefern englische bzw. HTM
 
 **Kurzfassung für Claude:**
 Beide Importe brauchen keine Authentifizierung. Chess.com: `player/{u}` → `games/archives` → Monate **seriell**, Benutzernamen kleinschreiben, ETags nutzen, Schlüssel = Partie-`url`. Lichess: ein NDJSON-Stream `GET /api/games/user/{u}` mit `max`/`since`, **Pflicht-User-Agent**, **eine Anfrage gleichzeitig**, bei `429` ≥ 60 s warten, Schlüssel = `id`. Beide Quellen auf ein internes Modell abbilden, nur beendete Standardpartien analysieren, per `(source, sourceGameId)` deduplizieren. Kein PGN-Upload. Keine Chess.com-Symbole oder -Namen. Velo hat ein hartes 14-s-Limit, deshalb große Importe in Blöcke teilen oder auslagern. Die endgültige Architektur wartet auf die Freigabe in `DECISIONS.md`.
+
+
+---
+
+## 12. Prüfung durch ChatGPT – Korrekturen und technische Einordnung
+
+**Prüfdatum:** 28.12.2026  
+**Prüfstatus:** Ergänzende Prüfung der Recherche; keine Rechtsberatung und keine Live-Freigabe.
+
+### 12.1 Chess.com: KI-Nutzung ist ein Freigabeblocker
+
+Die PubAPI-Dokumentation bzw. das Help Center beschreibt kommerzielle Nutzung unter bestimmten Bedingungen. Daneben enthält die Chess.com User Agreement in Abschnitt 4.D weitreichende Einschränkungen für automatisierte bzw. KI-gestützte Nutzung von Chess.com-Inhalten. Genannt werden unter anderem KI-Modelle, Trainingssysteme, Bildungswerkzeuge, Schachdatenbanken und konkurrierende Angebote.
+
+**Einordnung für Chesslytics:** Ob und in welchem Umfang der geplante Abruf öffentlicher Partien für Engine-Analyse und KI-gestützte Erklärungen zulässig ist, lässt sich aus den Dokumenten nicht sicher abschließend ableiten. Die allgemeinere PubAPI-Erlaubnis darf nicht als automatische Freigabe für sämtliche KI-Funktionen verstanden werden.
+
+**Folge:** Die Chess.com-Integration bleibt gesperrt, bis Chess.com die konkrete Nutzung schriftlich bestätigt oder eine entsprechende Genehmigung erteilt. Bis dahin keine produktive Chess.com-Anbindung und keine Verarbeitung von Chess.com-Partiedaten für Chesslytics. Eine Anfrage sollte den geplanten Ablauf präzise beschreiben: Abruf per Benutzername, Analyse mit Stockfish, Anzeige der Analyse und optionale KI-Erklärungen.  
+Quellen: [Chess.com PubAPI Help Center](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it), [Chess.com User Agreement, Abschnitt 4.D](https://www.chess.com/legal/user-agreement).
+
+### 12.2 Lichess: keine feste Abrufrate voraussetzen
+
+Die allgemeine Lichess-API-Dokumentation verlangt, dass nur eine Anfrage gleichzeitig ausgeführt wird. Nach einer 429-Antwort soll in der Regel mindestens eine Minute gewartet werden; Limits können je nach Endpunkt und Situation variieren.
+
+Die in der Recherche genannten Werte wie 25 Partien pro Sekunde sollten nicht als garantierte oder dauerhaft verfügbare Rate in die Implementierung übernommen werden.
+
+**Folge:** Serielle Abrufe, dynamische Drosselung, respektierte Antwort-Header und Backoff nach 429. Keine parallelen Importrequests für denselben Nutzer.
+
+Quelle: [Lichess API-Dokumentation](https://lichess.org/api).
+
+### 12.3 Lichess User-Agent und Browser
+
+Die Lichess-API verlangt einen aussagekräftigen User-Agent. Das Verhalten beim Setzen dieses Headers aus Browser-JavaScript ist nicht in allen Browsern identisch und kann eingeschränkt sein. Die pauschale Aussage, Browser könnten den Header grundsätzlich nie setzen, ist zu weitgehend.
+
+**Folge:** Für den geplanten Import wird ein serverseitiger API-Proxy bevorzugt. Er kann den vorgeschriebenen User-Agent zuverlässig setzen, Anfragen serialisieren und Rate Limits zentral behandeln.
+
+### 12.4 Komprimierung
+
+Ein Browser verhandelt HTTP-Komprimierung normalerweise selbst. Frontend-JavaScript sollte nicht versuchen, den browserkontrollierten Header Accept-Encoding manuell zu setzen.
+
+**Folge:** Komprimierung dem HTTP-Client bzw. der Plattform überlassen. Sie ist keine manuelle Anforderung des Frontends.
+
+### 12.5 Wix/Velo-Zeitlimits
+
+Die recherchierten Wix/Velo-Grenzen sprechen gegen einen einzelnen Backend-Aufruf, der eine komplette, möglicherweise jahrelange Partiehistorie abruft und verarbeitet.
+
+**Folge:** Imports müssen begrenzt, in Batches bzw. Streams verarbeitet und fortsetzbar sein. Die genaue Hosting- und Backend-Plattform ist damit noch nicht entschieden.
+
+Quellen: [Wix Free Site Quotas](https://support.wix.com/en/article/wix-editor-understanding-free-site-quotas), [Wix Compute Features](https://dev.wix.com/docs/develop-websites/articles/coding-with-velo/limits-and-optimization/compute-features).
+
+### 12.6 Prototyp-Status nicht als verifiziert behandeln
+
+Im Repository liegt codes/gamereview/chesslyt-analyse-gefixt.zip. Die Recherche beschreibt darin einen Browser-Import und Stockfish 18 lite als WebAssembly/Web Worker. Der Inhalt dieses ZIP-Prototyps wurde im Rahmen dieser Prüfung nicht unabhängig technisch untersucht.
+
+**Folge:** Diese Angaben gelten bis zur Prüfung des ZIP-Inhalts als Rechercheangaben, nicht als bestätigter Implementierungsstand. Architekturentscheidungen zur konkreten Engine-Ausführungsumgebung müssen bis dahin offenbleiben.
+
+### 12.7 Zusammengefasste Konsequenzen
+
+- Lichess ist die erste Importplattform für das MVP.
+- Chess.com bleibt bis zur schriftlichen Klärung der KI-Nutzungsbedingungen blockiert.
+- Lichess-Import läuft bevorzugt über ein Backend, mit verpflichtendem User-Agent, serieller Verarbeitung und Backoff.
+- Keine feste API-Durchsatzrate voraussetzen.
+- Große Importe müssen begrenzt und fortsetzbar sein.
+- Der tatsächliche Prototyp und dessen Engine-Integration müssen vor einer Festlegung des konkreten Technologie-Stacks geprüft werden.
