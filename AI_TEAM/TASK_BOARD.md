@@ -6,7 +6,9 @@
 
 ## Aktueller Fokus
 
-**Priorität 1: Eine zuverlässige Partieanalyse auf Basis von Chess.com- und Lichess-Partien aufbauen.**
+**Aktueller nächster Schritt: CH-013 – den vorhandenen Analyse-Prototyp technisch untersuchen, bevor konkrete Hosting-, Backend- und Datenbankentscheidungen getroffen werden.**
+
+**Priorität 1: Eine zuverlässige Partieanalyse auf Basis von Lichess (zuerst) und – nach schriftlicher Klärung – Chess.com aufbauen.**
 
 Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Upload oder manueller Import von PGN-Dateien ist nicht vorgesehen. PGN darf intern verarbeitet werden, falls die Plattformdaten in diesem Format bereitgestellt werden.
 
@@ -25,7 +27,12 @@ Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Up
 | CH-009 | Hoch | Zugklassifikationen anhand der freigegebenen Chesslytics-Spezifikation umsetzen. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-010 | Mittel | Kritische Züge und verpasste Chancen verständlich und engine-basiert erklären. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-011 | Mittel | Tests für Partien, Sonderfälle, Importfehler und Analyseergebnisse erstellen. | Claude | Copilot, DeepSeek | Offen |
-| CH-012 | Mittel | Technische Entscheidungen und bestätigte Architektur im DECISIONS-Dokument festhalten. | ChatGPT | Claude, Perplexity | Offen |
+| CH-012 | Mittel | Technische Entscheidungen und bestätigte Architektur im DECISIONS-Dokument festhalten. | ChatGPT | Claude, Perplexity | In Bearbeitung |
+| CH-013 | Hoch | Vorhandenen ZIP-Prototyp statisch untersuchen und Ist-Zustand von Projektstruktur, Import, Stockfish, Analyse und Klassifikationen dokumentieren. Keine Codeänderungen. | Claude | ChatGPT, optional DeepSeek | Offen |
+
+## Aktueller Arbeitsauftrag
+
+Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Claude soll den Prototyp zunächst nur untersuchen und die Ergebnisse in `AI_TEAM/PROTOTYPE_AUDIT.md` dokumentieren. Bestehender Anwendungscode darf in dieser Aufgabe nicht verändert werden.
 
 ## Regeln zur Aufgabenbearbeitung
 
