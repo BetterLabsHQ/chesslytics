@@ -15,6 +15,15 @@ Die Einträge sind in drei Gruppen unterteilt:
 
 ## 2. Festgelegte Produktvorgaben
 
+### Website-Design und Plattform
+
+**Status:** Festgelegt
+
+- Wix und Wix/Velo sind für Chesslytics ausgeschlossen und sollen nicht als Website- oder Anwendungsplattform verwendet werden.
+- Figma wird für Interface-Designs und UI-Prototypen verwendet.
+- Die Chesslytics-Plattform selbst wird als eigenständige, individuell programmierte Web-App umgesetzt.
+- Vercel bleibt eine mögliche Hosting-Option; der endgültige Hosting-Anbieter ist noch nicht entschieden.
+
 ### DEC-001 – Import ausschließlich per Benutzername
 
 **Status:** Festgelegt
@@ -124,14 +133,15 @@ Im ersten MVP werden beendete Standard-Schachpartien analysiert. Andere Variante
 
 Folgende Punkte werden nicht ohne technische Prüfung festgelegt:
 
-1. **Frontend und Website-Plattform:** Wix/Velo, eigenständige Web-App oder eine Kombination.
+1. **Frontend-Framework:** konkretes Framework und technische Struktur der eigenständigen Web-App.
 2. **Backend-Hosting:** konkreter Anbieter und Framework.
 3. **Datenbank und Persistenz:** ob importierte Partien dauerhaft gespeichert werden und welches System dafür geeignet ist.
 4. **Stockfish-Ausführung:** Browser/WASM-Worker oder serverseitig.
 5. **Importumfang:** Standardanzahl, vollständige Historie und Synchronisierungsstrategie.
 6. **Konten und Datenschutz:** Nutzerkonten, Einwilligungen, Löschkonzept und Aufbewahrungsdauer.
-7. **Chess.com:** Umfang und Bedingungen einer möglichen schriftlichen Freigabe.
-8. **Zugklassifikationen:** Die zuletzt freigegebene Chesslytics-Klassifikationsspezifikation muss vor der Implementierung herangezogen werden.
+7. **Hosting:** endgültiger Hosting-Anbieter; Vercel ist derzeit nur eine mögliche Option.
+8. **Chess.com:** Umfang und Bedingungen einer möglichen schriftlichen Freigabe.
+9. **Zugklassifikationen:** Die zuletzt freigegebene Chesslytics-Klassifikationsspezifikation muss vor der Implementierung herangezogen werden.
 
 ## 5. Vorgesehener Datenfluss
 
