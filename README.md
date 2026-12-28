@@ -14,13 +14,14 @@ Chesslytics is a chess game-analysis and improvement platform. Its goal is to he
 - Before a release, verify the production deployment, domain configuration, and the actual application routes.
 
 ## Current priority
-1. Import completed Lichess games by username.
-2. Normalize platform data into one internal game model.
-3. Analyse positions and moves with Stockfish.
-4. Apply the approved Chesslytics move classifications consistently.
-5. Explain critical decisions and missed opportunities accurately.
+1. Prioritize the Lichess username-based import.
+2. Prepare and internally test the Chess.com integration during development.
+3. Normalize platform data into one internal game model.
+4. Analyse positions and moves with Stockfish.
+5. Apply the approved Chesslytics move classifications consistently.
+6. Explain critical decisions and missed opportunities accurately.
 
-Chess.com integration is subject to written clarification for the intended use before implementation.
+Chess.com remains a planned platform and may be implemented and internally tested in the unreleased development environment. The fact that the website is not public yet is not blanket legal clearance: before enabling Chess.com for public users, check the then-current Chess.com terms and API requirements, including section 4.D of the User Agreement, and obtain written clarification if the intended use remains unclear.
 
 ## Product rules
 - Users import games directly from Chess.com or Lichess by entering a username.
