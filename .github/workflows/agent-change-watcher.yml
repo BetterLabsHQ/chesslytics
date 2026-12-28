@@ -1,0 +1,87 @@
+name: Agent Change Watcher
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  audit:
+    name: Record who changed what
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build change report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const event = context.eventName;
+            const payload = context.payload;
+            const agentPattern = /\[(Claude|ChatGPT|Copilot|DeepSeek|Perplexity|Wix)\]/i;
+            const lines = [];
+            lines.push('# Chesslytics – Agent Change Watcher');
+            lines.push('');
+            lines.push(\`- **Event:** \${event}\`);
+            lines.push(\`- **GitHub actor:** \${context.actor}\`);
+            lines.push(\`- **Branch/ref:** \${context.ref}\`);
+            lines.push(\`- **Run:** \${context.serverUrl}/\${context.repo.owner}/\${context.repo.repo}/actions/runs/\${context.runId}\`);
+            lines.push('');
+
+            if (event === 'pull_request') {
+              const pr = payload.pull_request;
+              lines.push(\`## Pull request #\${pr.number}: \${pr.title}\`);
+              lines.push(\`- **Opened/updated by:** \${pr.user.login}\`);
+              lines.push(\`- **Source branch:** \${pr.head.ref}\`);
+              lines.push(\`- **Target branch:** \${pr.base.ref}\`);
+              lines.push('');
+              const commits = await github.paginate(github.rest.pulls.listCommits, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                per_page: 100
+              });
+              lines.push('## Commits');
+              for (const c of commits) {
+                const message = c.commit.message.split('\n')[0];
+                const match = message.match(agentPattern);
+                lines.push(\`- \${match ? '**Agent marker: ' + match[1] + '**' : '**Agent: UNVERIFIED**'} — \${c.author?.login || c.commit.author?.name || 'unknown author'} — \\\`\${c.sha.slice(0,7)}\\\` — \${message}\`);
+              }
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                per_page: 100
+              });
+              lines.push('');
+              lines.push('## Changed files');
+              for (const f of files) lines.push(\`- \${f.status}: \\\`\${f.filename}\\\` (+\${f.additions}/-\${f.deletions})\`);
+            } else {
+              lines.push('## Push commits');
+              for (const c of (payload.commits || [])) {
+                const message = c.message.split('\n')[0];
+                const match = message.match(agentPattern);
+                lines.push(\`### \${match ? 'Agent marker: ' + match[1] : 'Agent: UNVERIFIED'}\`);
+                lines.push(\`- **Git author:** \${c.author?.username || c.author?.name || 'unknown'}\`);
+                lines.push(\`- **Commit:** \\\`\${c.id.slice(0,7)}\\\`\`);
+                lines.push(\`- **Message:** \${message}\`);
+                lines.push('- **Files:**');
+                for (const f of [...(c.added || []).map(x => ['added', x]), ...(c.modified || []).map(x => ['modified', x]), ...(c.removed || []).map(x => ['removed', x])]) {
+                  lines.push(\`  - \${f[0]}: \\\`\${f[1]}\\\`\`);
+                }
+              }
+              if (!(payload.commits || []).length) lines.push('- No commit details were included in the push payload.');
+              if (context.ref === 'refs/heads/main') {
+                lines.push('');
+                lines.push('> **Attention:** Changes were pushed directly to main. Review whether this was approved.');
+              }
+            }
+
+            lines.push('');
+            lines.push('## Attribution rule');
+            lines.push('The agent name is only confirmed when the commit subject includes a marker such as [Claude] or [Copilot]. Otherwise the watcher marks the agent as UNVERIFIED; the GitHub account alone does not prove which AI tool made the change.');
+            await core.summary.addRaw(lines.join('\n')).write();
