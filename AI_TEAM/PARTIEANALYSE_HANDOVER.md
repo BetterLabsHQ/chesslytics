@@ -41,8 +41,8 @@ Die drei Laufzeit-Abhängigkeiten (`chess.js`, Stockfish-JavaScript und Stockfis
 
 ## 4. Produkt- und Freigabegrenzen
 
-- **Lichess ist die zuerst freigegebene Integrationsrichtung.** Vor einer produktiven Nutzung müssen aktueller API-Vertrag, Rate Limits, Datenschutz und Fehlerfälle anhand der offiziellen Dokumentation geprüft werden.
-- **Chess.com ist im gelieferten Prototyp bereits als Import-Code enthalten, aber nicht für den Produktiveinsatz freigegeben.** Laut `AI_TEAM/TEAM_RULES.md` darf die Chess.com-Integration erst nach schriftlicher Klärung aktiviert werden. Bis dahin den Chess.com-Code isolieren oder deaktiviert lassen.
+- **Lichess und Chess.com sind gleichwertige Integrationsziele.** Beide Source-Adapter sollen mit demselben Funktionsumfang und Qualitätsstandard entwickelt und gegen einen gemeinsamen Importvertrag getestet werden. Die öffentliche Freigabe erfolgt pro Plattform anhand ihrer eigenen technischen, Zuverlässigkeits- und Permission-Gates.
+- **Chess.com ist im gelieferten Prototyp bereits als Import-Code enthalten.** Interne Entwicklung und Tests sind vor dem öffentlichen Launch zulässig; die geplante öffentliche kommerzielle Engine-/KI-Analyse darf jedoch erst nach Prüfung der aktuellen Bedingungen und schriftlicher Klärung/Autorisierung bei fortbestehender Unklarheit produktiv aktiviert werden. Eine Erlaubnis ist nicht bestätigt.
 - Nutzer laden keine lokalen PGN-Dateien hoch. Das PGN wird im Prototyp nur intern aus den Plattformdaten verarbeitet.
 - Es gibt noch keine KI-Erklärungsintegration. Die angezeigten Erklärungen sind regelbasierte Textbausteine.
 - Es gibt noch keine dauerhafte Elo-Verlaufsspeicherung, Nutzerkonten, Trainingspläne oder übergreifende Schwächenanalyse.
@@ -55,8 +55,8 @@ Die drei Laufzeit-Abhängigkeiten (`chess.js`, Stockfish-JavaScript und Stockfis
 2. Den Prototyp nicht blind in die Root-Dateien kopieren und keine vorhandenen Projektdateien überschreiben.
 3. Die drei Laufzeit-Abhängigkeiten korrekt bereitstellen und ihre relativen Pfade/Worker-Konfiguration prüfen.
 4. Lizenz- und Copyright-Hinweise erhalten. Stockfish-Dateien stehen unter GPLv3; die chess.js-Lizenzdatei muss ebenfalls mitgeführt werden.
-5. Lichess-Import gegen aktuelle offizielle API-Dokumentation und reale Testkonten prüfen.
-6. Chess.com-Import bis zur schriftlichen Freigabe deaktiviert lassen.
+5. Beide Importadapter gegen aktuelle offizielle API-Dokumentation und reale Testkonten prüfen.
+6. Beide Adapter gegen denselben Contract testen; Chess.com erst nach dem schriftlichen Permission-Gate für öffentliche Nutzer aktivieren.
 7. Engine-Ladefehler, fehlende WASM-Datei, falschen MIME-Type, ungültige Benutzernamen, leere Partien und lange Partien testen.
 8. Klassifikation gegen Referenzstellungen und eine freigegebene Chesslytics-Klassifikationsspezifikation testen.
 9. Mobile und Desktop-Layout prüfen.
