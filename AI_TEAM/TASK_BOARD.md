@@ -2,15 +2,50 @@
 
 > Zentrale Aufgabenübersicht für das Chesslytics-Team.  
 > **Status-Legende:** Offen · In Bearbeitung · Zur Prüfung · Erledigt  
-> Aufgaben gelten erst dann als erledigt, wenn die Umsetzung nachweisbar abgeschlossen und – wo sinnvoll – getestet wurde.
+> Aufgaben gelten erst dann als erledigt, wenn Umsetzung und – wo sinnvoll – Tests nachweisbar abgeschlossen und geprüft wurden.
 
 ## Aktueller Fokus
 
-**Aktueller nächster Schritt: CH-013/CH-014 – den vorhandenen Analyse-Prototyp technisch untersuchen. Claude hat CH-013 begonnen, kann die Arbeit aktuell aber wegen seines Nutzungslimits nicht abschließen. DeepSeek übernimmt mit CH-014 eine unabhängige Prüfung.**
+**Aktueller Agentenstatus gemäß ausdrücklicher Projektinhaber-Bestätigung vom 2026-12-29: Claude hat drei separate aktive Arbeitsaufträge.** Die drei Aufträge haben unterschiedliche Grenzen und dürfen nicht zusammengelegt werden:
 
-**Priorität 1: Eine zuverlässige, plattformneutrale Partieanalyse aufbauen und Lichess sowie Chess.com als gleichwertige Importziele mit demselben Umfang und Qualitätsstandard integrieren. Die öffentliche Freigabe erfolgt je Plattform nach ihren technischen, Zuverlässigkeits- und Permission-Gates.**
+1. **Engine Correctness & Reliability** — aktive Untersuchung und Implementierungsplanung, ausschließlich read-only. Keine Code- oder Dokumentationsänderungen im Rahmen dieses Auftrags.
+2. **Implement Game-Analysis Prototype Based on Final GitHub Copilot Review** — separat autorisierter Implementierungsauftrag auf Basis von `main`, Zielbranch `feature/game-analysis-import`. Chess.com und Lichess bleiben gleichberechtigt; die Chess.com-Entwicklungsintegration darf nicht entfernt oder deaktiviert werden.
+3. **CH-013 – Technische Prüfung des vorhandenen Analyse-Prototyps** — separater, aktiver, dokumentationsbasierter Prototyp-Audit. Nur die in CH-013 ausdrücklich erlaubten Dokumentationsdateien dürfen geändert werden. CH-014 bleibt die unabhängige DeepSeek-Prüfung und ist kein vierter Claude-Auftrag.
+
+Die Agenten-Live-Sessions konnten nicht unabhängig abgefragt werden. Die drei aktiven Claude-Aufträge werden deshalb als ausdrückliche Projektinhaber-Bestätigung dokumentiert, nicht als technisch verifizierter Session-Status. Die Zielbranches sind vor tatsächlichem Arbeitsbeginn jeweils gegen den aktuellen GitHub-Stand zu prüfen; ein Branchname im Auftrag ist kein Nachweis seiner Existenz.
+
+**Priorität 1:** Eine zuverlässige, plattformneutrale Partieanalyse aufbauen und Lichess sowie Chess.com als gleichwertige Importziele mit demselben Umfang und Qualitätsstandard integrieren. Die öffentliche Freigabe erfolgt je Plattform nach ihren technischen, Zuverlässigkeits- und Permission-Gates.
 
 Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Upload oder manueller Import von PGN-Dateien ist nicht vorgesehen. PGN darf intern verarbeitet werden, falls die Plattformdaten in diesem Format bereitgestellt werden.
+
+## Aktive Claude-Aufträge — vom Projektinhaber bestätigt
+
+### Claude-Auftrag 1 — Engine Correctness & Reliability
+
+- **Status:** In Bearbeitung / unvollständig.
+- **Umfang:** Untersuchung der Engine-Score-Verarbeitung, UCI-Handshake, bestmove-Validierung, Worker-Lifecycle/Request-Management sowie Terminal- und Remisstellungen.
+- **Verbindliche Entscheidungen:** Decisions 01–03 berücksichtigen: partielle Analyse bei nicht verfügbaren Zügen, genau ein Timeout-Retry und Hybridanalyse mit Baseline plus objektiven Critical-Position-Triggern. Keine nicht freigegebenen Schwellenwerte oder Budgets erfinden.
+- **Grenze:** Untersuchung und Implementierungsplan בלבד. Keine Änderungen an Anwendungscode oder Dokumentation, keine Commits, Pushes oder PRs. Keine Änderung von Klassifikationsgrenzen, Genauigkeitsformeln, Produktumfang oder Plattformfunktionalität.
+- **Abschluss:** vollständiger evidenzbasierter Bericht mit exakten Datei-/Funktionsreferenzen, Teststatus, offenen Entscheidungen und umsetzbarer Reihenfolge; danach auf Freigabe des Projektinhabers warten.
+
+### Claude-Auftrag 2 — Implement Game-Analysis Prototype Based on Final GitHub Copilot Review
+
+- **Status:** In Bearbeitung / vom Projektinhaber als aktiv bestätigt.
+- **Zielrepository:** `teamchesslytics/chesslytics`; Basis `main`; angeforderter Zielbranch `feature/game-analysis-import`.
+- **Branch-Prüfung:** Der Branchname ist Teil des Auftrags. Vor Arbeitsbeginn muss seine tatsächliche Existenz und Aktualität auf GitHub geprüft werden; der letzte Branch-Suchlauf hatte ihn nicht zurückgegeben. Nicht behaupten, dass Claude bereits auf diesem Branch arbeitet, solange dies nicht verifiziert ist.
+- **Umfang:** Implementierung der freigegebenen Verbesserungen aus dem vollständigen Copilot-Review, einschließlich Importvalidierung und Fehlerbehandlung, Stockfish-Score-Korrektheit, partieller Analyse, genau einem Timeout-Retry, UCI-/Worker-Lifecycle sowie Terminal-/Remisfällen und Tests.
+- **Plattformvorgaben:** Lichess und Chess.com haben gleiche Produktpriorität. Plattformadapter bleiben getrennt, das interne Spielmodell und die Analysepipeline gemeinsam. Chess.com-Import für Entwicklung und interne Tests erhalten; nicht entfernen, deaktivieren oder verstecken. Öffentliche Produktionsfreigabe bleibt vom aktuellen Terms-Review und schriftlicher Klärung/Genehmigung abhängig, sofern erforderlich. Keine Genehmigung als bereits erteilt darstellen.
+- **Weitere Grenzen:** Keine Nutzer-PGN-Uploads oder lokalen Dateiimporte; kein unfreigegebenes Framework, Hosting oder kostenpflichtiger Dienst; Stockfish bleibt Quelle der Engine-Evaluierungen und Varianten. Keine unfreigegebenen Klassifikations-/Accuracy-Formeln, Engine-Budgets oder Feature-Redesigns.
+- **Git-Workflow:** fokussierter Branch, dokumentierte Änderungen und tatsächlich ausgeführte Tests, Commit-Kennzeichnung `[Claude]`, PR gegen `main`; nicht selbst mergen.
+
+### Claude-Auftrag 3 — CH-013: Technische Prüfung des vorhandenen Analyse-Prototyps
+
+- **Status:** In Bearbeitung / unvollständig; vom Projektinhaber als einer der drei aktiven Claude-Aufträge bestätigt.
+- **Ziel:** tatsächliches ZIP-/Prototypmaterial prüfen und Architektur, Import, Stockfish, Klassifikation, Risiken und Wiederverwendbarkeit evidenzbasiert dokumentieren.
+- **Erlaubte Änderungen:** ausschließlich `AI_TEAM/PROTOTYPE_AUDIT.md` und der CH-013-Status in `AI_TEAM/TASK_BOARD.md`. Keine Anwendungscodeänderungen, keine finale Architekturentscheidung, keine Änderung des separaten CH-014-Auftrags.
+- **Plattformvorgaben:** Lichess und Chess.com gleichberechtigt; Chess.com-Entwicklungs-/Testcode erhalten; öffentliche Freigabe bleibt separat gated. Kein Nutzer-PGN-Upload oder manueller Dateiimport.
+- **Git-Workflow:** eigener Branch vom bestätigten Research-Branch; PR zurück in diesen Research-Branch, nicht nach `main`. Tatsächlichen ZIP-Pfad und die Existenz/Integrität des Archivs vor Befunden prüfen; keine Inhalte erfinden.
+- **Abschluss:** vollständiger Auditbericht mit tatsächlich geprüften Dateien, Befunden, Architekturfragen, Tests und nicht ausgeführten Prüfungen; Review durch ChatGPT/Projektinhaber.
 
 ## Aufgaben
 
@@ -28,12 +63,18 @@ Der Nutzer importiert Partien ausschließlich über seinen Benutzernamen. Ein Up
 | CH-010 | Mittel | Kritische Züge und verpasste Chancen verständlich und engine-basiert erklären. | Claude | ChatGPT, DeepSeek | Offen |
 | CH-011 | Mittel | Tests für Partien, Sonderfälle, Importfehler und Analyseergebnisse erstellen. | Claude | Copilot, DeepSeek | Offen |
 | CH-012 | Mittel | Technische Entscheidungen und bestätigte Architektur im DECISIONS-Dokument festhalten. | ChatGPT | Claude, Perplexity | In Bearbeitung |
-| CH-013 | Hoch | Vorhandenen ZIP-Prototyp statisch untersuchen und Ist-Zustand von Projektstruktur, Import, Stockfish, Analyse und Klassifikationen dokumentieren. Keine Codeänderungen. | Claude | ChatGPT, DeepSeek | In Bearbeitung (durch Nutzungslimit unterbrochen) |
-| CH-014 | Hoch | Unabhängiges technisches Audit des ZIP-Prototyps: Import, Datenmodell, Stockfish/UCI, Analysequalität, Sicherheit, Lizenz und Architektur-Fit prüfen. Keine Codeänderungen. | DeepSeek | ChatGPT, Claude (Übergabe) | Offen |
+| CH-013 | Hoch | Vorhandenen Prototyp technisch prüfen und Ist-Zustand von Projektstruktur, Import, Stockfish, Analyse und Klassifikationen dokumentieren. Keine Anwendungscodeänderungen; nur freigegebene Audit-Dokumentation. | Claude | ChatGPT, DeepSeek | In Bearbeitung |
+| CH-014 | Hoch | Unabhängiges technisches Audit des Prototyps: Import, Datenmodell, Stockfish/UCI, Analysequalität, Sicherheit, Lizenz und Architektur-Fit prüfen. Keine Codeänderungen. | DeepSeek | ChatGPT, Claude (Übergabe) | Offen |
+
+## Weitere offene GitHub-Issues
+
+- **Issue #15 — Figma product experience:** offen; zukünftiges Produkt-/UI-Milestone. Beginnt erst nach ausreichender Stabilisierung von Analyse und Dual-Platform-Import.
+- **Issue #4 — Test:** offen; Test-Issue, keine bestätigte Produktaufgabe.
+- **Issue #3 — Agent Mention Router / Perplexity:** offen. Die Aktivierung bleibt wegen möglicher API-Kosten zurückgestellt; keine kostenpflichtige Konfiguration ohne ausdrückliche Freigabe.
 
 ## Aktueller Arbeitsauftrag
 
-Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Der bestehende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md`](PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md) und betrifft das unabhängige Prototyp-Review. Der zusätzlich vorliegende Vergleich der Importplattformen wird separat als Plattform-Audit dokumentiert. **Hinweis zur Aufgaben-ID:** Die Bezeichnung CH-014 wurde in der bisherigen Prompt-/Projektkommunikation auch für den Plattformvergleich verwendet; das aktuelle Repository-Board weist CH-014 jedoch dem Prototyp-Review zu. Diese ID-Zuordnung muss vor einer Statusänderung geklärt werden. Beide Reviews bleiben read-only; Anwendungscode darf dadurch nicht verändert werden.
+Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013-PROTOTYPE-AUDIT.md`](PROMPTS/CH-013-PROTOTYPE-AUDIT.md). Der bestehende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md`](PROMPTS/CH-014-DEEPSEEK-PROTOTYPE-REVIEW.md). Der Plattformvergleich wird separat dokumentiert; ältere abweichende CH-014-Verwendungen sind historische Referenzen und dürfen nicht stillschweigend mit dem aktuellen CH-014-DeepSeek-Auftrag vermischt werden.
 
 ## Regeln zur Aufgabenbearbeitung
 
@@ -46,6 +87,7 @@ Der vollständige Claude-Prompt für CH-013 liegt unter [`AI_TEAM/PROMPTS/CH-013
 7. ChatGPT koordiniert Anforderungen, Abhängigkeiten, Prioritäten und Qualitätskontrolle.
 8. Eine Aufgabe wird erst auf **Erledigt** gesetzt, wenn Ergebnis und Tests dokumentiert sind.
 9. Neue Aufgaben, Änderungen und Blocker werden hier eingetragen.
+10. Die drei vom Projektinhaber bestätigten Claude-Aufträge bleiben getrennte Workstreams mit den jeweils oben genannten Änderungsgrenzen.
 
 ## Übergabeformat
 
