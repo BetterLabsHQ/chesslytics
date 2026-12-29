@@ -2,6 +2,8 @@
 
 > Zentrale Ablage für Rechercheergebnisse (gemäß „Verbindliche Teamregeln“, Abschnitt 6).
 
+> **Aktualitätshinweis (2026-12-30):** Die Recherche wurde am 28.12.2026 erstellt. Technische Beobachtungen bleiben als historische Recherche dokumentiert; Empfehlungen zur Produktpriorität sind keine verbindlichen Projektentscheidungen. Die aktuelle bestätigte Entscheidung lautet: Lichess und Chess.com haben gleiche Produktpriorität. Keine Integration darf allein wegen des noch nicht erfolgten öffentlichen Launches entfernt oder deaktiviert werden. Für Chess.com bleibt nur die öffentliche Produktionsfreigabe bis zur Klärung der Nutzungsbedingungen gesondert gesperrt.
+
 ---
 
 ## R-001 · Partieimport über Benutzernamen: Chess.com- und Lichess-API
@@ -33,7 +35,7 @@
 3. **Lichess:** Ein einziger Streaming-Endpunkt `GET /api/games/user/{username}` liefert alle Partien als PGN oder NDJSON. Er bietet viele Filter (`since`, `until`, `max`, `perfType`, `rated`, `sort` …). Der Stream ist gedrosselt (anonym 25 Partien/s). Es darf nur **eine Anfrage gleichzeitig** laufen, und ein `User-Agent` ist Pflicht. [BESTÄTIGT-DOKU]
 4. **Einfacher anzubinden:** Lichess (ein Endpunkt, Filter, inkrementeller Abruf per `since`, freie Nutzung laut ToS). **Rechtlich klarer:** ebenfalls Lichess. Bei Chess.com gibt es rechtliche Punkte, die vor dem Livegang geklärt werden müssen (Markenrechte, Bewertungssymbole, KI-Klausel in der User Agreement, Hinweis auf fehlende Verbindung zu Chess.com). [EMPFEHLUNG]
 5. **Wix/Velo:** Der Abruf über Velo-Backend (`wix-fetch`) ist technisch möglich, aber durch **14 Sekunden pro Backend-Aufruf** und begrenzte Datenspeicherung eingeschränkt (Free-Site: 1.000 Collection-Items). Für Massenimport und Persistenz größerer Partiemengen ist Velo allein nur bedingt geeignet. [BESTÄTIGT-DOKU] → Architekturentscheidung liegt bei ChatGPT/Projektverantwortlichem.
-6. **Wichtiger Befund aus dem Repo:** Der vorhandene Prototyp (`codes/gamereview/chesslyt-analyse-gefixt.zip`, `index.html`) ruft beide APIs bereits **direkt aus dem Browser** ab und analysiert mit Stockfish 18 lite (WASM, Web Worker) im Browser. Beide APIs senden `Access-Control-Allow-Origin: *`, technisch funktioniert das also. [BESTÄTIGT-TEST]
+6. **Historischer Prototypbefund:** Die frühere Recherche beschrieb einen Browser-Import beider APIs und Stockfish 18 lite (WASM/Web Worker) im damaligen Prototyp. Das referenzierte Archiv `codes/gamereview/chesslyt-analyse-gefixt.zip` wurde am 28.12.2026 mit Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` aus GitHub entfernt. Auf dem aktuellen `main` liegen sechs extrahierte Prototypdateien unter `features/game-analysis/prototype/`. Deren Vorhandensein bestätigt weder den exakten Inhalt des gelöschten ZIP-Archivs noch Browser-/WASM-Laufzeit oder Produktionsreife.
 
 ---
 
@@ -490,20 +492,24 @@ Die recherchierten Wix/Velo-Grenzen sprechen gegen einen einzelnen Backend-Aufru
 
 Quellen: [Wix Free Site Quotas](https://support.wix.com/en/article/wix-editor-understanding-free-site-quotas), [Wix Compute Features](https://dev.wix.com/docs/develop-websites/articles/coding-with-velo/limits-and-optimization/compute-features).
 
-### 12.6 Prototyp-Status nicht als verifiziert behandeln
+### 12.6 Prototyp-Status und Archivhistorie (aktualisiert 30.12.2026)
 
-Im Repository liegt codes/gamereview/chesslyt-analyse-gefixt.zip. Die Recherche beschreibt darin einen Browser-Import und Stockfish 18 lite als WebAssembly/Web Worker. Der Inhalt dieses ZIP-Prototyps wurde im Rahmen dieser Prüfung nicht unabhängig technisch untersucht.
+Die frühere Recherche verwies auf `codes/gamereview/chesslyt-analyse-gefixt.zip`. GitHub-Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` (`Delete codes/gamereview/chesslyt-analyse-gefixt.zip`, 28.12.2026 14:49:57 UTC) entfernte dieses Archiv aus dem Repository. Ein erneuter Abruf des Pfads auf `main` und `research/ch-001-002-import-apis` liefert 404. Das Archiv ist außerdem in der aktuellen verbundenen Datei-/Library-Suche nicht auffindbar.
 
-**Folge:** Diese Angaben gelten bis zur Prüfung des ZIP-Inhalts als Rechercheangaben, nicht als bestätigter Implementierungsstand. Architekturentscheidungen zur konkreten Engine-Ausführungsumgebung müssen bis dahin offenbleiben.
+Auf `main` sind aktuell sechs Prototypdateien unter `features/game-analysis/prototype/` vorhanden: `index.html`, `chess.js`, `stockfish-18-lite-single.js`, `stockfish-18-lite-single.wasm`, `Copying.txt` und `chess-js-LICENSE.txt`. Das sind aktuell vorhandene Repository-Dateien; ohne das ursprüngliche ZIP kann daraus nicht bewiesen werden, dass sie byte-identisch oder vollständig mit dessen früherem Inhalt sind. Die historische Beschreibung des Browserimports ist daher nicht als aktuelle Laufzeitbestätigung zu verstehen. Browser-, Worker-, WASM- und UCI-Verhalten bleiben gesondert zu testen.
 
-### 12.7 Zusammengefasste Konsequenzen
+**Folge:** Für CH-013 darf der gelöschte ZIP-Inhalt nicht rekonstruiert oder erfunden werden. Der Audit muss die Archivlöschung und die tatsächlich verfügbaren aktuellen Dateien getrennt dokumentieren. Eine Prüfung der aktuellen Dateien ersetzt keine Prüfung des ursprünglichen ZIP-Archivs.
 
-- Lichess ist die erste Importplattform für das MVP.
-- Chess.com bleibt bis zur schriftlichen Klärung der KI-Nutzungsbedingungen blockiert.
-- Lichess-Import läuft bevorzugt über ein Backend, mit verpflichtendem User-Agent, serieller Verarbeitung und Backoff.
-- Keine feste API-Durchsatzrate voraussetzen.
+### 12.7 Zusammengefasste Konsequenzen — aktuelle Entscheidungsabgrenzung
+
+Die folgenden Punkte aus der Recherche sind technische Empfehlungen bzw. historische Einschätzungen, keine Produktentscheidungen. Die bestätigte Decisions-Seite in Notion hat Vorrang:
+
+- Lichess kann aufgrund des dokumentierten Exportendpunkts technisch einfacher anzubinden sein; daraus folgt **kein MVP- oder Produktprioritätsvorrang**.
+- Lichess und Chess.com haben gleiche Produktpriorität. Beide Integrationen bleiben für Entwicklung und interne Tests erhalten.
+- Für Chess.com bleibt die öffentliche Produktionsaktivierung bis zur Prüfung der aktuellen Bedingungen und schriftlicher Klärung/Autorisierung bei fortbestehender Unklarheit gesondert gated. Die interne Entwicklung wird dadurch nicht pauschal blockiert.
+- Lichess-Import muss die dokumentierten User-Agent-, Serialisierungs-, Rate-Limit- und Backoff-Anforderungen erfüllen.
 - Große Importe müssen begrenzt und fortsetzbar sein.
-- Der tatsächliche Prototyp und dessen Engine-Integration müssen vor einer Festlegung des konkreten Technologie-Stacks geprüft werden.
+- Der konkrete Prototypstand ist anhand der tatsächlich verfügbaren Dateien zu prüfen; der gelöschte ZIP-Inhalt darf nicht als aktuell verfügbar vorausgesetzt werden.
 
 
 ---

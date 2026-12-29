@@ -172,3 +172,15 @@ DeepSeek's review was also static in the supplied report; no browser, worker/WAS
 - Exact production storage and execution architecture.
 
 None is approved by this consolidation.
+
+## 8. Current repository-state correction — 2026-12-30
+
+This section updates current-state references in this 2026-12-28 snapshot. It does not rewrite the historical findings or imply that any runtime issue has been fixed.
+
+- **Original ZIP archive:** GitHub commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` (`Delete codes/gamereview/chesslyt-analyse-gefixt.zip`, 2026-12-28 14:49:57 UTC) removed `codes/gamereview/chesslyt-analyse-gefixt.zip`. A current fetch of that path returns 404 on both `main` and `research/ch-001-002-import-apis`. The archive was not found in the connected conversation/Library file search. Its original contents cannot be re-audited from the current repository.
+- **Current prototype assets:** all six files are present on `main` under `features/game-analysis/prototype/`: `index.html`, `chess.js`, `stockfish-18-lite-single.js`, `stockfish-18-lite-single.wasm`, `Copying.txt`, and `chess-js-LICENSE.txt`. Their presence does not establish browser/worker/WASM runtime success or production readiness. `codes/gamereview/prototype-source/` currently contains only a README.
+- **Branch references:** a search on 2026-12-30 did not return `feature/game-analysis-import`; treat it as unverified and check before use, not as definitively absent. `research/ch-001-002-import-apis` exists, but comparison with current `main` shows it is divergent (2 commits ahead, 95 behind). It is not a current-main substitute.
+- **Documentation state:** PR #21 merged the game-analysis README correction (merge commit `0b936e76e3da43dc0f884a25fa9e6d96bc9975a5`). PR #22 merged the GitHub Task Board synchronization (merge commit `b4ee757e7862cbe29ac461dcc7c0f5149026af26`). The statements in sections 2 and 4 above that described these items as pending are historical as of 2026-12-28 and are superseded by this update.
+- **Product priority:** current confirmed project decisions require equal priority for Lichess and Chess.com. Historical Lichess-first recommendations in research material are not binding. Chess.com remains available for development/internal testing; public production activation is separately gated pending terms review and written clarification/authorization if ambiguity remains.
+
+CH-013 must distinguish the unavailable original ZIP from the current files. Do not invent the archive's contents, claim it was re-inspected, or mark the audit complete without the evidence required by its task prompt.

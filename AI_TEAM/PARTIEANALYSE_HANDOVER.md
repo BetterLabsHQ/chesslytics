@@ -1,11 +1,21 @@
 # Partieanalyse – technische Übergabe für alle KI-Agenten
 
-**Quelle:** `chesslyt-analyse-gefixt.zip` (vom Projektverantwortlichen bereitgestellt)  
-**Import-Branch:** `feature/game-analysis-import`  
-**Status:** Quellpaket geprüft; noch nicht vollständig in GitHub integriert oder produktionsreif.  
+**Historische Quelle:** `codes/gamereview/chesslyt-analyse-gefixt.zip` (wurde laut GitHub-Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` am 28.12.2026 um 14:49:57 UTC aus dem Repository entfernt).  
+**Aktuelle Prototypdateien:** `features/game-analysis/prototype/` auf `main` (sechs Dateien vorhanden; siehe unten).  
+**Import-Branch:** `feature/game-analysis-import` — bei der GitHub-Branchsuche am 30.12.2026 nicht zurückgegeben; Existenz vor Nutzung verifizieren und nicht aus dieser historischen Übergabe ableiten.  
+**Status:** Das Originalarchiv ist in den geprüften Repository-Refs nicht vorhanden und wurde in der verbundenen Datei-/Library-Suche nicht gefunden. Die folgenden ZIP-Angaben sind historische Dokumentation und keine erneute Prüfung des Originalarchivs.  
 **Wichtig:** Diese Übergabe beschreibt den vorhandenen Prototyp. Sie ist keine Freigabe für einen Produktiv-Release.
 
-## 1. Inhalt des ZIP-Archivs
+## Aktueller Verifikationsstatus (30.12.2026)
+
+- GitHub bestätigt die Löschung des ursprünglichen ZIP-Archivs durch Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4`. Der Pfad liefert auf `main` und `research/ch-001-002-import-apis` 404.
+- Auf `main` sind diese sechs Dateien unter `features/game-analysis/prototype/` vorhanden: `index.html`, `chess.js`, `stockfish-18-lite-single.js`, `stockfish-18-lite-single.wasm`, `Copying.txt` und `chess-js-LICENSE.txt`.
+- `codes/gamereview/prototype-source/` enthält aktuell nur diese README, nicht die entpackten Quellcode-Dateien. Die aktuelle Laufzeitdateien liegen im oben genannten `features/`-Pfad.
+- Die vorhandenen Dateien belegen nicht, dass der frühere ZIP-Inhalt vollständig oder byte-identisch rekonstruiert wurde. Die Tabelle und die technischen Beschreibungen darunter sind als historische Handover-Angaben zu lesen, bis sie gegen die aktuellen Dateien einzeln verifiziert wurden.
+- Die Branchsuche gab `feature/game-analysis-import` nicht zurück. Das ist kein abschließender Beweis der Nichtexistenz; Claude muss die Branch-Existenz vor dem Arbeiten prüfen. `research/ch-001-002-import-apis` existiert, ist gegenüber dem aktuellen `main` aber divergent (2 Commits voraus, 95 zurück) und darf nicht als aktueller `main`-Stand behandelt werden.
+- Die aktuelle Produktentscheidung hält Lichess und Chess.com gleichrangig. Chess.com bleibt für interne Entwicklung/Tests erhalten; nur die öffentliche Produktionsaktivierung ist bis zur erforderlichen Klärung gesondert gated.
+
+## 1. Historisch dokumentierter Inhalt des ZIP-Archivs
 
 | Ursprüngliche Datei | Zweck | Format | Status |
 |---|---|---|---|
@@ -70,8 +80,8 @@ Die drei Laufzeit-Abhängigkeiten (`chess.js`, Stockfish-JavaScript und Stockfis
 - **Perplexity:** aktuelle offizielle Lichess-/Chess.com-API- und Lizenzinformationen recherchieren; Primärquellen angeben.
 - **ChatGPT:** Aufgaben koordinieren, Anforderungen abgleichen und Reviews konsolidieren.
 
-## 7. Importstatus und fehlende Datei
+## 7. Aktueller Import- und Dateistatus
 
-Das Archiv wurde lokal geprüft und entpackt. Die GitHub-Integration benötigt die einzelnen Dateien. Die GitHub-Textdatei-Schnittstelle kann die 7,3-MB-WASM-Binärdatei nicht als normale UTF-8-Datei übertragen. Sie muss im Repository als echte Binärdatei hochgeladen werden; eine Base64-Textdatei ist kein Ersatz für die benötigte `.wasm`-Datei.
+Das Originalarchiv ist nicht mehr im aktuellen Repository vorhanden; seine Löschung ist in Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` dokumentiert. Die frühere Aussage, die WASM-Datei fehle noch im Repository, ist überholt: `features/game-analysis/prototype/stockfish-18-lite-single.wasm` ist auf `main` vorhanden (Blob-SHA `b42ae692618292c145af06b2c5b0fbf20744c30d`). Auch die zugehörigen JavaScript-, Schachbibliotheks- und Lizenzdateien liegen dort.
 
-**Kein Agent darf behaupten, dass der Prototyp bereits vollständig integriert oder getestet wurde, solange die WASM-Datei fehlt und die beschriebenen Tests nicht ausgeführt wurden.**
+**Dateipräsenz ist kein Laufzeitnachweis.** Browser-Loading, Worker-/WASM-Start, MIME-Verhalten, UCI-Handshake und vollständige Analyse müssen weiterhin tatsächlich getestet werden. Kein Agent darf aus der bloßen Existenz der Dateien Produktionsreife ableiten oder behaupten, der gelöschte ZIP-Inhalt sei aktuell verfügbar.
