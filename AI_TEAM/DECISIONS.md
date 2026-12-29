@@ -51,6 +51,25 @@ Chess.com darf vor dem öffentlichen Launch implementiert und in einer nicht öf
 
 Diese Regel trennt gleichwertige Produktziele, interne Entwicklung und öffentliche Produktionsfreigabe. Sie ist keine rechtliche Bewertung.
 
+### DEC-003 – Verbindliche Prüfung von Produkt- und Funktionsnamen
+
+**Status:** Festgelegt am 29.12.2026
+
+Vor jeder Einführung, Änderung, Umbenennung oder Veröffentlichung eines Namens für Produktbereiche, Funktionen, Features, Metriken, Analyse-Kategorien, UI-Elemente, Trainingsangebote, Marketing-Bezeichnungen oder sonstige Chesslytics-Angebote muss eine dokumentierte Marken- und Kennzeichenprüfung erfolgen.
+
+Verbindliche Anforderungen:
+
+- Die Prüfung muss vor der Übernahme in Code, Figma, Dokumentation, Website, Marketingmaterial oder öffentliche Kommunikation stattfinden.
+- Zu prüfen sind identische und verwechslungsfähige ähnliche Bezeichnungen, einschließlich Schreibweisen, Klang, Bedeutung und relevanter Übersetzungen.
+- Die Recherche muss die relevanten Zielmärkte und Waren-/Dienstleistungsklassen berücksichtigen. Für Deutschland und die EU sind insbesondere die offiziellen Register des DPMA und EUIPO sowie bei Bedarf WIPO-Datenbanken heranzuziehen.
+- Suchmaschinenrecherche allein ist keine ausreichende Freigabe. Treffer, ähnliche Marken, Registerstatus, Inhaber, Klassen, Gebiete, Quellen und Prüfdatum müssen dokumentiert werden.
+- Allgemeine oder beschreibende Begriffe sind nicht automatisch geschützt; umgekehrt bedeutet das Fehlen eines exakten Registertreffers nicht automatisch, dass ein Name rechtlich frei ist.
+- KI-Agenten dürfen eine Vorprüfung und Risikoeinschätzung liefern, aber keine verbindliche Rechtsberatung oder garantierte rechtliche Freigabe behaupten.
+- Bei möglichen Konflikten, unklarer Rechtslage oder geplantem kommerziellem Einsatz ist vor der Verwendung eine qualifizierte markenrechtliche Prüfung einzuholen. Bis zur Klärung bleibt der Name gesperrt.
+- Die finale Übernahme eines Namens benötigt die dokumentierte Freigabe des Projektverantwortlichen.
+
+Der Prüfablauf, die Mindestquellen und das Dokumentationsschema stehen in `AI_TEAM/BRAND_AND_NAMING_POLICY.md`. Diese Regel gilt für alle Mitwirkenden und Agenten.
+
 ## 3. Architektur-Baseline für den MVP
 
 ### DEC-003 – Getrennter Import-Layer
