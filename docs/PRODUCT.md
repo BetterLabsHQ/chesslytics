@@ -15,7 +15,7 @@ Spielern helfen, ihre Partien zu verstehen und gezielt besser zu werden. Die Pla
 Ausschließlich direkter Plattformimport per Benutzername. Kein PGN-Upload, kein manueller PGN-Import und kein Import lokaler Dateien. Internes PGN-Parsing ist zulässig, wenn eine Plattform PGN liefert.
 
 ## Plattformstrategie
-- Lichess und Chess.com haben die gleiche Produktpriorität. Beide Adapter werden gegen dasselbe plattformneutrale Spiels schema und dieselbe Analysepipeline entwickelt und getestet.
+- Lichess und Chess.com haben die gleiche Produktpriorität. Beide Adapter werden gegen dasselbe plattformneutrale Spieleschema und dieselbe Analysepipeline entwickelt und getestet.
 - Keine Plattform erhält automatisch Vorrang bei der Implementierung oder Produktplanung. Beide sollen denselben funktionalen Umfang und Qualitätsstandard erreichen.
 - Die Reihenfolge einer öffentlichen Freigabe ist eine separate, evidenzbasierte Entscheidung. Sie richtet sich nach technischer Zuverlässigkeit, API-Anforderungen und erforderlichen Berechtigungen – nicht nach einer festen Plattformpräferenz.
 - Chess.com darf während der unveröffentlichten Entwicklungsphase implementiert und intern getestet werden. Vor der öffentlichen Produktionsfreigabe ist eine schriftliche Klärung/Genehmigung für die geplante öffentliche Spielübernahme und Analyse einzuholen, sofern die geltenden Bedingungen die Nutzung nicht eindeutig abdecken. Eine Genehmigung liegt derzeit nicht als bestätigt vor.
