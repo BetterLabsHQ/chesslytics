@@ -48,6 +48,7 @@ button:disabled{opacity:.5;cursor:default}
   <div id="bar" title="Gewinnchance Weiß"><i id="fill"></i></div>
   <p id="text"></p>
   <div class="row"><button id="prev" aria-label="Zurück">◀</button><button id="next" aria-label="Vor">▶</button><button id="err" style="flex:1">Nächster Fehler</button></div>
+  <button id="talk" type="button" aria-pressed="false" style="width:100%;margin-top:8px">🔇 Vorlesen ist aus</button>
   <div id="moves"></div>
 </section>
 <footer>Engine: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js (Quellcode)</a>, Lizenz: <a href="Copying.txt">GPLv3</a>. Zugregeln: <a href="chess-js-LICENSE.txt">chess.js</a>.</footer>
@@ -186,6 +187,52 @@ async function review(g,user){
   lock(false);
 }
 
+
+const tts=window.speechSynthesis;
+const PIECE={K:'König',D:'Dame',T:'Turm',L:'Läufer',S:'Springer'};
+let talk=false;
+
+function spoken(san){
+  if(!san)return '';
+  const check=san.endsWith('#')?' Schachmatt':san.endsWith('+')?' Schach':'';
+  const clean=san.replace(/[+#?!]+$/,'');
+  if(clean==='O-O')return 'kurze Rochade'+check;
+  if(clean==='O-O-O')return 'lange Rochade'+check;
+
+  const m=clean.match(/^(K|D|T|L|S)?([a-h]?[1-8]?)(x?)([a-h][1-8])(?:=([DTLS]))?$/);
+  if(!m)return san;
+  const [,piece,disambiguation,capture,target,promotion]=m;
+  const name=piece?PIECE[piece]:'Bauer';
+  const from=disambiguation?` von ${disambiguation.toUpperCase()}`:'';
+  const [file,rank]=[target[0].toUpperCase(),target[1]];
+  let result=`${name}${from} ${capture?'schlägt auf':'nach'} ${file} ${rank}`;
+  if(promotion)result+=`, Umwandlung zur ${PIECE[promotion]}`;
+  return result+check;
+}
+
+function readAloud(text){
+  if(!tts)return;
+  tts.cancel();
+  if(!talk||!text)return;
+  const movePattern=/(^|[^A-Za-z0-9])((?:O-O-O|O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](?:=[DTLS])?)[+#]?)(?=$|[^A-Za-z0-9])/g;
+  const spokenText=text.replace(movePattern,(_match,prefix,move)=>prefix+spoken(move));
+  const utterance=new SpeechSynthesisUtterance(spokenText);
+  utterance.lang='de-DE';
+  tts.speak(utterance);
+}
+
+if(!tts){
+  $('talk').hidden=true;
+}else{
+  $('talk').onclick=()=>{
+    talk=!talk;
+    $('talk').textContent=talk?'🔊 Vorlesen ist an':'🔇 Vorlesen ist aus';
+    $('talk').setAttribute('aria-pressed',String(talk));
+    if(talk)readAloud(pos?$('text').textContent:'Vorlesen ist eingeschaltet.');
+    else tts.cancel();
+  };
+}
+
 function explain(i){
   if(i<0)return 'Tippe auf ▶ oder auf „Nächster Fehler“.';
   const {best,mark}=info[i];
@@ -223,6 +270,7 @@ function show(n){
   $('fill').style.width=whiteWin(fens[pos],res[pos])+'%';
   $('text').textContent=(last?`${de(last.san)}: `:'')+explain(pos-1);
   [...$('moves').children].forEach((b,i)=>b.classList.toggle('on',i===pos-1));
+  readAloud(pos?$('text').textContent:'');
 }
 $('prev').onclick=()=>show(pos-1);
 $('next').onclick=()=>show(pos+1);
