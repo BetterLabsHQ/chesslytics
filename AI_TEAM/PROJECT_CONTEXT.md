@@ -159,6 +159,7 @@ Für Änderungen gilt:
 - Änderungen und Tests ehrlich dokumentieren.
 - Keine Funktion als fertig oder getestet bezeichnen, wenn dies nicht tatsächlich zutrifft.
 - Bei unklaren Anforderungen erst Rückfragen stellen, statt Annahmen als Fakten umzusetzen.
+- Vor jeder Einführung, Umbenennung oder sonstigen Änderung eines Produkt-, Funktions-, Feature-, Metrik- oder UI-Namens ist die Marken- und Kennzeichenprüfung gemäß `AI_TEAM/BRAND_AND_NAMING_POLICY.md` verpflichtend. Ohne dokumentierte Prüfung und Freigabe darf der Name nicht übernommen werden.
 
 ## 9. Aktueller Schwerpunkt
 
