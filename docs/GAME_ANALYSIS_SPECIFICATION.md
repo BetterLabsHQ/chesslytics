@@ -15,7 +15,7 @@ Goals:
 Out of scope:
 
 - User-uploaded PGN files or manual local-file import.
-- Final approval of classification thresholds, accuracy formula, missed-opportunity rules, or engine budgets.
+- Final approval of classification thresholds, accuracy formula, missed-opportunity rules, and numeric engine resource budgets.
 - Public [Chess.com](http://Chess.com) enablement before its permission/terms gate is resolved.
 
 ## 2. Product and architecture constraints
@@ -159,6 +159,25 @@ Do not infer a missed opportunity from a single noisy evaluation swing. Validate
 - Record engine version/build, NNUE network, depth, seldepth, nodes, threads, hash, MultiPV, search limit, score type, bound flags, and analysis timestamp.
 - Pin the actual bundled engine version. Research about Stockfish 19/current master must not automatically be applied to the prototype's Stockfish 18 Lite build.
 
+
+### 8.1 Approved Chesslytics engine strategy (Decision 03 — 2026-12-29)
+
+- Use a hybrid, staged analysis model.
+- Run a consistent baseline analysis for every eligible move. MultiPV 1 remains the starting default for this baseline in the current draft; benchmark evidence may justify changing it.
+- After the baseline pass, select only objectively flagged critical positions for a deeper second pass. Critical-position triggers must be explicit, measurable, versioned, and validated against curated positions and complete games.
+- The deeper pass may allocate additional search effort and examine candidate continuations where justified. The exact second-pass method is not fixed by this decision.
+- Do not set arbitrary numeric limits. Choose baseline and deeper-pass depth, node, and/or time budgets only after benchmarking analysis quality, consistency, runtime, and resource cost on the target engine build and representative environments.
+- Preserve the baseline result and record any deeper-pass result separately, including the engine build and search parameters. A deeper pass must not silently disguise an incomplete or invalid baseline result.
+
+### 8.2 Partial analysis and timeout retry (Decisions 01–02 — 2026-12-29)
+
+- A game analysis may complete as a partial analysis when one or more move results remain unavailable.
+- Mark every unavailable move clearly (for example, `Analysis Unavailable`), show the completed/total count, and label aggregate metrics such as Accuracy as incomplete.
+- Never substitute a missing or invalid engine result with a default score such as 0 cp. Do not present a partial result as a complete game analysis.
+- An individual move-analysis timeout triggers exactly one automatic retry for that move.
+- If the retry also fails, mark that move unavailable and continue analysing the remaining moves. Do not retry indefinitely.
+- Non-timeout invalid results and engine errors must remain typed failures/incomplete results; they must not be silently accepted as successful evaluations.
+
 ## 9. Prototype findings to validate
 
 The current prototype review identified these implementation facts or risks:
@@ -216,6 +235,8 @@ The analysis subsystem is not ready for production until:
 - Score perspective, mate handling, bounds, and terminal states are covered by automated tests.
 - The move-loss method, classification thresholds, accuracy formula, and missed-opportunity definition are explicitly approved and versioned.
 - Benchmark positions and complete games produce reproducible results under a pinned engine configuration.
+- The hybrid baseline/deeper-pass strategy is tested on curated positions and complete games; critical-position triggers are measurable and versioned, and numeric budgets are justified by recorded quality, consistency, runtime, and resource-cost results.
+- Partial-analysis behavior and the one-retry timeout policy are covered by automated tests, including unavailable-move labeling, completion counts, incomplete aggregate metrics, and continuation after a failed retry.
 - Import adapters for Lichess and [Chess.com](http://Chess.com) meet the same contract and error-handling standards.
 - The production import architecture matches the approved server-side/shared-pipeline design.
 - Platform-specific API and permission gates are satisfied before public enablement.
@@ -226,8 +247,8 @@ The analysis subsystem is not ready for production until:
 2. Approve a classification scale and thresholds, with explicit units.
 3. Choose and version the game-accuracy model and aggregation method.
 4. Define missed-opportunity criteria and validation set.
-5. Choose fixed-depth, fixed-node, or adaptive search limits after benchmarking.
-6. Decide whether targeted second-pass analysis is needed for flagged moves.
+5. Benchmark and choose the exact baseline and deeper-pass resource budgets (depth, nodes, and/or time) for the pinned engine build and target environments.
+6. Define and validate objective critical-position triggers and the deeper-pass procedure, including whether targeted candidate analysis or MultiPV changes are justified.
 7. Confirm exact storage and pipeline architecture in implementation design.
 
-<b>Decision status:</b> None of the above open decisions is approved by this draft. This document records a technical proposal and validation requirements only.
+<b>Decision status:</b> Decisions 01–03 in Sections 8.1–8.2 are approved product/quality policies. The remaining items in Section 12 are still open and must be resolved through explicit decisions and benchmark evidence. This document remains a preliminary technical specification, not a blanket approval of every proposed implementation detail.
