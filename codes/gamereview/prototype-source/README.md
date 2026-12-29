@@ -1,14 +1,10 @@
 # Prototype-Source – Chesslytics
 
 ## Zweck
-Dieser Ordner enthält den entpackten Quellcode des bestehenden Chesslytics-Prototyps. Er dient als Grundlage für die technische Bestandsaufnahme und unabhängige Code-Reviews.
+Dieser Ordner enthält derzeit nur diese README-Datei. Er enthält **nicht** den entpackten Quellcode des Prototyps. Die aktuell im Repository vorhandenen Laufzeitdateien liegen auf `main` unter `features/game-analysis/prototype/`. Sie dürfen nicht ohne weiteren Nachweis als vollständige oder byte-identische Kopie des früheren ZIP-Archivs bezeichnet werden.
 
 ## Herkunft
-Die Dateien stammen aus dem bestehenden Archiv:
-
-`codes/gamereview/chesslyt-analyse-gefixt.zip`
-
-Die Ordner- und Dateistruktur des Archivs soll beim Entpacken möglichst unverändert übernommen werden.
+Historische Herkunftsangabe: `codes/gamereview/chesslyt-analyse-gefixt.zip`. Dieses Archiv wurde am 28.12.2026 durch Commit `24f3da77930c6300eefcba753cac5d8bdb65f5f4` aus GitHub entfernt. Das Archiv selbst ist in den aktuell geprüften Repository-Refs nicht vorhanden. Die frühere Anweisung, es zu entpacken, ist daher nicht ausführbar, solange der Projektverantwortliche keine separate Originalkopie bereitstellt.
 
 ## Verwendung
 - Lies die Dateien zur Analyse des bestehenden Prototyps.
@@ -23,8 +19,8 @@ Die Ordner- und Dateistruktur des Archivs soll beim Entpacken möglichst unverä
 - Bestehende Funktionen gelten nicht automatisch als geprüft, sicher oder produktionsreif.
 
 ## Änderungsregeln
-- Dateien in diesem Ordner dürfen für Analyse und Review gelesen werden.
-- Ändere oder lösche den Prototyp-Code nicht im Rahmen einer reinen Bestandsaufnahme.
+- Diese README darf für Analyse und Review gelesen werden; der Ordner enthält aktuell keinen Prototyp-Quellcode.
+- Die Dateien unter `features/game-analysis/prototype/` sind der aktuell verfügbare Repository-Prototyp und dürfen im Rahmen einer reinen Bestandsaufnahme nicht geändert oder gelöscht werden.
 - Führe unbekannte Skripte oder ausführbare Dateien nicht ungeprüft aus.
 - Übernimm keine API-Schlüssel, Passwörter, Tokens oder sonstigen Geheimnisse in das Repository. Falls solche Daten gefunden werden, dokumentiere nur den Fundort und informiere den Projektverantwortlichen.
 - Größere Änderungen benötigen einen eigenen Auftrag und sollen über einen separaten Branch und Pull Request erfolgen.
