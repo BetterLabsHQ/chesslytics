@@ -7,7 +7,10 @@
 
 - Die bestehende Projektgrundlage in `PROJECT_CONTEXT.md`, `DECISIONS.md` und `TEAM_RULES.md` hat Vorrang.
 - Die höchste Priorität bleibt eine korrekte, reproduzierbare Partieanalyse.
-- Lichess bleibt der erste Importanbieter. Chess.com bleibt bis zur schriftlichen Klärung blockiert.
+- Lichess und Chess.com haben die gleiche Produktpriorität. Beide Plattformadapter werden gegen dasselbe plattformneutrale Spiels schema und dieselbe Analysepipeline entwickelt und getestet.
+- Implementierungsreihenfolge und öffentliche Freigabereihenfolge sind getrennte Entscheidungen. Die Produktionsfreigabe jeder Plattform richtet sich nach nachgewiesener technischer Zuverlässigkeit, API-Anforderungen und Berechtigungs-/Permission-Gates; es gibt keine dauerhafte Lichess-first-Präferenz.
+- Chess.com darf vor dem Launch intern entwickelt und getestet werden. Vor der öffentlichen Produktionsnutzung ist eine schriftliche Klärung/Genehmigung für die geplante Analyseverwendung erforderlich, sofern die geltenden Bedingungen diese nicht eindeutig abdecken. Eine Genehmigung ist derzeit nicht bestätigt.
+- Lichess muss ebenfalls seine dokumentierten Anforderungen an User-Agent, serielle Anfragen, Rate Limits und Datenverarbeitung erfüllen.
 - Kein Nutzer-Upload und kein manueller Import von PGN-Dateien. Interne Verarbeitung von Plattformdaten bleibt zulässig.
 - Pro Aufgabe gibt es genau einen verantwortlichen Agenten.
 - Agenten arbeiten möglichst in getrennten Branches. Keine unkoordinierten parallelen Änderungen an denselben Dateien.
@@ -44,7 +47,7 @@
 ## 4. Regeln gegen Agentenkonflikte
 
 - Nie zwei Agenten gleichzeitig dieselbe Datei bearbeiten lassen.
-- Vor Beginn Branch und aktuellen Repository-Stand prüfen.
+- Vor Arbeitsbeginn Branch und aktuellen Repository-Stand prüfen.
 - Pro Aufgabe eine verantwortliche KI; Reviewer dürfen Änderungen vorschlagen, aber nicht stillschweigend parallel implementieren.
 - Jeder Commit erhält die in `TEAM_RULES.md` definierte Agenten-Kennzeichnung.
 - Secrets, API-Schlüssel und private Nutzerdaten dürfen nicht in Prompts, Logs oder Repository-Dateien gelangen.
@@ -80,8 +83,10 @@
 
 Bei Änderungen an Import oder Analyse müssen – soweit für die Aufgabe relevant – folgende Punkte geprüft werden:
 
-- Lichess-Import bleibt der MVP-Priorität entsprechend zuerst umgesetzt.
-- Chess.com-Integration wird nicht vor schriftlicher Klärung aktiviert.
+- Lichess- und Chess.com-Adapter haben dieselbe Produktpriorität und erfüllen denselben gemeinsamen Importvertrag.
+- Keine Plattform erhält allein aufgrund einer festen Reihenfolge Vorrang; Produktionsfreigaben erfolgen pro Plattform anhand ihrer technischen, Zuverlässigkeits-, API- und Permission-Gates.
+- Chess.com wird nicht für öffentliche Nutzer aktiviert, bevor die erforderliche schriftliche Klärung/Genehmigung für die geplante Nutzung vorliegt.
+- Lichess erfüllt vor öffentlicher Freigabe seine dokumentierten User-Agent-, Serialisierungs-, Rate-Limit- und Datenhandhabungsanforderungen.
 - Import per Benutzername; kein Nutzer-PGN-Upload.
 - Plattform-Adapter, internes Spielformat und Analyse-Engine bleiben getrennt.
 - Stockfish ist die Quelle für Engine-Bewertungen und Varianten.
