@@ -150,6 +150,7 @@ Wichtige Dokumente:
 - `AI_TEAM/DEVELOPMENT_LOG.md` – Entwicklungsfortschritt und Änderungen.
 - `AI_TEAM/CODE_REVIEW.md` – Code-Reviews und festgestellte Probleme.
 - `AI_TEAM/DECISIONS.md` – Freigegebene technische und organisatorische Entscheidungen.
+- `AI_TEAM/PRODUCT_NAMING_PROPOSALS.md` – Vorgeschlagene Produkt- und Funktionsnamen; Kandidaten bis zur dokumentierten rechtlichen Prüfung.
 
 Für Änderungen gilt:
 
