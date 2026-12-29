@@ -7,7 +7,7 @@
 
 - Die bestehende Projektgrundlage in `PROJECT_CONTEXT.md`, `DECISIONS.md` und `TEAM_RULES.md` hat Vorrang.
 - Die höchste Priorität bleibt eine korrekte, reproduzierbare Partieanalyse.
-- Lichess und Chess.com haben die gleiche Produktpriorität. Beide Plattformadapter werden gegen dasselbe plattformneutrale Spiels schema und dieselbe Analysepipeline entwickelt und getestet.
+- Lichess und Chess.com haben die gleiche Produktpriorität. Beide Plattformadapter werden gegen dasselbe plattformneutrale Spieleschema und dieselbe Analysepipeline entwickelt und getestet.
 - Implementierungsreihenfolge und öffentliche Freigabereihenfolge sind getrennte Entscheidungen. Die Produktionsfreigabe jeder Plattform richtet sich nach nachgewiesener technischer Zuverlässigkeit, API-Anforderungen und Berechtigungs-/Permission-Gates; es gibt keine dauerhafte Lichess-first-Präferenz.
 - Chess.com darf vor dem Launch intern entwickelt und getestet werden. Vor der öffentlichen Produktionsnutzung ist eine schriftliche Klärung/Genehmigung für die geplante Analyseverwendung erforderlich, sofern die geltenden Bedingungen diese nicht eindeutig abdecken. Eine Genehmigung ist derzeit nicht bestätigt.
 - Lichess muss ebenfalls seine dokumentierten Anforderungen an User-Agent, serielle Anfragen, Rate Limits und Datenverarbeitung erfüllen.
