@@ -13,6 +13,15 @@ Chesslytics is a chess game-analysis and improvement platform. Its goal is to he
 - Do not describe the website as publicly available or released until the project owner explicitly confirms the launch.
 - Before a release, verify the production deployment, domain configuration, and the actual application routes.
 
+## Initial website publishing direction
+
+- Wix and Wix/Velo are excluded from Chesslytics and must not be used.
+- The initial public website is intended to be published through Figma on a Figma-provided subdomain.
+- The exact Figma publishing product, availability of the desired subdomain, and technical scope still need verification.
+- A custom domain is not required for the initial publication.
+- This direction does not mean that Figma hosts the custom-coded Chesslytics application backend, game-import services, or Stockfish analysis runtime. Those components still require a suitable deployment architecture.
+- No Figma publication has been confirmed yet; do not invent or advertise a live URL.
+
 ## Current priority
 1. Develop the Lichess and Chess.com username-based source adapters as equal product priorities.
 2. Normalise both platforms into one canonical internal game model and shared analysis pipeline.
@@ -46,7 +55,7 @@ Both platform adapters should be investigated, implemented, and tested in parall
 | `codes/` | Prototype and application source, when present |
 
 ## Team
-ChatGPT coordinates; Claude is the primary developer; GitHub Copilot supports coding and tests; Perplexity researches and verifies sources; DeepSeek performs independent reviews. Figma is the selected tool for interface design and UI prototypes. Wix/Velo is excluded from the Chesslytics project. The product will be built as a custom-coded web application. Vercel is a possible hosting option, but the final hosting architecture is not fixed.
+ChatGPT coordinates; Claude is the primary developer; GitHub Copilot supports coding and tests; Perplexity researches and verifies sources; DeepSeek performs independent reviews. Figma is the selected tool for interface design and UI prototypes and is the intended initial publishing route for the public website via a Figma-provided subdomain. Wix/Velo is excluded from the Chesslytics project. The product will be built as a custom-coded web application. Figma's suitability for hosting the full application/backend is not assumed; Vercel remains a possible option for application/backend components, but the final hosting architecture is not fixed.
 
 ## Current status
 Use `AI_TEAM/TASK_BOARD.md` for actual task status. Documentation alone does not prove that a feature is implemented. The prototype ZIP referenced by earlier audit prompts was not found in the inspected `main` tree; its location or upload status still needs checking.
