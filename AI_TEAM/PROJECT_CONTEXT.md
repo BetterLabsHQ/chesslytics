@@ -15,6 +15,15 @@ Verbindliche Regeln für alle KI-Agenten und Mitwirkenden:
 - Vor der Veröffentlichung müssen das Produktionsdeployment, die Domain-Konfiguration und die tatsächlichen Anwendungsrouten geprüft werden.
 - Website- und Deployment-Audits müssen den unveröffentlichten Entwicklungsstatus berücksichtigen und dürfen fehlende öffentliche Erreichbarkeit nicht als Release-Fehler einstufen.
 
+### Initiale Veröffentlichungsrichtung (2026-12-30)
+
+- Wix wird nicht mehr verwendet und bleibt für Chesslytics ausgeschlossen.
+- Die erste öffentliche Website soll über Figma auf einer von Figma bereitgestellten Subdomain veröffentlicht werden.
+- Das genaue Figma-Publishing-Produkt, die Verfügbarkeit der gewünschten Subdomain und der technische Umfang müssen noch verifiziert werden.
+- Für die erste Veröffentlichung ist keine eigene Domain erforderlich.
+- Diese Entscheidung bedeutet nicht, dass Figma automatisch das Backend der individuell programmierten Chesslytics-Anwendung, den Partieimport oder die Stockfish-Analyse ausführt. Für diese Komponenten ist weiterhin eine geeignete Deployment-Architektur erforderlich.
+- Die Website ist noch nicht veröffentlicht; es gibt keine bestätigte Live-URL.
+
 ## 1. Projektübersicht
 
 **Chesslytics** ist eine Plattform zur Analyse und Verbesserung des eigenen Schachspiels. Sie soll nicht nur anzeigen, welcher Zug gut oder schlecht war, sondern verständlich erklären, warum eine Entscheidung problematisch oder stark war und wie sich Spieler langfristig verbessern können.
