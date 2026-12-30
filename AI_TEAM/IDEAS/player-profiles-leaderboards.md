@@ -26,6 +26,8 @@ The initial target-audience recommendation was ambitious, regular online chess i
 - Only statistics the profile owner has made visible may be used in public comparisons.
 - The owner can change the profile back to private.
 - Public profiles may show historical development over time, including opening, middlegame, endgame, and other statistics the owner has made visible.
+- **Primary development metric:** the player's Elo/rating history over time is the most important development indicator on the profile.
+- **Separate platform histories:** Chess.com and Lichess rating histories must be displayed separately. Users can choose which platform's history to view. Do not combine the two rating curves into one.
 - Individual profile elements/statistics should have granular visibility controls.
 
 ## 4. Leaderboards — confirmed decisions
