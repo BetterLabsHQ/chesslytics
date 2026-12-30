@@ -1,9 +1,9 @@
 # Chesslytics – Architekturentscheidungen
 
 > **Zweck:** Festhalten der technischen Leitlinien und verbindlichen Produktvorgaben für die Partieanalyse.  
-> **Stand:** 28.12.2026  
+> **Stand:** 30.12.2026  
 > **Geltungsbereich:** MVP der Partieanalyse  
-> **Wichtig:** Dieses Dokument legt die Architektur auf Komponenten- und Datenfluss-Ebene fest. Es legt noch kein konkretes Framework, Hostingprodukt oder Datenbanksystem fest.
+> **Wichtig:** Dieses Dokument legt die Architektur auf Komponenten- und Datenfluss-Ebene fest. Es legt noch kein konkretes Framework, Backend-Hostingprodukt oder Datenbanksystem fest.
 
 ## 1. Entscheidungsstatus
 
@@ -20,9 +20,11 @@ Die Einträge sind in drei Gruppen unterteilt:
 **Status:** Festgelegt
 
 - Wix und Wix/Velo sind für Chesslytics ausgeschlossen und sollen nicht als Website- oder Anwendungsplattform verwendet werden.
-- Figma wird für Interface-Designs und UI-Prototypen verwendet.
-- Die Chesslytics-Plattform selbst wird als eigenständige, individuell programmierte Web-App umgesetzt.
-- Vercel bleibt eine mögliche Hosting-Option; der endgültige Hosting-Anbieter ist noch nicht entschieden.
+- Figma wird für Interface-Designs und UI-Prototypen verwendet. Die erste öffentliche Website soll über Figma auf einer von Figma bereitgestellten Subdomain veröffentlicht werden.
+- Das genaue Figma-Publishing-Produkt, die Verfügbarkeit der gewünschten Subdomain und der technische Umfang müssen vor Veröffentlichung verifiziert werden.
+- Für die erste Veröffentlichung ist keine eigene Domain erforderlich.
+- Die Chesslytics-Plattform selbst wird als eigenständige, individuell programmierte Web-App umgesetzt. Die Figma-Veröffentlichung ist nicht als Hosting für Backend, Partieimport oder Stockfish-Analyse-Runtime bestätigt.
+- Vercel bleibt eine mögliche Hosting-Option für Anwendungs-/Backend-Komponenten; der endgültige Hosting-Anbieter ist noch nicht entschieden.
 
 ### DEC-001 – Import ausschließlich per Benutzername
 
@@ -161,7 +163,7 @@ Folgende Punkte werden nicht ohne technische Prüfung festgelegt:
 4. **Stockfish-Ausführung:** Browser/WASM-Worker oder serverseitig.
 5. **Importumfang:** Standardanzahl, vollständige Historie und Synchronisierungsstrategie.
 6. **Konten und Datenschutz:** Nutzerkonten, Einwilligungen, Löschkonzept und Aufbewahrungsdauer.
-7. **Hosting:** endgültiger Hosting-Anbieter; Vercel ist derzeit nur eine mögliche Option.
+7. **Hosting:** endgültiger Hosting-Anbieter für Backend-/Anwendungskomponenten; Vercel ist derzeit nur eine mögliche Option.
 8. **Chess.com:** Umfang und Bedingungen einer möglichen schriftlichen Freigabe.
 9. **Zugklassifikationen:** Die zuletzt freigegebene Chesslytics-Klassifikationsspezifikation muss vor der Implementierung herangezogen werden.
 
