@@ -21,7 +21,6 @@ Die Einträge sind in drei Gruppen unterteilt:
 
 - Wix und Wix/Velo sind für Chesslytics ausgeschlossen und sollen nicht als Website- oder Anwendungsplattform verwendet werden.
 - Figma Make ist das vom Projektinhaber verwendete und bestätigte Tool für die Erstellung und Veröffentlichung der Chesslytics-Web-App.
-- Figma Make ist damit die festgelegte Plattformrichtung; Figma Sites ist kein offener Projektblocker und wird nicht als alternative oder notwendige Migration im Arbeitsplan geführt.
 - Die konkrete Figma-Make-Konfiguration für Backend, Datenbank, Authentifizierung, Datenregion, GitHub-Workflow, Exportierbarkeit und laufende Kosten muss noch anhand des tatsächlichen Projekts verifiziert werden.
 - Die GitHub-Repository-Regel bleibt bestehen: GitHub ist die Quelle der Wahrheit für Code und gemergte Änderungen. Der konkrete Arbeitsablauf zwischen Figma Make und GitHub muss damit vereinbar sein.
 - Eine eigene Domain ist für die erste Veröffentlichung nicht als Voraussetzung festgelegt.
