@@ -64,24 +64,15 @@ Regeln:
 - Pull Requests mit mehreren Commits müssen in jedem Commit die passende Kennzeichnung enthalten.
 - Fehlt die Kennzeichnung oder ist sie unbekannt, muss der Watcher den Urheber als **UNVERIFIED** melden. Er darf den Agenten nicht anhand des GitHub-Kontos erraten.
 
-### 5.2 Automatische KI-Erwähnungen in GitHub
-Der Workflow `.github/workflows/agent-mention-router.yml` verarbeitet neue Kommentare in Issues und Pull Requests. Bei einer unterstützten Erwähnung leitet er den Kommentar automatisch an den passenden API-Anbieter weiter und veröffentlicht die Antwort als GitHub-Kommentar.
+### 5.2 Automatische KI-Erwähnungen in GitHub — DEAKTIVIERT
 
-| Erwähnung | Status |
-|---|---|
-| `@Claude` | Router unterstützt API-Aufruf; API-Secret erforderlich |
-| `@ChatGPT` | Router unterstützt API-Aufruf; API-Secret erforderlich |
-| `@DeepSeek` | Router unterstützt API-Aufruf; API-Secret erforderlich |
-| `@Perplexity` | Router unterstützt API-Aufruf; API-Secret erforderlich |
-| `@Copilot` / `@copilot-agent` | Nicht Bestandteil dieses Routers; Copilot separat über die nativen GitHub-Funktionen nutzen, soweit verfügbar |
+**Status: STILLGELEGT. Der Mention-Router darf derzeit nicht genutzt werden und soll ausdrücklich nicht genutzt werden.**
 
-Voraussetzungen und Grenzen:
-- Für Claude, ChatGPT, DeepSeek und Perplexity muss der jeweilige API-Schlüssel als GitHub-Repository-Secret hinterlegt sein. Website-Abonnements enthalten nicht automatisch API-Guthaben; API-Aufrufe können separat kostenpflichtig sein.
-- Ohne den jeweiligen API-Schlüssel kann der Router die Erwähnung erkennen und eine entsprechende Hinweismeldung ausgeben, aber keine Antwort des externen KI-Anbieters abrufen.
-- Nur Projektmitglieder mit Schreibrechten oder höher dürfen API-Aufrufe auslösen. Bot-Kommentare werden ignoriert.
-- Der Router antwortet derzeit nur in Kommentaren. Er ändert keine Dateien, erstellt keine Commits und öffnet keine Pull Requests.
-- GitHub Copilot wird nicht automatisch durch diesen Router aufgerufen. Seine Verfügbarkeit hängt von den aktivierten GitHub-Copilot-Funktionen und dem passenden Plan ab.
-- Die erste erkannte unterstützte Agenten-Erwähnung im Kommentar wird verarbeitet.
+- Der Workflow `.github/workflows/agent-mention-router.yml` bleibt als Referenz im Repository erhalten, ist aber technisch deaktiviert.
+- Automatische Erwähnungen in Issue- und PR-Kommentaren lösen keine KI-Aufrufe und keine automatischen Antworten mehr aus.
+- Die Implementierung wird weder gelöscht noch durch manuelle Ausführung aktiviert.
+- Eine Reaktivierung oder erneute Nutzung ist nur nach ausdrücklicher Freigabe des Projektverantwortlichen zulässig.
+- Bis dahin müssen Agenten-Anfragen manuell über die jeweiligen KI-Oberflächen bearbeitet werden. GitHub Copilot kann unabhängig davon über native GitHub-Funktionen verwendet werden, soweit verfügbar.
 
 ### 5.3 Manuelle tägliche Mention-Kontrolle
 Solange keine kostenpflichtigen API-Schlüssel eingerichtet sind, kann das Team die Mentions manuell bearbeiten:
