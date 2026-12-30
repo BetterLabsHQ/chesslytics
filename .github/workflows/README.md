@@ -44,21 +44,8 @@ Wix is a platform, not an AI agent. Direct Wix-related changes may use `[Wix]`; 
 The watcher is read-only: it does not edit, approve, merge or revert changes.
 
 
-## Agent Mention Router
+## Agent Mention Router — DISABLED
 
-`agent-mention-router.yml` listens for newly created comments in Issues and Pull Requests. It routes the first explicit supported mention to that provider's API and posts the answer as a new comment.
+**Status: DISABLED / DO NOT USE.** The mention router is retained in the repository for reference, but it is technically inactive. It must not be used, manually re-enabled, or relied on to process GitHub comments. New Issue or Pull Request comments do not trigger provider API calls or automatic replies.
 
-| Mention | Provider | Required repository secret |
-|---|---|---|
-| `@Claude` | Anthropic | `ANTHROPIC_API_KEY` |
-| `@ChatGPT` | OpenAI | `OPENAI_API_KEY` |
-| `@DeepSeek` | DeepSeek | `DEEPSEEK_API_KEY` |
-| `@Perplexity` | Perplexity | `PERPLEXITY_API_KEY` |
-
-Add keys under **Settings → Secrets and variables → Actions → New repository secret**. Never commit API keys to files. Optional model overrides can be configured as Actions variables: `CLAUDE_MODEL`, `OPENAI_MODEL`, `DEEPSEEK_MODEL`, and `PERPLEXITY_MODEL`.
-
-Only comments whose GitHub author association is OWNER, MEMBER, or COLLABORATOR can trigger provider calls; comments from public visitors are ignored. Bot comments are ignored to prevent loops. The workflow sends the issue/PR title, description, triggering comment, and selected Chesslytics context/rules to the chosen provider. It is comment-only: it does not edit files, commit code, or open pull requests.
-
-**API billing is separate from ChatGPT/Claude website subscriptions.** A provider API key may incur usage charges. A missing key produces a setup note instead of an API call.
-
-GitHub Copilot is handled through GitHub's native Copilot coding-agent support rather than this API router. To request code changes, mention `@copilot` in a pull request comment (when Copilot coding agent is enabled) or assign an Issue to Copilot. Wix is a platform, not a conversational AI agent.
+Reactivation requires explicit approval from the Chesslytics project owner. Until then, handle agent requests manually through the relevant AI interfaces. Native GitHub Copilot features, where available, are separate from this router.
