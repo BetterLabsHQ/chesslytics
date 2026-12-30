@@ -18,7 +18,7 @@ The initial target-audience recommendation was ambitious, regular online chess i
 - Profiles should present statistics graphically.
 - Candidate metrics discussed include playing style (for example aggression/defensiveness) and tactical/positional indicators such as hanging pieces.
 - Users should be able to select which statistics/profile elements they want to inspect.
-- Users can search for profiles using a chess-platform username.
+- Users can search for profiles using a Chess.com or Lichess username.
 - Users may optionally save profiles.
 - Users can compare their profile with another player's profile.
 - Public visibility is opt-in: a profile is private unless the player chooses to make it public.
@@ -41,13 +41,15 @@ Leaderboards should cover statistical categories such as:
 The exact metric definitions, formulas, and category names remain to be specified and validated. Labels such as “aggressiveness” must be backed by transparent, reproducible measurements rather than subjective AI judgements.
 
 Leaderboards must be separated by:
-- platform: Chess.com and Lichess independently;
-- rating bands: groups of 200 rating points;
-- time control: Bullet, Blitz, Rapid, and Daily (the user's “täglich” was interpreted as Daily Chess/correspondence chess).
+- **Platform:** Chess.com and Lichess independently.
+- **Rating bands:** fixed 200-point intervals, starting at 0 separately on each platform (for example, 0–199, 200–399, 400–599, and so on).
+- **Time control:** Bullet, Blitz, Rapid, and Daily. Daily means Chess.com Daily Chess and Lichess Correspondence Chess (Fernschach). The platform leaderboards remain separate.
 
 Eligibility and activity:
 - At least **5 analyzed games** are required before a player can appear in a leaderboard.
 - A player must have played at least **one game in each calendar week**, measured Monday through Sunday, to count as active.
+- If a player plays no game during a Monday–Sunday week, the player is removed from the leaderboard immediately after that week ends. There is **no additional grace period**; the current Monday–Sunday week is the full activity window.
+- The number of analyzed games behind a statistic/ranking should be displayed so users can assess its sample size.
 
 ## 5. Fairness and data-quality requirements
 
@@ -57,16 +59,12 @@ These are necessary design constraints inferred from the confirmed rules and sho
 - Keep time controls separate; performance in Bullet, Blitz, Rapid, and Daily should not be mixed.
 - Display the number of analyzed games behind a statistic/ranking so users can judge sample size.
 - Define every leaderboard metric precisely and calculate it from reproducible game-analysis data.
-- Consider whether rating band assignment should use current platform rating and the relevant time control; the exact rule is still open.
+- The rating-band boundaries are fixed in 200-point increments from 0, but the rating used to assign a player to a band remains undecided.
 
 ## 6. Open questions — not decided
 
-- What happens to a player who misses the weekly activity requirement: immediate removal from the leaderboard, or a grace period?
-- Does “Daily” specifically mean Chess.com Daily Chess and the corresponding Lichess correspondence format? This interpretation should be confirmed.
-- Are the 200-point bands anchored at 0 on both platforms, and how should rating boundaries work for each platform?
 - Which rating is used for eligibility and band placement: current rating, rating at game time, or a rolling average?
 - How are players handled when they have fewer than five analyzed games in a particular time control?
-- How many weeks of inactivity are allowed before a player is considered inactive?
 - Which metrics are reliable enough to publish, and what minimum sample size is appropriate for each metric?
 - What exact statistics can be selected, compared, and made public?
 - How will user identity, username changes, profile ownership, privacy requests, and moderation be handled?
@@ -76,7 +74,7 @@ These are necessary design constraints inferred from the confirmed rules and sho
 ## 7. Risks and validation notes
 
 - Five analyzed games is a low sample size for many performance metrics. The ranking should clearly disclose sample size, and category-specific higher thresholds may be needed after testing.
-- Requiring weekly activity may improve freshness but could make leaderboards feel unstable or penalize casual players. The grace-period policy remains open.
+- Immediate removal after a missed Monday–Sunday activity week may make leaderboards less suitable for casual players or more volatile. The owner has nevertheless confirmed this rule; its product impact should be measured rather than silently changing the policy.
 - Public discoverability and comparison require clear privacy controls and a straightforward way to revoke public visibility.
 - Style metrics can be misleading if labels are not tied to transparent definitions.
 - Elo bands alone may not guarantee fair comparison; time control, platform, game volume, and metric-specific data sufficiency also matter.
@@ -84,4 +82,4 @@ These are necessary design constraints inferred from the confirmed rules and sho
 
 ## 8. Next steps
 
-Continue the RoastMe interview to resolve activity expiry/grace period, Daily Chess interpretation, metric definitions, privacy and MVP scope. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
+Continue the RoastMe interview to resolve metric definitions, privacy and MVP scope. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
