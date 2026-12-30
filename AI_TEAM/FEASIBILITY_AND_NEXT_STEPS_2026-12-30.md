@@ -43,7 +43,7 @@ Task 1's read-only restriction applies to Task 1 only; it does not override the 
 - Keep unapproved architecture choices and unresolved owner decisions open.
 
 ### Phase B — Complete the Figma Make production setup
-- Figma Make is the chosen platform. Verify the concrete publishing configuration, app/backend architecture, GitHub source-of-truth workflow, code exportability, data region, authentication, privacy, cost and lock-in. Do not reopen the Figma Sites decision.
+- Figma Make is the chosen platform. Verify the concrete publishing configuration, app/backend architecture, GitHub source-of-truth workflow, code exportability, data region, authentication, privacy, cost and lock-in. Do not reopen the 
 - Decide which backend/database/authentication components are still needed alongside Figma Make; keep any unresolved choices explicit.
 - Decide hosting, database, accounts, persistence, deletion/export and permissions.
 - Compare browser/WASM Stockfish with server-side analysis using real runtime/device/cost measurements.
