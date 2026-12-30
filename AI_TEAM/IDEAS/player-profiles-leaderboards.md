@@ -36,6 +36,13 @@ The initial target-audience recommendation was ambitious, regular online chess i
 - Individual profile elements/statistics should have granular visibility controls.
 - **Per-time-control profile-statistic threshold:** a statistic for a particular time control is displayed only when at least **5 games have been analyzed in that time control**. If a time control has fewer than 5 analyzed games, hide that time control's statistics; continue displaying statistics for other time controls that independently meet the threshold. This display rule is distinct from the separate minimum of 5 analyzed games required for leaderboard eligibility.
 
+### Standard profile view and extended statistics
+
+- **Curated default profile:** the standard view should contain Elo development, opening strength, middlegame strength, endgame strength, tactical performance, and error rate.
+- **Extended statistics:** in addition to the curated default selection, more detailed statistics should be available for advanced users.
+- **Extended-statistics categories:** tactics, positional play, playing style, and game phases. These four categories are the confirmed organizing structure; the individual metrics remain to be defined.
+- **Playing-style visualization:** playing-style dimensions should be visualized as a radar chart. The exact dimensions, scales, and calculation method remain open.
+
 ## 4. Leaderboards — confirmed decisions
 
 Leaderboards should cover statistical categories such as:
