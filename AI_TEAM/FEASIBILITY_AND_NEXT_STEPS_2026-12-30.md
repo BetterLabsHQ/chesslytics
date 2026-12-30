@@ -3,7 +3,7 @@
 **Status:** Planning document; no tasks dispatched and no production decisions made by this document.
 
 ## Executive summary
-Chesslytics is technically feasible, but not production-ready. Main blockers: unresolved Chess.com permission for the specific commercial/automated AI use; Figma Sites retirement on 2027-02-01 and unresolved publishing/backend architecture; no production backend/database/auth/persistence decision; incomplete proof of engine/import reliability; privacy and account-ownership controls for profiles; ongoing hosting/AI/analysis costs; GPLv3, trademark, minors/contracts and public-site compliance.
+Chesslytics is technically feasible, but not production-ready. Main blockers: unresolved Chess.com permission for the specific commercial/automated AI use; Figma Make's concrete backend/deployment setup, data region, GitHub workflow and future costs still need verification; no complete production architecture/database/auth/persistence decision; incomplete proof of engine/import reliability; privacy and account-ownership controls for profiles; ongoing hosting/AI/analysis costs; GPLv3, trademark, minors/contracts and public-site compliance.
 
 ## 1. First: Claude must complete the three already-confirmed assignments
 The project owner explicitly confirmed three distinct active Claude workstreams. Keep them separate; do not insert a fourth task or infer that Claude has started/completed anything without evidence.
@@ -42,8 +42,9 @@ Task 1's read-only restriction applies to Task 1 only; it does not override the 
 - Produce one consistent, versioned game-analysis specification and prioritized fix/test plan.
 - Keep unapproved architecture choices and unresolved owner decisions open.
 
-### Phase B — Decide production architecture
-- Compare Figma Make and alternatives for GitHub source-of-truth workflow, backend needs, code exportability, data region, authentication, privacy, cost and lock-in.
+### Phase B — Complete the Figma Make production setup
+- Figma Make is the chosen platform. Verify the concrete publishing configuration, app/backend architecture, GitHub source-of-truth workflow, code exportability, data region, authentication, privacy, cost and lock-in. Do not reopen the Figma Sites decision.
+- Decide which backend/database/authentication components are still needed alongside Figma Make; keep any unresolved choices explicit.
 - Decide hosting, database, accounts, persistence, deletion/export and permissions.
 - Compare browser/WASM Stockfish with server-side analysis using real runtime/device/cost measurements.
 
@@ -83,7 +84,7 @@ Task 1's read-only restriction applies to Task 1 only; it does not override the 
 | AI explanations/coach | Use validated engine output only; minimise transmitted personal data; account for API costs, AI transparency and age-appropriate safeguards. |
 | Profiles/comparisons | Username alone does not prove account ownership. Verify control; only compare explicitly released stats; support privacy revocation and deletion. |
 | Leaderboards | Metric definitions and sample sizes need validation; five games may be too few. Keep platform/time-control groups separate; decide rating snapshot and Daily activity rules. |
-| Infrastructure | No production backend/database/auth/persistence verified. Figma Sites retires 2027-02-01; evaluate Figma Make vs alternatives without sacrificing GitHub code control. |
+| Infrastructure | No production backend/database/auth/persistence verified. Figma Make is the chosen platform; verify the concrete backend/deployment setup, GitHub workflow, data region, privacy, exportability and costs. |
 | Budget | No reliable total until stack, model, traffic and analysis volume are known. Example Vercel Pro + Supabase Pro: about $45/month before overages/tax; not an approved stack. |
 | Privacy/compliance | Usernames, games, ratings and profiles can be personal data. Prepare GDPR controls, contracts, retention/deletion, security, imprint and consent requirements. |
 | Minor owner | Provider contracts/business steps need guardian/legal review; do not independently enter paid contracts or begin business operation without required approvals. |
@@ -96,7 +97,7 @@ Task 1's read-only restriction applies to Task 1 only; it does not override the 
 - Branch search found `research/ch-001-002-import-apis`, but did not find `feature/game-analysis-import`. Broad branch search returned a pagination cursor, so it was not a complete branch inventory. Verify exact branches before work.
 - GitHub Task Board and Notion AI Team confirm three separate Claude assignments. Live Claude sessions were not independently verified; status is based on explicit owner confirmation.
 - **CH-013 prompt conflict:** the current GitHub prompt contains older Lichess-first / Chess.com-blocked language. This conflicts with newer Task Board and DEC-002: Chess.com and Lichess are equal product priorities; retain Chess.com development/internal-test integration; public release is separately permission-gated. The newer owner-confirmed decision takes precedence. Claude should document the stale prompt conflict and not treat it as current policy.
-- This document does not dispatch Claude, prove work has started, approve merges, or decide a production stack.
+- This document does not dispatch Claude, prove work has started, approve merges, or decide unresolved backend/database details. Figma Make itself is the user's confirmed platform choice.
 
 ## 5. Source documents
 - Notion feasibility review: https://app.notion.com/p/446933524b298145bd99c820a30c50bc
