@@ -28,6 +28,9 @@ The initial target-audience recommendation was ambitious, regular online chess i
 - Public profiles may show historical development over time, including opening, middlegame, endgame, and other statistics the owner has made visible.
 - **Primary development metric:** the player's Elo/rating history over time is the most important development indicator on the profile.
 - **Separate platform histories:** Chess.com and Lichess rating histories must be displayed separately. Users can choose which platform's history to view. Do not combine the two rating curves into one.
+- **Time-control filter:** users can additionally select the time control for the Elo history within the chosen platform (for example Bullet, Blitz, Rapid, and Daily/Correspondence where the platform provides that rating history).
+- **Selectable date range:** users can choose the displayed period, with a maximum range of **12 months**. Shorter periods should also be selectable.
+- **Milestone annotations:** the chart should automatically mark the personal Elo peak, the largest rating increase, longer periods of rating decline, and reaching notable rating thresholds (for example 1,500 or 2,000).
 - Individual profile elements/statistics should have granular visibility controls.
 
 ## 4. Leaderboards — confirmed decisions
