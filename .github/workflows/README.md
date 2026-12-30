@@ -32,7 +32,7 @@ Examples:
 
 Each commit must have exactly one marker. If different agents contribute, create separate commits so attribution stays clear. The agent that actually made the change is responsible for its marker.
 
-Wix is a platform, not an AI agent. Direct Wix-related changes may use `[Wix]`; the watcher reports this as **PLATFORM (Wix)**.
+Only the five AI-agent markers listed above are valid. Platform names are not attribution markers. Wix is excluded from the Chesslytics project and must not be used.
 
 ### How the watcher decides
 
