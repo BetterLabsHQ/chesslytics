@@ -4,6 +4,14 @@
 > **Status-Legende:** Offen · In Bearbeitung · Zur Prüfung · Erledigt  
 > Aufgaben gelten erst dann als erledigt, wenn Umsetzung und – wo sinnvoll – Tests nachweisbar abgeschlossen und geprüft wurden.
 
+## Sicherheitsstatus — Agent Mention Router
+
+- **Status: STILLGELEGT / DEAKTIVIERT.**
+- Der Workflow `.github/workflows/agent-mention-router.yml` bleibt erhalten, darf aber derzeit nicht genutzt werden und soll ausdrücklich nicht genutzt werden.
+- Issue-/PR-Kommentare lösen keine automatischen KI-API-Aufrufe oder Antworten aus.
+- Reaktivierung nur nach ausdrücklicher Freigabe des Projektverantwortlichen.
+- Bis dahin Agenten-Anfragen manuell bearbeiten; native GitHub-Copilot-Funktionen sind davon getrennt.
+
 ## Aktueller Fokus
 
 **Aktueller Agentenstatus gemäß ausdrücklicher Projektinhaber-Bestätigung vom 2026-12-29: Claude hat drei separate aktive Arbeitsaufträge.** Die drei Aufträge haben unterschiedliche Grenzen und dürfen nicht zusammengelegt werden:
