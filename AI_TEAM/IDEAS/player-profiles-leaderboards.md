@@ -57,7 +57,9 @@ Eligibility and activity:
 - At least **5 analyzed games** are required before a player can appear in a leaderboard.
 - A player must have played at least **one game in each calendar week**, measured Monday through Sunday, to count as active.
 - If a player plays no game during a Monday–Sunday week, the player is removed from the leaderboard immediately after that week ends. There is **no additional grace period**; the current Monday–Sunday week is the full activity window.
-- The number of analyzed games behind a statistic/ranking should be displayed so users can assess its sample size.
+- **Initial minimum sample size across metrics:** use the same threshold for every leaderboard metric at launch: **5 analyzed games**. Reassess metric-specific thresholds later using empirical tests and statistical reliability; do not introduce different thresholds before that review.
+- **No additional reliability gate initially:** once a player reaches the minimum sample size, include them without a separate statistical-stability test. Display the number of analyzed games so users can judge the sample size themselves.
+- **Tie-breaker:** when two players have the same value for a leaderboard metric, rank the player with more analyzed games higher.
 
 ## 5. Fairness and data-quality requirements
 
