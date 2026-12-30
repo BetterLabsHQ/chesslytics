@@ -18,10 +18,11 @@ Verbindliche Regeln für alle KI-Agenten und Mitwirkenden:
 ### Initiale Veröffentlichungsrichtung (2026-12-30)
 
 - Wix wird nicht mehr verwendet und bleibt für Chesslytics ausgeschlossen.
-- Die erste öffentliche Website soll über Figma auf einer von Figma bereitgestellten Subdomain veröffentlicht werden.
-- Das genaue Figma-Publishing-Produkt, die Verfügbarkeit der gewünschten Subdomain und der technische Umfang müssen noch verifiziert werden.
+- Figma Make ist das vom Projektinhaber verwendete und bestätigte Tool für die Erstellung und Veröffentlichung der Chesslytics-Web-App.
+- Der konkrete Veröffentlichungsweg und eine mögliche Figma-Subdomain werden anhand des tatsächlichen Figma-Make-Projekts verifiziert; eine bestimmte URL oder Domain ist noch nicht bestätigt.
 - Für die erste Veröffentlichung ist keine eigene Domain erforderlich.
-- Diese Entscheidung bedeutet nicht, dass Figma automatisch das Backend der individuell programmierten Chesslytics-Anwendung, den Partieimport oder die Stockfish-Analyse ausführt. Für diese Komponenten ist weiterhin eine geeignete Deployment-Architektur erforderlich.
+- Figma Make ist nicht automatisch das Backend der Chesslytics-Anwendung und führt nicht allein den Partieimport oder die Stockfish-Analyse aus. Backend, Datenbank, Authentifizierung und Deployment-Architektur müssen anhand des tatsächlichen Projekts geprüft werden.
+- GitHub bleibt die Quelle der Wahrheit für Code und gemergte Änderungen; der Figma-Make-Workflow muss damit vereinbar sein.
 - Die Website ist noch nicht veröffentlicht; es gibt keine bestätigte Live-URL.
 
 ## 1. Projektübersicht
@@ -131,7 +132,8 @@ Die Rollen sind folgendermaßen verteilt:
 | GitHub Copilot | Unterstützung beim Programmieren, Debugging und Testen |
 | Perplexity | Recherche, Dokumentation und Quellenprüfung |
 | DeepSeek | Unabhängiges Code-Review und technische Zweitmeinung |
-| Wix | Für Chesslytics ausgeschlossen; nicht als Website- oder Anwendungsplattform verwenden |
+| Figma | Design support |
+| Figma Make | Bestätigtes Tool für Erstellung und Veröffentlichung der Chesslytics-Web-App |
 
 Die Rollenbeschreibungen und gemeinsamen Regeln liegen im Repository im Bereich `AI_TEAM/`. Bei Abweichungen gilt die zuletzt ausdrücklich freigegebene Projektentscheidung.
 
