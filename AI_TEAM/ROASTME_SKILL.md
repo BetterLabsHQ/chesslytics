@@ -97,6 +97,15 @@ Explore all relevant dimensions. Skip dimensions that genuinely do not apply, an
 - What minimum evidence is required to continue, pivot, or stop?
 - What is the first experiment that can validate the riskiest assumption?
 
+### 2a. Three-question save checkpoint
+
+- Count answered owner interview questions within the current idea interview.
+- After every three answered questions, pause and ask one direct permission question: whether the owner wants the confirmed changes accumulated since the previous checkpoint added to both GitHub and Notion.
+- Do not save at the checkpoint unless the owner explicitly says yes. If the owner says no, continue the interview without saving; ask again after the next three answered questions.
+- Save only confirmed decisions and clearly labelled assumptions/open questions. Never convert proposals into decisions.
+- Reset the checkpoint counter after a successful save. If only one destination succeeds, report the partial result and do not reset the counter until both destinations are reconciled.
+- This checkpoint is separate from the final dossier confirmation: after the interview is complete, still present the full dossier and obtain explicit confirmation before treating it as authoritative.
+
 ### 3. Challenge and roast the idea
 
 After enough answers exist, produce a candid review with:
