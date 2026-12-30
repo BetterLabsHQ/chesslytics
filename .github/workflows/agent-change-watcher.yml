@@ -23,14 +23,13 @@ jobs:
             const event = context.eventName;
             const payload = context.payload;
             // A valid marker must be the first token in the commit subject.
-            const markerPattern = /^\[(ChatGPT|Claude|GitHub Copilot|Perplexity|DeepSeek|Wix)\]\s+/i;
+            const markerPattern = /^\[(ChatGPT|Claude|GitHub Copilot|Perplexity|DeepSeek)\]\s+/i;
             const agentNames = {
               chatgpt: 'ChatGPT',
               claude: 'Claude',
               'github copilot': 'GitHub Copilot',
               perplexity: 'Perplexity',
-              deepseek: 'DeepSeek',
-              wix: 'PLATFORM (Wix)'
+              deepseek: 'DeepSeek'
             };
             function identifyCommit(message) {
               const subject = (message || '').split('\n')[0];
@@ -100,8 +99,8 @@ jobs:
 
             lines.push('');
             lines.push('## Attribution rules');
-            lines.push('A valid marker must appear at the very beginning of the first commit-message line: [ChatGPT], [Claude], [GitHub Copilot], [Perplexity], [DeepSeek] or [Wix].');
-            lines.push('The five AI markers are reported under their agent names. [Wix] is reported as PLATFORM (Wix), not as an AI agent.');
+            lines.push('A valid marker must appear at the very beginning of the first commit-message line: [ChatGPT], [Claude], [GitHub Copilot], [Perplexity] or [DeepSeek].');
+            lines.push('Only these five AI-agent markers are valid. Platform names are not accepted as attribution markers.');
             lines.push('Missing, misspelled or non-leading markers are reported as UNVERIFIED. The watcher does not guess an agent from the GitHub account.');
             lines.push('Markers are self-reported metadata, not cryptographic proof of which tool made the change.');
             await core.summary.addRaw(lines.join('\n')).write();
