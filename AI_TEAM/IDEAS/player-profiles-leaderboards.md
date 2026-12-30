@@ -45,11 +45,11 @@ Leaderboards should cover statistical categories such as:
 - tactical performance;
 - improvement over time.
 
-The exact metric definitions, formulas, and category names remain to be specified and validated. Labels such as “aggressiveness” must be backed by transparent, reproducible measurements rather than subjective AI judgements.
+The exact metric definitions, formulas, and category names remain to be specified and validated. For **strongest opening performance**, the owner confirmed the average engine evaluation of the player's own moves during the opening as the basic measure. The exact opening-phase boundary and the precise aggregation/normalization method remain to be specified and validated. **All openings are evaluated together**; there are no separate leaderboards by opening (for example, Italian Game versus Ruy Lopez). Labels such as “aggressiveness” must be backed by transparent, reproducible measurements rather than subjective AI judgements.
 
 Leaderboards must be separated by:
 - **Platform:** Chess.com and Lichess independently.
-- **Rating bands:** fixed 200-point intervals, starting at 0 separately on each platform (for example, 0–199, 200–399, 400–599, and so on).
+- **Rating bands:** fixed 200-point intervals, starting at 0 separately on each platform (for example, 0–199, 200–399, 400–599, and so on). **Band assignment uses the player's current rating.** Players move automatically to the corresponding band when their current rating changes.
 - **Time control:** Bullet, Blitz, Rapid, and Daily. Daily means Chess.com Daily Chess and Lichess Correspondence Chess (Fernschach). The platform leaderboards remain separate.
 
 Eligibility and activity:
@@ -66,11 +66,11 @@ These are necessary design constraints inferred from the confirmed rules and sho
 - Keep time controls separate; performance in Bullet, Blitz, Rapid, and Daily should not be mixed.
 - Display the number of analyzed games behind a statistic/ranking so users can judge sample size.
 - Define every leaderboard metric precisely and calculate it from reproducible game-analysis data.
-- The rating-band boundaries are fixed in 200-point increments from 0, but the rating used to assign a player to a band remains undecided.
+- Use current rating for 200-point band assignment; update placement automatically when the current rating changes.
+- Compare opening performance across all openings in one shared leaderboard, using the confirmed average engine evaluation of the player's own opening moves as the basic measure. Opening-phase boundaries and aggregation/normalization remain open.
 
 ## 6. Open questions — not decided
 
-- Which rating is used for eligibility and band placement: current rating, rating at game time, or a rolling average?
 - How are players handled when they have fewer than five analyzed games in a particular time control?
 - Which metrics are reliable enough to publish, and what minimum sample size is appropriate for each metric?
 - What exact statistics can be selected, compared, and made public?
@@ -86,7 +86,8 @@ These are necessary design constraints inferred from the confirmed rules and sho
 - Style metrics can be misleading if labels are not tied to transparent definitions.
 - Elo bands alone may not guarantee fair comparison; time control, platform, game volume, and metric-specific data sufficiency also matter.
 - Historical trends need enough data and consistent analysis versions to avoid presenting noise as real improvement.
+- Average engine evaluations across different opening positions may not be directly comparable without a defined player-perspective convention and normalization method; validate this before implementation.
 
 ## 8. Next steps
 
-Continue the RoastMe interview to resolve metric definitions and privacy. The release timing is settled: this feature is a later extension, not part of the first public Chesslytics release. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
+Continue the RoastMe interview to resolve the remaining metric definitions and privacy. The release timing is settled: this feature is a later extension, not part of the first public Chesslytics release. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
