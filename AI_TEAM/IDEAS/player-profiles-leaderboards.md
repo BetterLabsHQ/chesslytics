@@ -69,7 +69,7 @@ These are necessary design constraints inferred from the confirmed rules and sho
 - What exact statistics can be selected, compared, and made public?
 - How will user identity, username changes, profile ownership, privacy requests, and moderation be handled?
 - Are individual games private by default? This was suggested but not explicitly decided.
-- Is the profile/leaderboard feature part of the MVP or a later release? Not decided.
+- **Release timing — owner-confirmed:** Player Profiles & Leaderboards are a later extension after the first public Chesslytics release. They are explicitly out of scope for the initial MVP.
 
 ## 7. Risks and validation notes
 
@@ -82,4 +82,4 @@ These are necessary design constraints inferred from the confirmed rules and sho
 
 ## 8. Next steps
 
-Continue the RoastMe interview to resolve metric definitions, privacy and MVP scope. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
+Continue the RoastMe interview to resolve metric definitions and privacy. The release timing is settled: this feature is a later extension, not part of the first public Chesslytics release. Then prepare a complete feature dossier for owner review before treating the whole feature concept as finalized.
