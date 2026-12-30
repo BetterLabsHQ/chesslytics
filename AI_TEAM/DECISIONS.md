@@ -20,11 +20,10 @@ Die Einträge sind in drei Gruppen unterteilt:
 **Status:** Festgelegt
 
 - Wix und Wix/Velo sind für Chesslytics ausgeschlossen und sollen nicht als Website- oder Anwendungsplattform verwendet werden.
-- Figma wird für Interface-Designs und UI-Prototypen verwendet. Die erste öffentliche Website soll über Figma auf einer von Figma bereitgestellten Subdomain veröffentlicht werden.
-- Das genaue Figma-Publishing-Produkt, die Verfügbarkeit der gewünschten Subdomain und der technische Umfang müssen vor Veröffentlichung verifiziert werden.
-- Für die erste Veröffentlichung ist keine eigene Domain erforderlich.
-- Die Chesslytics-Plattform selbst wird als eigenständige, individuell programmierte Web-App umgesetzt. Die Figma-Veröffentlichung ist nicht als Hosting für Backend, Partieimport oder Stockfish-Analyse-Runtime bestätigt.
-- Vercel bleibt eine mögliche Hosting-Option für Anwendungs-/Backend-Komponenten; der endgültige Hosting-Anbieter ist noch nicht entschieden.
+- Figma Make ist das vom Projektinhaber verwendete und bestätigte Tool für die Erstellung und Veröffentlichung der Chesslytics-Web-App.
+- Die konkrete Figma-Make-Konfiguration für Backend, Datenbank, Authentifizierung, Datenregion, GitHub-Workflow, Exportierbarkeit und laufende Kosten muss noch anhand des tatsächlichen Projekts verifiziert werden.
+- Die GitHub-Repository-Regel bleibt bestehen: GitHub ist die Quelle der Wahrheit für Code und gemergte Änderungen. Der konkrete Arbeitsablauf zwischen Figma Make und GitHub muss damit vereinbar sein.
+- Eine eigene Domain ist für die erste Veröffentlichung nicht als Voraussetzung festgelegt.
 
 ### DEC-001 – Import ausschließlich per Benutzername
 
