@@ -33,7 +33,39 @@ The exact event-attribution algorithm remains open, including how to identify ca
 - **Playing style:** displayed as a **radar chart (Netzdiagramm)** across the five confirmed dimensions.
 - **Average material loss:** displayed as a **heatmap**. This is separate from the playing-style radar chart.
 
-The exact heatmap axes, time/position buckets, aggregation granularity, and color scale remain open.
+The exact heatmap axes, time/position buckets, and aggregation granularity remain open. The color scale is now owner-confirmed; see the section below.
+
+## Confirmed material-loss heatmap color scale
+
+The heatmap is displayed on a chessboard. Each square is colored according to the average material-loss value attributed to that square. The playing-style radar chart remains a separate visualization.
+
+### Color stops
+
+| Material-loss value | Color name | HEX | RGB |
+|---:|---|---|---|
+| 0.0–0.5 | Green — no/negligible loss | `#4CAF50` | `rgb(76, 175, 80)` |
+| 1 | Light apricot | `#FFC371` | `rgb(255, 195, 113)` |
+| 2 | Soft peach orange | `#FCAB63` | `rgb(252, 171, 99)` |
+| 3 | Light mandarin orange | `#F99255` | `rgb(249, 146, 85)` |
+| 4 | Warm sun-yellow orange | `#F67A47` | `rgb(246, 122, 71)` |
+| 5 | Strong coral orange | `#F26238` | `rgb(242, 98, 56)` |
+| 6 | Bright red-orange | `#EF492A` | `rgb(239, 73, 42)` |
+| 7 | Intense vermilion | `#EC311C` | `rgb(236, 49, 28)` |
+| 8 | Fire red | `#E9180E` | `rgb(233, 24, 14)` |
+| 9 | Signal red | `#FF0000` | `rgb(255, 0, 0)` |
+
+The owner supplied exact HEX/RGB values for levels 1–8. Level 9 had no HEX/RGB value in the supplied table; `#FF0000` (pure signal red) is filled in as the proposed endpoint so the scale is complete and visibly distinct from level 8. Green `#4CAF50` is the proposed no-loss color for the specified 0.0–0.5 band.
+
+### Decimal averages and interpolation
+
+- Do not round decimal material-loss averages to whole numbers before coloring a square.
+- Use piecewise linear interpolation in sRGB between adjacent color stops, using the exact RGB values above.
+- The green stop applies from 0.0 through 0.5 inclusive. Between 0.5 and 1.0, interpolate from green to level 1 apricot.
+- Between every pair of integer levels from 1 to 9, interpolate channel-by-channel between their RGB values. Integer values must render as their exact listed colors.
+- Clamp values below 0 to 0 and values above 9 to 9 for display.
+- Example: 2.4 uses 40% of the RGB transition from level 2 to level 3; 5.7 uses 70% of the transition from level 5 to level 6.
+
+The color scale communicates the material-loss value, not the number of occurrences. The exact heatmap aggregation and square-attribution rules remain open.
 
 ## Remaining open questions
 
