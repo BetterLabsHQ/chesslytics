@@ -1,6 +1,6 @@
 # Chesslytics – Verbindliche Teamregeln
 
-**Version:** 1.3 · **Stand:** 28.12.2026
+**Version:** 1.4 · **Stand:** 01.01.2027
 
 ## 1. Gemeinsames Ziel
 Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werden. Spieler sollen verstehen, warum ein Zug gut oder schlecht war – nicht nur Zahlen oder Pfeile sehen. Qualität, Nachvollziehbarkeit und technische Zuverlässigkeit haben Vorrang.
@@ -139,6 +139,28 @@ Vercel kann für Build und Hosting der Website eingesetzt werden, sofern die Hos
 
 ## 10. Recherche und Qualität
 Perplexity nutzt möglichst aktuelle Primärquellen. API-Limits, Rechte und technische Grenzen dürfen nicht geraten werden. Tests dürfen nur als ausgeführt bezeichnet werden, wenn sie tatsächlich liefen. Nicht getestete Bereiche sind klar zu markieren. Copilot übernimmt reguläre unabhängige QA und Reviews. Bei kritischen Änderungen ist DeepSeek alleinige unabhängige Prüfinstanz; Copilot führt dafür kein paralleles kritisches Review durch. Claude implementiert Coding-Aufgaben und behebt bestätigte Befunde. ChatGPT koordiniert, übernimmt manuelle/produktbezogene QA und kontrolliert die Anforderungen.
+
+### 10.1 Verbindliche Abgrenzung kritischer Änderungen
+Eine Änderung gilt als **kritisch**, wenn sie das grundlegende Verhalten oder eine zentrale technische Garantie von Chesslytics verändert. Es reicht nicht aus, dass eine Änderung lediglich eine kritische Komponente berührt.
+
+Kritische Bereiche, in denen eine grundlegende Verhaltensänderung besonders relevant ist:
+- **Stockfish/Engine:** Engine-Integration, UCI-Kommunikation, Stellungsbewertung oder Variantenberechnung.
+- **Analysequalität:** Zugklassifikation, Genauigkeitsberechnung, Erkennung/Bewertung von Blundern und Fehlern sowie die fachliche Semantik der Analyse.
+- **Datenverarbeitung und Integrität:** PGN-Verarbeitung, Spielimport, internes Spieldatenmodell und Garantien zur Vollständigkeit/Korrektheit von Spieldaten.
+- **Architektur und zentrale Schnittstellen:** Analysepipeline, grundlegende Systemarchitektur und zentrale interne oder öffentliche Verträge.
+- **Sicherheit und Datenschutz:** Authentifizierung, Berechtigungen, Datenschutzgrenzen und sicherheitsrelevante Backend-Änderungen.
+- **Plattformintegration:** grundlegende Änderungen an Chess.com- oder Lichess-Adaptern, sofern sie Importzuverlässigkeit, Datenintegrität oder den gemeinsamen Importvertrag beeinflussen.
+
+**Abgrenzung anhand der tatsächlichen Auswirkung:**
+- Eine kleine, isolierte Fehlerkorrektur in einem dieser Module ist normalerweise nicht kritisch, wenn sie das bestehende Verhalten nicht grundlegend verändert, keine zentrale Garantie verändert und die Auswirkungen durch passende Tests begrenzt sind.
+- Eine Änderung ist kritisch, sobald sie Analyseergebnisse oder deren Bedeutung, Datenintegrität, Sicherheitsgarantien, zentrale Schnittstellen oder grundlegende Systemabläufe verändert – auch wenn der Codeumfang klein ist.
+- Bei unklarer Auswirkung wird die Änderung vor dem Review als kritisch eingestuft, bis die Auswirkung geklärt ist.
+
+**Review-Zuständigkeit:**
+- Reguläre, nicht kritische Änderungen: unabhängiges reguläres Review durch GitHub Copilot.
+- Kritische Änderungen: ausschließlich unabhängiges Review durch DeepSeek. Copilot führt für dieselbe Änderung kein paralleles kritisches Review durch.
+- Claude bleibt für Implementierung und Behebung bestätigter Befunde zuständig, nicht für das unabhängige Review seiner eigenen Änderungen.
+- ChatGPT gleicht Änderungen mit Anforderungen und Entscheidungen ab und koordiniert die QA; dies ersetzt nicht das DeepSeek-Review.
 
 ## 11. Dokumentation und Übergaben
 - `PROJECT_CONTEXT.md`: Projektkontext und Anforderungen.
