@@ -41,7 +41,7 @@ The initial target-audience recommendation was ambitious, regular online chess i
 - **Curated default profile:** the standard view should contain Elo development, opening strength, middlegame strength, endgame strength, tactical performance, and error rate.
 - **Extended statistics:** in addition to the curated default selection, more detailed statistics should be available for advanced users.
 - **Extended-statistics categories:** tactics, positional play, playing style, and game phases. These four categories are the confirmed organizing structure; the individual metrics remain to be defined.
-- **Playing-style visualization:** playing-style dimensions should be visualized as a radar chart. The exact dimensions, scales, and calculation method remain open.
+- **Playing-style visualization:** playing-style dimensions should be visualized as a radar chart. The confirmed dimensions are aggressiveness, defensive behavior, risk appetite, tactical activity, positional play, and initiative/activity. Each dimension uses a **0–100 scale**, where higher values mean a stronger expression of that characteristic. The radar chart is a **neutral description of playing style**, not a direct performance score: for example, a high aggressiveness value means the player tends to play aggressively, not that this is automatically good or bad. Exact operational definitions and calculation methods for all six dimensions remain open.
 
 ## 4. Leaderboards — confirmed decisions
 
