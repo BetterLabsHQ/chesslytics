@@ -440,3 +440,41 @@ The owner requested a tonal progression from Precise through Solid that transiti
 The color direction is based on an independently developed Chesslytics visual language; it must not copy another chess platform's category colors or presentation. The generated preview is illustrative only. It does not establish exact rendering, contrast, accessibility, dark/light theme behavior, gradients, or implementation details.
 
 Still open: final category-to-score mapping and boundaries; accessibility/contrast validation; exact UI rendering and theme behavior; and whether intermediate gradient stops or additional shades are needed. No application code or tests are included in this documentation decision.
+
+
+## 5.17 Owner-confirmed move-classification icon design system (2026-12-31)
+
+The project owner confirmed the following icon-system direction:
+
+- **System approach:** use a hybrid system with one consistent Chesslytics visual foundation and distinct motif shapes for each classification.
+- **Visual language:** minimalist geometry with subtle chess-related details.
+- **Personality:** balanced, modern, and premium; avoid a playful or aggressively styled appearance.
+- **Construction:** primarily clear outline icons, with selectively filled elements for emphasis.
+
+### Accepted icon motifs
+
+| Classification / marker | Icon motif | Role |
+| --- | --- | --- |
+| Foresight | An eye with a subtle chess reference | One of the six move-quality classifications |
+| Masterful | A crown | One of the six move-quality classifications |
+| Precise | A target / bullseye | One of the six move-quality classifications |
+| Solid | A shield | One of the six move-quality classifications |
+| Dubious | A question mark | One of the six move-quality classifications |
+| Disastrous | A broken chess piece | One of the six move-quality classifications |
+| Book Move | An open book | Separate opening-theory marker, not a seventh quality classification |
+
+The motifs are owner-approved concepts. Their exact geometry, chess details, stroke widths, proportions, and filled-versus-outline balance are not yet a production icon specification.
+
+### Relationship to the preliminary palette
+
+Use the preliminary owner-confirmed color direction in Section 5.16 when preparing previews. The icon motifs and colors should be evaluated together, but the palette remains a design draft rather than an approved production implementation contract.
+
+### Still open
+
+- Exact visual construction and distinctive details for each icon.
+- Consistent icon dimensions, stroke widths, corner treatment, and optical alignment.
+- How to render the white Book Move marker with sufficient contrast on both light and dark surfaces.
+- Accessibility and contrast validation, including color-independent recognition.
+- Final component treatment and behavior in the actual interface.
+
+This is an owner-confirmed visual direction, not a completed UI implementation. No application code or tests were included in this documentation-only decision.
