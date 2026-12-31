@@ -244,7 +244,7 @@ The analysis subsystem is not ready for production until:
 ## 12. Open decisions
 
 1. Define and benchmark the search budget for the confirmed Method B comparison (best-versus-played from the same pre-move position).
-2. Approve a classification scale and thresholds, with explicit units.
+2. Define numeric score boundaries and thresholds for the owner-confirmed ordered classification scale, with explicit units.
 3. Choose and version the game-accuracy model and aggregation method.
 4. Define missed-opportunity criteria and validation set.
 5. Benchmark and choose the exact baseline and deeper-pass resource budgets (depth, nodes, and/or time) for the pinned engine build and target environments.
@@ -478,3 +478,17 @@ Use the preliminary owner-confirmed color direction in Section 5.16 when prepari
 - Final component treatment and behavior in the actual interface.
 
 This is an owner-confirmed visual direction, not a completed UI implementation. No application code or tests were included in this documentation-only decision.
+
+
+## 5.18 Owner-confirmed classification order and missed-stronger-alternative weighting (2026-12-31)
+
+The project owner confirmed the following additional classification principles:
+
+- **One ordered scale:** the six move classifications form one continuous ordered quality scale, from strongest to weakest: **Foresight → Masterful → Precise → Solid → Dubious → Disastrous**. This confirms the order, not numeric score boundaries or thresholds.
+- **Solid as the neutral midpoint:** Solid represents an ordinary, sound move without a notable special strength or meaningful error. A slight improvement may still fit Solid; the owner did not confirm that slight inaccuracies should be included in Solid.
+- **Missed stronger alternative:** when the played move is itself solid/good but a substantially stronger alternative was overlooked, the assessment must consider both how strong the missed alternative was and how difficult it would have been for the player to find it at their Elo level.
+- **Missed-alternative weighting:** within this specific missed-stronger-alternative assessment, give **35%** weight to the objective quality/strength of the missed alternative and **65%** to its human recognizability (difficulty of finding it for the player at the relevant Elo).
+
+The 35/65 weighting is a separate rule for evaluating missed stronger alternatives. It does not replace or alter the previously confirmed 50/50 weighting between the overall objective evaluation-loss dimension and the overall human move-finding-difficulty dimension.
+
+Still open: exact operational definitions of the six labels; numeric score boundaries and inclusivity; how the missed-alternative subscore is normalized and integrated into the wider classification model; how to operationalize human recognizability; and empirical calibration/validation. These are concept-level decisions, not a validated scoring formula or production implementation contract. No application code or tests are included in this documentation update.
