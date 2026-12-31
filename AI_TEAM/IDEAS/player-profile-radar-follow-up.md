@@ -65,13 +65,18 @@ The owner supplied exact HEX/RGB values for levels 1–8. Level 9 had no HEX/RGB
 - Clamp values below 0 to 0 and values above 9 to 9 for display.
 - Example: 2.4 uses 40% of the RGB transition from level 2 to level 3; 5.7 uses 70% of the transition from level 5 to level 6.
 
-The color scale communicates the material-loss value, not the number of occurrences. The exact heatmap aggregation and square-attribution rules remain open.
+The color scale communicates the material-loss value, not the number of occurrences.
+
+## Confirmed heatmap square attribution and aggregation
+
+- **Capture-square attribution:** attribute each captured piece's material loss to the square where it was captured (the destination square), not its original square. For example, a rook moving from a1 to a2 and being captured on a2 is attributed to a2.
+- **Separate loss events:** record every captured piece separately on its own capture square. If a rook is captured on a2 and a bishop on c4 in the same sequence, both squares receive their respective material-loss events.
+- **Per-game then cross-game average:** for each square, first sum the material-loss events attributed to that square within each game; then calculate the arithmetic mean across games. A game with no material loss attributed to that square contributes zero to that square's average.
+- These visualization rules do not override the connected-exchange rule above: captures and recaptures that belong to one causally connected exchange/tactical sequence are still evaluated using that sequence's net material change.
 
 ## Remaining open questions
 
 - Exact event-attribution algorithm for deciding whether a recapture is causally connected to the original material loss.
-- Attribution of net material change in connected sequences containing multiple captures.
-- Exact heatmap axes, buckets, aggregation granularity, and color scale.
 - Exact calculation, scoring, normalization, and aggregation methods for all five playing-style radar dimensions.
 
 ## Related documentation
