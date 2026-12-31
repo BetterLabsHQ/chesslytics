@@ -16,19 +16,30 @@ Exact calculation methods, scoring rules, normalization, and aggregation across 
 
 ## Additional requested profile statistic: average material loss
 
-The owner requested a profile statistic showing how many material points a player loses on average. The following calculation decisions are now confirmed:
+The owner requested a profile statistic showing how many material points a player loses on average. The following calculation decisions are confirmed:
 
 - **Denominator:** calculate average material loss per **100 own moves**.
 - **Direct recaptures:** material regained as part of the same immediate exchange/sequence is included when calculating that sequence's net material loss. The temporal upper bound is **two of the player's own half-moves**. Stockfish must additionally assess whether the recapture is causally connected to the original material loss.
 - **Unrelated later blunders:** a later, independent opponent blunder must not retroactively offset an earlier material loss.
-- **Owner clarification of material values:** a rook is worth 5 material points and a knight 3; exchanging a rook for a knight therefore represents a net material loss of **2 points**, not 5. The statistic must account for the difference in material values, not simply count the full value of the lost piece.
+- **Material values:** pawn = **1**, knight = **3**, bishop = **3**, rook = **5**, queen = **9**; the king has no fixed material value.
+- **Promotion:** after a pawn promotes, count the value of the resulting piece (for example, a promoted queen counts as 9).
+- **Connected multi-capture sequences:** multiple material losses and gains belonging to one connected exchange/tactical sequence are evaluated as **one combined event**, using the net material change of the complete sequence rather than treating each capture independently.
+- **Material-value example:** a rook is worth 5 material points and a knight 3; exchanging a rook for a knight therefore represents a net material loss of **2 points**, not 5.
 
-The exact event-attribution algorithm and complete piece-value table remain open. The immediate-recapture rule must distinguish a connected exchange sequence from an unrelated later material gain.
+The exact event-attribution algorithm remains open, including how to identify causally connected sequences and how to attribute net material change when a sequence contains several captures.
+
+## Visualization
+
+- **Playing style:** displayed as a **radar chart (Netzdiagramm)** across the five confirmed dimensions.
+- **Average material loss:** displayed as a **heatmap**. This is separate from the playing-style radar chart.
+
+The exact heatmap axes, time/position buckets, aggregation granularity, and color scale remain open.
 
 ## Remaining open questions
 
 - Exact event-attribution algorithm for deciding whether a recapture is causally connected to the original material loss.
-- Complete piece-value table and treatment of special cases such as promotions or exchange sequences with multiple captures.
+- Attribution of net material change in connected sequences containing multiple captures.
+- Exact heatmap axes, buckets, aggregation granularity, and color scale.
 - Exact calculation, scoring, normalization, and aggregation methods for all five playing-style radar dimensions.
 
 ## Related documentation
