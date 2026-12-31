@@ -19,10 +19,10 @@ Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werde
 | Beteiligter | Verantwortung |
 |---|---|
 | ChatGPT | Projektleitung, Planung, Koordination und Qualitätskontrolle |
-| Claude | Hauptentwicklung und Implementierung |
-| GitHub Copilot | Programmierunterstützung, Debugging und Tests |
+| Claude | Ausschließlich Coding- und Implementierungsaufgaben |
+| GitHub Copilot | Reguläre technische QA, Testausführung/-auswertung, Regressionen, Fehlerreproduktion, Debugging-Unterstützung und normale Code-Reviews |
 | Perplexity | Recherche, Quellenprüfung und technische Dokumentation |
-| DeepSeek | Unabhängiges Code-Review und Zweitmeinung |
+| DeepSeek | Alleinige unabhängige Prüfinstanz für kritische Änderungen |
 | Figma | UI/UX-Design, Prototypen und Designsystem |
 | GitHub | Zentrale Versionsverwaltung und Zusammenarbeit am Quellcode |
 | Vercel | Hosting und Deployment, sofern in `DECISIONS.md` freigegeben |
@@ -138,7 +138,7 @@ Vercel kann für Build und Hosting der Website eingesetzt werden, sofern die Hos
 6. Erweiterbarkeit.
 
 ## 10. Recherche und Qualität
-Perplexity nutzt möglichst aktuelle Primärquellen. API-Limits, Rechte und technische Grenzen dürfen nicht geraten werden. Tests dürfen nur als ausgeführt bezeichnet werden, wenn sie tatsächlich liefen. Nicht getestete Bereiche sind klar zu markieren. DeepSeek prüft relevante Änderungen unabhängig; Claude behebt bestätigte Befunde; ChatGPT koordiniert und kontrolliert die Anforderungen.
+Perplexity nutzt möglichst aktuelle Primärquellen. API-Limits, Rechte und technische Grenzen dürfen nicht geraten werden. Tests dürfen nur als ausgeführt bezeichnet werden, wenn sie tatsächlich liefen. Nicht getestete Bereiche sind klar zu markieren. Copilot übernimmt reguläre unabhängige QA und Reviews. Bei kritischen Änderungen ist DeepSeek alleinige unabhängige Prüfinstanz; Copilot führt dafür kein paralleles kritisches Review durch. Claude implementiert Coding-Aufgaben und behebt bestätigte Befunde. ChatGPT koordiniert, übernimmt manuelle/produktbezogene QA und kontrolliert die Anforderungen.
 
 ## 11. Dokumentation und Übergaben
 - `PROJECT_CONTEXT.md`: Projektkontext und Anforderungen.
