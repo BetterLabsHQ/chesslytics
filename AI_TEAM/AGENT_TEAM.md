@@ -22,9 +22,9 @@
 | Agent / Tool | Hauptrolle | Typische Aufgaben | Grenzen |
 |---|---|---|---|
 | ChatGPT | Projektkoordination und technische Planung | Anforderungen präzisieren, Aufgaben schneiden, Architekturfragen koordinieren, Reviews zusammenführen und Dokumentation pflegen | Führt keine Tests als ausgeführt auf, wenn sie nicht tatsächlich gelaufen sind |
-| Claude | Lead Developer | Hauptimplementierung, Refactoring, Fehlerbehebung und technische Umsetzung | Muss bestehende Projektentscheidungen beachten und Änderungen über Branch/PR liefern |
-| GitHub Copilot | Coding Assistant und Reviewer | Codevorschläge, Debugging, Testgenerierung und unabhängige Prüfung von PRs | Nicht automatisch mit dem Mention-Router gleichzusetzen; native Copilot-Funktionen separat verwenden |
-| DeepSeek | Unabhängiger Reviewer | Zweitmeinung zu Architektur, Analyse-Logik, Datenmodell und kritischen Änderungen | Review ist keine Umsetzung; Befunde müssen konkret und reproduzierbar sein |
+| Claude | Lead Developer / Implementer | Ausschließlich Coding- und Implementierungsaufgaben: Hauptimplementierung, Refactoring, Codeänderungen und Behebung bestätigter Bugs | Keine unabhängige QA-, Review-, reine Recherche- oder sonstige Nicht-Coding-Aufgaben einplanen; bestehende Entscheidungen beachten und Änderungen über Branch/PR liefern |
+| GitHub Copilot | Reguläre technische QA und Code Assistant | Tests schreiben/unterstützen, reguläre Tests ausführen und auswerten, Regressionen prüfen, Fehler reproduzieren, Debugging unterstützen sowie normale Code-/PR-Reviews | Bei kritischen Änderungen nicht als zusätzliche kritische Prüfinstanz einsetzen; native Copilot-Funktionen separat vom deaktivierten Mention-Router verwenden |
+| DeepSeek | Alleinige unabhängige Prüfinstanz für kritische Änderungen | Kritische Architektur-, Analyse-, Datenmodell-, Sicherheits- und Engine-Änderungen unabhängig prüfen | Bei kritischen Änderungen alleiniger Reviewer; keine parallele kritische Zweitprüfung durch Copilot. Review ist keine Umsetzung; Befunde müssen konkret und reproduzierbar sein |
 | Perplexity | Recherche-Agent | Offizielle API-Dokumentation, Nutzungsbedingungen, technische Vergleiche und Quellenprüfung | Aussagen mit Quellen und Abrufdatum dokumentieren |
 | Figma | UI/UX-Arbeitsumgebung | Screens, Prototypen und Designsystem | Designentscheidungen ändern keine technischen Produktvorgaben |
 | Vercel | Hosting-/Deployment-Plattform | Vorschau-Deployments und Hosting, sofern freigegeben | Kein KI-Coding-Agent; Hosting- und Nutzungsgrenzen beachten |
@@ -37,9 +37,9 @@
 2. **Verantwortlichen bestimmen:** Genau ein Agent erhält die Implementierungsverantwortung.
 3. **Recherche bei Bedarf:** Perplexity prüft aktuelle offizielle Dokumentation; Ergebnisse und Quellen werden festgehalten.
 4. **Implementierung:** Claude übernimmt die Hauptentwicklung. GitHub Copilot unterstützt bei Bedarf beim Programmieren, Debugging und bei Tests.
-5. **Selbstprüfung:** Der implementierende Agent führt passende Tests aus und dokumentiert exakte Befehle und Ergebnisse.
+5. **Implementierung und Selbstprüfung:** Claude implementiert Coding-Aufgaben und dokumentiert die von ihm tatsächlich ausgeführten Tests. Copilot übernimmt zusätzlich unabhängige reguläre Testausführung und Auswertung.
 6. **Pull Request:** Änderungen werden in einem separaten Branch bereitgestellt. Der PR nennt geänderte Dateien, Tests, Risiken und offene Punkte.
-7. **Unabhängiges Review:** Copilot prüft den Code; DeepSeek kann bei kritischer Analyse-, Import- oder Sicherheitslogik eine zusätzliche Prüfung durchführen.
+7. **Unabhängiges Review:** Copilot prüft reguläre Änderungen. Bei kritischen Änderungen prüft ausschließlich DeepSeek; Copilot übernimmt dort kein paralleles kritisches Review.
 8. **Korrekturen:** Der verantwortliche Implementierungsagent behebt bestätigte Befunde.
 9. **Freigabe:** Der Projektverantwortliche prüft und genehmigt den Merge.
 10. **Dokumentation:** Task Board, Development Log und Decisions werden bei Bedarf aktualisiert.
@@ -68,10 +68,10 @@
 
 ### Phase 1 – Bestehenden Ablauf stabilisieren
 - Claude bleibt Lead Developer.
-- Copilot unterstützt bei Coding und PR-Reviews.
-- ChatGPT koordiniert Anforderungen und Dokumentation.
+- Copilot übernimmt reguläre QA, Testausführung/-auswertung, Regressionen, Fehlerreproduktion und normale PR-Reviews.
+- ChatGPT koordiniert Anforderungen, manuelle QA und Dokumentation.
 - Perplexity recherchiert bei Bedarf offizielle Schnittstellen.
-- DeepSeek prüft kritische Änderungen unabhängig.
+- DeepSeek ist alleinige unabhängige Prüfinstanz für kritische Änderungen.
 
 ### Phase 2 – Automatisierte Qualitätssicherung
 - GitHub Actions für reproduzierbare Tests, Linting und Builds konfigurieren.
