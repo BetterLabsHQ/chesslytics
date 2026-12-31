@@ -344,3 +344,14 @@ The project owner confirmed the following additional decisions for deciding whet
 - **Tactical evidence:** determine the tactical assessment using both Stockfish principal variations/evaluations and predefined tactical criteria, such as mating threats, impending material loss, and forced combinations. Neither source alone is sufficient.
 
 Still open: the exact Expected-Points and tactical subscales; how predefined tactical criteria are detected and scored; how the two 50/50 inputs are normalized and combined for calibration; what empirical dataset and sample size are sufficient; the confidence rule for uncertain engine output; and the resulting quantitative adequate-viability boundary. These decisions do not define a validated forced-move classifier. No application tests were run for this documentation-only update.
+
+
+### 5.10 Owner-confirmed tactical-assessment weighting and conflict handling (2026-12-31)
+
+The project owner confirmed the following additional decisions for the tactical component of adequate-viability assessment:
+
+- **Evidence weighting:** Stockfish principal variations/evaluations and predefined tactical criteria each contribute 50% to the tactical assessment. This is the initial design weighting and is not yet empirically validated.
+- **Strong disagreement:** when the engine-based assessment and the predefined tactical assessment strongly contradict one another, mark the combined assessment as uncertain and do not make a definitive forced-move classification from it. Do not resolve a material conflict by averaging it away.
+- **Conflict detection:** identify strong disagreement using both (a) a numerical discrepancy between the two assessments and (b) the presence of defined critical tactical events, such as an immediate mating threat or unavoidable material loss. The conflict rule therefore combines a quantitative discrepancy check with event-based safeguards.
+
+Still open: the exact scales and normalization for both evidence sources; numerical discrepancy thresholds; the taxonomy and detection rules for critical tactical events; how event severity affects the conflict decision; and empirical validation of the 50/50 weighting and uncertainty policy. This remains a concept-level policy, not a validated classifier. No application tests were run for this documentation-only update.
