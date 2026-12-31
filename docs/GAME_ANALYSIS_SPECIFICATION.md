@@ -355,3 +355,14 @@ The project owner confirmed the following additional decisions for the tactical 
 - **Conflict detection:** identify strong disagreement using both (a) a numerical discrepancy between the two assessments and (b) the presence of defined critical tactical events, such as an immediate mating threat or unavoidable material loss. The conflict rule therefore combines a quantitative discrepancy check with event-based safeguards.
 
 Still open: the exact scales and normalization for both evidence sources; numerical discrepancy thresholds; the taxonomy and detection rules for critical tactical events; how event severity affects the conflict decision; and empirical validation of the 50/50 weighting and uncertainty policy. This remains a concept-level policy, not a validated classifier. No application tests were run for this documentation-only update.
+
+
+### 5.11 Owner-confirmed aggregation of multiple tactical events (2026-12-31)
+
+The project owner confirmed the following additional rules for aggregating predefined tactical evidence within the tactical assessment:
+
+- **Severity and immediacy:** assess each critical tactical event using both its severity and how immediate the consequence is.
+- **Multiple concurrent events:** consider all relevant events, but apply diminishing additional weight so that several events do not inflate the tactical assessment disproportionately.
+- **Connected events:** recognize causally connected events as one tactical sequence and assess the sequence as a whole, rather than counting each consequence as an independent full-strength event. For example, a mating threat that forces a defensive move and thereby leads to material loss should not be double-counted as unrelated events.
+
+Still open: the exact severity/immediacy scales and weights; the diminishing-weight aggregation function; how to identify causal links and sequence boundaries; how to score a sequence containing multiple event types; and empirical validation against curated positions and complete games. These are concept-level decisions, not a validated tactical scoring algorithm. No application tests were run for this documentation-only update.
