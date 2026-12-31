@@ -1,6 +1,6 @@
 # Chesslytics Move Classification — Naming Brief
 
-Status: Six names owner-confirmed; category mapping, definitions, scoring boundaries, and visual design remain open.
+Status: Six names owner-confirmed; preliminary color direction owner-confirmed; category mapping, definitions, scoring boundaries, and production UI details remain open.
 Date: 2026-12-31
 
 ## Confirmed product decisions
@@ -14,15 +14,16 @@ Date: 2026-12-31
 
 ## Accepted names (6 of 6)
 
-The owner likes and accepts the following five names:
+The owner accepts all six names:
 
 - **Foresight**
 - **Masterful**
 - **Precise**
 - **Solid**
 - **Dubious**
+- **Disastrous**
 
-The previously suggested name **Costly** is explicitly rejected and must not be used. The sixth name remains open. The final category-to-name mapping, ordering, and exact definitions have not yet been approved.
+The previously suggested name **Costly** is explicitly rejected and must not be used. The final category-to-score mapping, ordering, exact definitions, and boundaries have not yet been approved.
 
 ## Additional marker: Book Move
 
@@ -39,7 +40,7 @@ Do not award Book Move merely because the move is generally known in opening the
 - Exact meaning and criteria for each of the six classifications.
 - Category-to-name mapping and ordering.
 - Score boundaries and thresholds.
-- Colors, symbols, and visual treatment.
+- Final symbols and production UI treatment; the preliminary color direction is recorded below.
 - Opening database/provider, coverage, update policy, and technical matching details.
 
 ## Guardrail
@@ -64,3 +65,21 @@ Assess this concept using a combination of:
 - Change in win probability, conditioned on the player's Elo strength.
 
 The exact quantitative threshold, operational calibration, and category mapping remain open. This is not yet a validated scoring rule or implementation contract.
+
+## Preliminary color direction (owner-confirmed, 2026-12-31)
+
+These values are a preliminary design direction for review, not a production UI implementation contract.
+
+| Classification / marker | HEX | Direction |
+| --- | --- | --- |
+| Foresight | `#7200FF` | Strong, vivid violet |
+| Masterful | `#C45BEB` | Lighter lilac / purple |
+| Precise | `#43A879` | Mid green |
+| Solid | `#A8C96A` | Lighter yellow-green |
+| Dubious | `#FFC371` | Apricot |
+| Disastrous | `#FF0000` | Bright signal red |
+| Book Move | `#FFFFFF` | White; separate marker, not a seventh quality classification |
+
+The owner requested a tonal progression from Precise through Solid that transitions naturally into the apricot used for Dubious. The green-to-apricot stops are a preliminary visual proposal and may be refined after viewing them in the actual interface. The generated preview is illustrative only; it does not settle exact rendering, contrast, accessibility, theme behavior, gradients, or implementation details.
+
+Still open: final category-to-score mapping and boundaries; accessibility/contrast validation; exact UI rendering and theme behavior; and whether intermediate gradient stops or additional shades are needed.
