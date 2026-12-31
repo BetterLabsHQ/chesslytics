@@ -98,7 +98,7 @@ Requirements:
 
 <b>Method B — best-versus-played from the same pre-move position:</b> compare the engine's best continuation with the played move from the same starting position. This can reduce some cross-search inconsistencies but costs additional engine work. Consider it as a benchmark or targeted second pass, not an assumed requirement.
 
-Both methods must be tested on the same position set before selecting the production method.
+**Owner-confirmed method:** use Method B. Compare the engine's best continuation with the played move from the exact same pre-move position. This is the selected concept-level comparison method; its search budget and runtime trade-offs still require benchmarking.
 
 ### 5.2 Units and thresholds
 
@@ -243,7 +243,7 @@ The analysis subsystem is not ready for production until:
 
 ## 12. Open decisions
 
-1. Select Method A, Method B, or a staged hybrid for move evaluation loss.
+1. Define and benchmark the search budget for the confirmed Method B comparison (best-versus-played from the same pre-move position).
 2. Approve a classification scale and thresholds, with explicit units.
 3. Choose and version the game-accuracy model and aggregation method.
 4. Define missed-opportunity criteria and validation set.
@@ -273,3 +273,16 @@ The project owner confirmed the following concept-level principles. They do not 
 - The evaluation-loss comparison method (consecutive-position vs best-versus-played from the same pre-move position, or a benchmarked staged hybrid) remains open.
 
 These decisions are concept-level and must not be presented as a completed or validated scoring formula.
+
+
+### 5.4 Owner-confirmed evaluation-loss model (2026-12-31)
+
+The project owner confirmed the following additional move-classification decisions:
+
+- **Comparison method: Method B — best versus played.** Compare the engine's best continuation with the move actually played from the exact same pre-move position.
+- **Evaluation unit: Expected Points.** Express the objective loss as the difference in expected points between the best continuation and the played move.
+- **Rating conditioning: use the player's Elo at the time of the game.** Do not substitute the player's current rating when evaluating historical games.
+- **Context-sensitive classification:** adopt the general principle used by Chess.com that move quality should be interpreted using a rating-conditioned expected-points model, rather than treating raw centipawn loss as a universal classification threshold. This is a Chesslytics design decision, not a claim that Chesslytics reproduces Chess.com's proprietary model or exact thresholds.
+- **Separate human-difficulty dimension remains unchanged:** it is already owner-confirmed as 50% of the combined concept, alongside 50% objective evaluation loss. Difficulty is relative to the player's Elo and uses plausible candidate-move complexity plus required calculation depth/precision.
+
+Still open: exact Expected-Points conversion/calibration, mathematical combination of the two 50% dimensions, candidate-move and calculation-difficulty scales, classification labels and boundaries, and edge-case handling (forced moves, equivalent best moves, mate transitions, terminal positions and engine uncertainty). No unapproved prototype thresholds are promoted to decisions.
