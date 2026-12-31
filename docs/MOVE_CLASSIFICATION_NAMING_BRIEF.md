@@ -1,6 +1,6 @@
 # Chesslytics Move Classification — Naming Brief
 
-Status: Six names owner-confirmed; preliminary color direction owner-confirmed; category mapping, definitions, scoring boundaries, and production UI details remain open.
+Status: Six names and their strongest-to-weakest order owner-confirmed; preliminary color direction and icon motifs owner-confirmed; exact definitions, numeric scoring boundaries, and production UI details remain open.
 Date: 2026-12-31
 
 ## Confirmed product decisions
@@ -38,7 +38,7 @@ Do not award Book Move merely because the move is generally known in opening the
 ## Still open
 
 - Exact meaning and criteria for each of the six classifications.
-- Category-to-name mapping and ordering.
+- Exact operational definitions and category-to-score mapping; the strongest-to-weakest order is now owner-confirmed.
 - Score boundaries and thresholds.
 - Exact icon construction and production UI treatment; the owner-confirmed icon motifs are recorded below. The preliminary color direction is recorded below.
 - Opening database/provider, coverage, update policy, and technical matching details.
@@ -117,3 +117,23 @@ Use the preliminary owner-confirmed palette above for previews, while treating c
 - White Book Move marker contrast on light and dark surfaces.
 - Accessibility and contrast validation, including recognition without color.
 - Final component treatment in the actual interface.
+
+
+## Owner-confirmed classification order and missed-alternative weighting (2026-12-31)
+
+The owner confirmed that the six classifications form one continuous ordered scale, from strongest to weakest:
+
+**Foresight → Masterful → Precise → Solid → Dubious → Disastrous**
+
+This confirms the category order, not numeric score boundaries or thresholds.
+
+**Solid** is the neutral midpoint: an ordinary, sound move without a notable special strength or meaningful error. A slight improvement may still fit Solid. The owner has not confirmed that slight inaccuracies should be included in Solid.
+
+When a played move is itself solid/good but overlooks a substantially stronger alternative, assess both the quality of the missed alternative and how difficult it would have been for the player to recognize at their Elo level. For this specific missed-alternative assessment:
+
+- **35%** — objective quality/strength of the missed alternative relative to the played move.
+- **65%** — human recognizability: how difficult the stronger alternative would have been to find for the player at the relevant Elo.
+
+This 35/65 weighting applies only to the missed-stronger-alternative assessment. It does not replace the previously confirmed 50/50 weighting between the overall objective evaluation-loss and human move-finding-difficulty dimensions.
+
+Still open: precise operational definitions for each category, numeric score boundaries and boundary inclusivity, normalization and integration of the missed-alternative subscore, human-recognizability measurement, and empirical calibration/validation. These decisions do not constitute a validated scoring formula or implementation contract. Documentation-only update; no application code or tests included.
