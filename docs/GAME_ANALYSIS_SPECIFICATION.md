@@ -403,3 +403,20 @@ The project owner confirmed the following naming and product decisions:
 - **Database requirement:** mark a move as Book Move only when the configured opening database contains the played move as a continuation from the exact position reached by the concrete preceding move sequence. A move appearing elsewhere in the database, or being generally known in opening theory, is insufficient without the position/sequence match.
 
 Still open: the sixth classification name; the category-to-name mapping and ordering; exact category definitions and thresholds; colors, symbols, and visual treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
+
+
+### 5.15 Owner-confirmed sixth classification: Disastrous (2026-12-31)
+
+The project owner selected **Disastrous** as the sixth move-classification name. The six-name set is now complete at the naming level: **Foresight**, **Masterful**, **Precise**, **Solid**, **Dubious**, and **Disastrous**. The previously rejected name **Costly** remains rejected.
+
+The owner confirmed that Disastrous may cover both:
+- An exceptionally severe objective move error.
+- A move that substantially destroys a previously winning position.
+
+For the second case, the classification may apply when the move significantly reduces the player's winning advantage even if the player remains better, and it may also apply when the position becomes approximately equal. It is not limited to moves that turn a win into a loss.
+
+The assessment should combine:
+- The loss in Expected Points (EP).
+- The change in win probability, using a rating-conditioned perspective that accounts for the player's Elo strength.
+
+The exact quantitative definition of "significantly reduces", the calibration model, and the threshold for Disastrous remain open. This is a confirmed product concept, not a validated scoring rule or implementation contract. No application tests were run for this documentation-only update.
