@@ -252,3 +252,24 @@ The analysis subsystem is not ready for production until:
 7. Confirm exact storage and pipeline architecture in implementation design.
 
 <b>Decision status:</b> Decisions 01–03 in Sections 8.1–8.2 are approved product/quality policies. The remaining items in Section 12 are still open and must be resolved through explicit decisions and benchmark evidence. This document remains a preliminary technical specification, not a blanket approval of every proposed implementation detail.
+
+### 5.3 Owner-confirmed move-classification concept (2026-12-31)
+
+The project owner confirmed the following concept-level principles. They do not yet define the final mathematical formula or implementation contract.
+
+- **Two equally weighted dimensions (50/50):**
+  1. **Objective evaluation loss:** how strongly the played move deviates from Stockfish's best move / best continuation in the position.
+  2. **Human move-finding difficulty:** how difficult it is for a human player to identify the best move.
+- **Difficulty inputs:** combine (a) the number of plausible candidate moves and how distinguishable the best move is, and (b) the calculation depth / precision of the continuation needed to identify the move.
+- **Rating-relative difficulty:** assess human move-finding difficulty relative to the player's Elo strength. The same position/move may therefore have different difficulty for players at different rating levels.
+
+**Still open — do not infer from the confirmed principles:**
+
+- Exact operational definitions, scales, normalization and combination formula for candidate-move complexity and calculation depth.
+- How to estimate difficulty reliably from Stockfish analysis and/or human-game evidence, including how to avoid treating search depth alone as proof of human difficulty.
+- Exact Elo conditioning model and the data needed to calibrate it.
+- How the 50/50 combination interacts with the objective evaluation-loss scale, including edge cases such as forced moves, multiple equally strong moves, mate transitions and engine uncertainty.
+- Final classification labels, boundaries and thresholds remain unapproved.
+- The evaluation-loss comparison method (consecutive-position vs best-versus-played from the same pre-move position, or a benchmarked staged hybrid) remains open.
+
+These decisions are concept-level and must not be presented as a completed or validated scoring formula.
