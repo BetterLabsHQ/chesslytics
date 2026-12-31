@@ -333,3 +333,14 @@ The project owner confirmed the following additional decisions:
 - **Uncertain Stockfish evaluations:** explicitly mark uncertain engine assessments and do not use them to make a definitive forced-move classification.
 
 Still open: quantitative thresholds for adequate viability; the tactical criteria and confidence requirements; how engine uncertainty is detected and calibrated; the quantitative adjustment to candidate-choice complexity; and the exact search budget/analysis procedure. These are concept-level decisions and do not constitute a validated forced-move classifier.
+
+
+### 5.9 Owner-confirmed adequate-viability assessment (2026-12-31)
+
+The project owner confirmed the following additional decisions for deciding whether an alternative move keeps a position adequately viable:
+
+- **Empirical calibration:** do not set a fixed Expected-Points-loss cutoff or an Elo-specific cutoff in advance. Calibrate the adequate-viability boundary empirically using Expected-Points loss together with tactical assessment.
+- **Initial weighting:** give Expected-Points loss and tactical assessment equal weight (50/50) as the initial calibration starting point. This is a provisional design weight, not an empirically validated optimum.
+- **Tactical evidence:** determine the tactical assessment using both Stockfish principal variations/evaluations and predefined tactical criteria, such as mating threats, impending material loss, and forced combinations. Neither source alone is sufficient.
+
+Still open: the exact Expected-Points and tactical subscales; how predefined tactical criteria are detected and scored; how the two 50/50 inputs are normalized and combined for calibration; what empirical dataset and sample size are sufficient; the confidence rule for uncertain engine output; and the resulting quantitative adequate-viability boundary. These decisions do not define a validated forced-move classifier. No application tests were run for this documentation-only update.
