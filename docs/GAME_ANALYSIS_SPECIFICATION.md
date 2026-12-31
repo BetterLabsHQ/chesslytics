@@ -268,7 +268,7 @@ The project owner confirmed the following concept-level principles. They do not 
 - Exact operational scales and normalization for candidate-move complexity and calculation depth.
 - How to estimate difficulty reliably from Stockfish analysis and/or human-game evidence, including how to avoid treating search depth alone as proof of human difficulty.
 - Exact Elo conditioning model and the data needed to calibrate it.
-- Edge-case handling for forced moves, mate transitions and engine uncertainty. The two dimensions are combined by averaging their separately normalized 0–100 scores. The owner has separately decided that only Stockfish's first-ranked move is treated as best; alternative moves are not automatically treated as equal-best.
+- Exact quantitative forced-move adjustment, mate-transition handling, and operational confidence criteria for engine uncertainty. The two dimensions are combined by averaging their separately normalized 0–100 scores. Only Stockfish's first-ranked move is treated as best; alternative moves are not automatically treated as equal-best.
 - Final classification labels, boundaries and thresholds remain unapproved.
 - The evaluation-loss comparison method is confirmed as Method B (best-versus-played from the same pre-move position); its search budget and runtime implications remain to be benchmarked.
 
@@ -320,4 +320,16 @@ The project owner selected a combined treatment for forced moves in the human mo
 - The move must not automatically be treated as easy. The calculation-depth and variation-complexity component may still increase its difficulty when the necessary solution is hard to calculate or recognize.
 - Therefore, forced moves are assessed through both existing human-difficulty components; they are not assigned a blanket zero difficulty and are not exempted from the normal model.
 
-The exact quantitative adjustment for forced moves, and the operational criteria for identifying a genuinely forced move, remain open. This is a concept-level decision, not a validated scoring rule.
+The exact quantitative adjustment for forced moves remains open. The operational concept for identifying forced moves and the treatment of uncertainty are clarified in Section 5.8. This remains a concept-level decision, not a validated scoring rule.
+
+
+### 5.8 Owner-confirmed forced-move recognition and engine uncertainty (2026-12-31)
+
+The project owner confirmed the following additional decisions:
+
+- **What qualifies as a forced move:** a position is conceptually forced when only one move keeps the position adequately viable or preserves a decisive advantage, even if several legal moves exist. The definition is based on the consequences of the alternatives, not simply the number of legal moves.
+- **Legal-move coverage:** check all legal moves when determining whether a position is forced. However, only moves that qualify as plausible human candidate moves contribute to the human move-finding difficulty score.
+- **Adequate viability:** combine the Expected-Points loss with a tactical assessment of the resulting position. Expected-Points loss alone is insufficient to determine whether an alternative keeps the position practically viable.
+- **Uncertain Stockfish evaluations:** explicitly mark uncertain engine assessments and do not use them to make a definitive forced-move classification.
+
+Still open: quantitative thresholds for adequate viability; the tactical criteria and confidence requirements; how engine uncertainty is detected and calibrated; the quantitative adjustment to candidate-choice complexity; and the exact search budget/analysis procedure. These are concept-level decisions and do not constitute a validated forced-move classifier.
