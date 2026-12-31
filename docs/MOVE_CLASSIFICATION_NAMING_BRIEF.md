@@ -12,7 +12,7 @@ Date: 2026-12-31
 - Use a hybrid of creativity and intuitive meaning: names should be memorable while giving users a reasonable first impression of move quality. Short descriptions/tooltips may explain precise meanings.
 - Design an independently developed Chesslytics taxonomy and visual language. Do not copy Chess.com's category set, distinctive visual identity, color/icon mapping, or category presentation.
 
-## Accepted names (5 of 6)
+## Accepted names (6 of 6)
 
 The owner likes and accepts the following five names:
 
@@ -36,7 +36,6 @@ Do not award Book Move merely because the move is generally known in opening the
 
 ## Still open
 
-- The sixth classification name.
 - Exact meaning and criteria for each of the six classifications.
 - Category-to-name mapping and ordering.
 - Score boundaries and thresholds.
