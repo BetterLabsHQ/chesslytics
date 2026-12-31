@@ -310,3 +310,14 @@ The project owner confirmed the following additional decisions:
 Still open: exact operational scales and normalization for human move-finding difficulty; objective criteria for candidate plausibility; exact provisional Expected-Points conversion and calibration sample size; Method B search budget; classification labels/boundaries; and edge cases including forced moves, mate transitions, terminal positions, and engine uncertainty.
 
 These are owner-confirmed concept decisions, not a validated or production-ready scoring implementation. No application tests were run for this documentation update.
+
+
+### 5.7 Owner-confirmed forced-move treatment (2026-12-31)
+
+The project owner selected a combined treatment for forced moves in the human move-finding difficulty model:
+
+- A forced move's limited number of plausible alternatives should reduce the candidate-choice complexity component.
+- The move must not automatically be treated as easy. The calculation-depth and variation-complexity component may still increase its difficulty when the necessary solution is hard to calculate or recognize.
+- Therefore, forced moves are assessed through both existing human-difficulty components; they are not assigned a blanket zero difficulty and are not exempted from the normal model.
+
+The exact quantitative adjustment for forced moves, and the operational criteria for identifying a genuinely forced move, remain open. This is a concept-level decision, not a validated scoring rule.
