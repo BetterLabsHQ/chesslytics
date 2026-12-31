@@ -389,7 +389,7 @@ The project owner confirmed the following naming constraints for Chesslytics mov
 - Use a hybrid of creativity and intuitive meaning: names should be memorable while giving users a reasonable first impression of move quality. Short descriptions/tooltips may explain precise meanings.
 - Develop an independent Chesslytics taxonomy and visual language. Do not copy Chess.com's category set, distinctive visual identity, color/icon mapping, or category presentation.
 
-The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The six names are now owner-confirmed; final category mapping/order, exact definitions, thresholds, colors, symbols, and visual treatment remain open. This is a naming direction, not a final taxonomy or implementation contract.
+The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The six names are owner-confirmed. Final category mapping/order, exact definitions, thresholds, and symbols remain open. A preliminary owner-confirmed color direction is recorded in Section 5.16; production UI treatment and accessibility validation remain open. This is a naming direction, not a final taxonomy or implementation contract.
 
 
 
@@ -402,7 +402,7 @@ The project owner confirmed the following naming and product decisions:
 - **Book Move:** this is an additional marker and does not replace or count as one of the six move-quality classifications.
 - **Database requirement:** mark a move as Book Move only when the configured opening database contains the played move as a continuation from the exact position reached by the concrete preceding move sequence. A move appearing elsewhere in the database, or being generally known in opening theory, is insufficient without the position/sequence match.
 
-Still open: the category-to-name mapping and ordering; exact category definitions and thresholds; colors, symbols, and visual treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
+Still open: the category-to-name mapping and ordering; exact category definitions and thresholds; final symbol/UI treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. The preliminary color direction is recorded in Section 5.16. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
 
 
 ### 5.15 Owner-confirmed sixth classification: Disastrous (2026-12-31)
@@ -420,3 +420,23 @@ The assessment should combine:
 - The change in win probability, using a rating-conditioned perspective that accounts for the player's Elo strength.
 
 The exact quantitative definition of "significantly reduces", the calibration model, and the threshold for Disastrous remain open. This is a confirmed product concept, not a validated scoring rule or implementation contract. No application tests were run for this documentation-only update.
+
+### 5.16 Owner-confirmed preliminary move-classification color direction (2026-12-31)
+
+The project owner approved the following preliminary color direction for the six move classifications and the separate Book Move marker. These values document a design draft for review; they are not yet a production UI implementation contract.
+
+| Classification / marker | HEX | Design direction |
+| --- | --- | --- |
+| Foresight | `#7200FF` | Strong, vivid violet |
+| Masterful | `#C45BEB` | Lighter lilac / purple |
+| Precise | `#43A879` | Mid green |
+| Solid | `#A8C96A` | Lighter yellow-green |
+| Dubious | `#FFC371` | Apricot |
+| Disastrous | `#FF0000` | Bright signal red |
+| Book Move | `#FFFFFF` | White; separate marker, not a seventh quality classification |
+
+The owner requested a tonal progression from Precise through Solid that transitions naturally into the apricot used for Dubious. The selected green-to-apricot stops are a preliminary visual proposal and may be refined after viewing them in the actual interface.
+
+The color direction is based on an independently developed Chesslytics visual language; it must not copy another chess platform's category colors or presentation. The generated preview is illustrative only. It does not establish exact rendering, contrast, accessibility, dark/light theme behavior, gradients, or implementation details.
+
+Still open: final category-to-score mapping and boundaries; accessibility/contrast validation; exact UI rendering and theme behavior; and whether intermediate gradient stops or additional shades are needed. No application code or tests are included in this documentation decision.
