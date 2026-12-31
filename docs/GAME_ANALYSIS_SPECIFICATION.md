@@ -366,3 +366,14 @@ The project owner confirmed the following additional rules for aggregating prede
 - **Connected events:** recognize causally connected events as one tactical sequence and assess the sequence as a whole, rather than counting each consequence as an independent full-strength event. For example, a mating threat that forces a defensive move and thereby leads to material loss should not be double-counted as unrelated events.
 
 Still open: the exact severity/immediacy scales and weights; the diminishing-weight aggregation function; how to identify causal links and sequence boundaries; how to score a sequence containing multiple event types; and empirical validation against curated positions and complete games. These are concept-level decisions, not a validated tactical scoring algorithm. No application tests were run for this documentation-only update.
+
+
+### 5.12 Owner-confirmed critical tactical-event severity model (2026-12-31)
+
+The project owner confirmed the following additional rules for scoring critical tactical events:
+
+- **Severity/immediacy weighting:** give event severity and immediacy equal weight (50/50).
+- **Severity evidence:** assess severity using both concrete material consequences and the broader impact on the position, including mating threats and strategic/positional consequences.
+- **Severity scale:** maintain an internal continuous 0–100 severity score and present it to users through four descriptive levels: Low, Medium, High, and Critical.
+
+Still open: the exact severity subscales and normalization; how material and broader positional consequences are combined; how immediacy is quantified; the numeric boundaries between the four display levels; and empirical validation. These are concept-level decisions, not a validated tactical scoring algorithm. No application tests were run for this documentation-only update.
