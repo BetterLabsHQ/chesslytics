@@ -379,6 +379,20 @@ The project owner confirmed the following additional rules for scoring critical 
 Still open: the exact severity subscales and normalization; how material and broader positional consequences are combined; how immediacy is quantified; the numeric boundaries between the four display levels; and empirical validation. These are concept-level decisions, not a validated tactical scoring algorithm. No application tests were run for this documentation-only update.
 
 
+### 5.13 Owner-confirmed naming direction for move classifications (2026-12-31)
+
+The project owner confirmed the following naming constraints for Chesslytics move classifications:
+
+- Use six distinct Chesslytics classifications with original names; do not simply rename or reproduce another chess platform's taxonomy.
+- Names must be in English.
+- Naming style is modern and distinctive, with subtle chess-related identity.
+- Use a hybrid of creativity and intuitive meaning: names should be memorable while giving users a reasonable first impression of move quality. Short descriptions/tooltips may explain precise meanings.
+- Develop an independent Chesslytics taxonomy and visual language. Do not copy Chess.com's category set, distinctive visual identity, color/icon mapping, or category presentation.
+
+The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The sixth name, final category mapping/order, exact definitions, thresholds, colors, symbols, and visual treatment remain open. This is a naming direction, not a final taxonomy or implementation contract.
+
+
+
 ### 5.14 Owner-confirmed initial classification names and Book Move rule (2026-12-31)
 
 The project owner confirmed the following naming and product decisions:
