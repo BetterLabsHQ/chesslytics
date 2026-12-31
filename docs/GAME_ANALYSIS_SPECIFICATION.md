@@ -268,7 +268,7 @@ The project owner confirmed the following concept-level principles. They do not 
 - Exact operational definitions, scales, normalization and combination formula for candidate-move complexity and calculation depth.
 - How to estimate difficulty reliably from Stockfish analysis and/or human-game evidence, including how to avoid treating search depth alone as proof of human difficulty.
 - Exact Elo conditioning model and the data needed to calibrate it.
-- How the 50/50 combination interacts with the objective evaluation-loss scale, including edge cases such as forced moves, multiple equally strong moves, mate transitions and engine uncertainty.
+- How the 50/50 combination interacts with the objective evaluation-loss scale, including edge cases such as forced moves, mate transitions and engine uncertainty. The owner has separately decided that only Stockfish's first-ranked move is treated as best; alternative moves are not automatically treated as equal-best.
 - Final classification labels, boundaries and thresholds remain unapproved.
 - The evaluation-loss comparison method is confirmed as Method B (best-versus-played from the same pre-move position); its search budget and runtime implications remain to be benchmarked.
 
@@ -285,4 +285,15 @@ The project owner confirmed the following additional move-classification decisio
 - **Context-sensitive classification:** adopt the general principle used by Chess.com that move quality should be interpreted using a rating-conditioned expected-points model, rather than treating raw centipawn loss as a universal classification threshold. This is a Chesslytics design decision, not a claim that Chesslytics reproduces Chess.com's proprietary model or exact thresholds.
 - **Separate human-difficulty dimension remains unchanged:** it is already owner-confirmed as 50% of the combined concept, alongside 50% objective evaluation loss. Difficulty is relative to the player's Elo and uses plausible candidate-move complexity plus required calculation depth/precision.
 
-Still open: exact Expected-Points conversion/calibration, mathematical combination of the two 50% dimensions, candidate-move and calculation-difficulty scales, classification labels and boundaries, and edge-case handling (forced moves, equivalent best moves, mate transitions, terminal positions and engine uncertainty). No unapproved prototype thresholds are promoted to decisions.
+Still open: mathematical combination of the two 50% dimensions, candidate-move and calculation-difficulty scales, classification labels and boundaries, and edge-case handling (forced moves, mate transitions, terminal positions and engine uncertainty). Expected-Points calibration and the equal-best-move policy are owner-confirmed in Section 5.5. No unapproved prototype thresholds are promoted to decisions.
+
+
+### 5.5 Owner-confirmed calibration and best-move selection (2026-12-31)
+
+The project owner confirmed the following additional decisions:
+
+- **Expected-Points calibration strategy:** begin with a provisional rating-dependent model. Once Chesslytics has sufficient data from human games, calibrate the model against those observed games. The provisional model is not considered final or empirically validated.
+- **Human-difficulty subfactor weighting:** plausible-candidate complexity and required calculation depth/precision each contribute 50% of the human-difficulty dimension.
+- **Best-move selection:** only Stockfish's first-ranked move is treated as the best move. Other moves receive an objective loss according to their Expected-Points difference from that first-ranked move; they are not automatically treated as equivalent best moves merely because their evaluations are close.
+
+These decisions do not define the exact provisional Expected-Points function, calibration sample-size requirement, search configuration, mathematical combination of objective loss and human difficulty, or classification thresholds. Those remain open.
