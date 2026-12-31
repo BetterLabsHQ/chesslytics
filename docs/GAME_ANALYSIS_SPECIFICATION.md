@@ -270,7 +270,7 @@ The project owner confirmed the following concept-level principles. They do not 
 - Exact Elo conditioning model and the data needed to calibrate it.
 - How the 50/50 combination interacts with the objective evaluation-loss scale, including edge cases such as forced moves, multiple equally strong moves, mate transitions and engine uncertainty.
 - Final classification labels, boundaries and thresholds remain unapproved.
-- The evaluation-loss comparison method (consecutive-position vs best-versus-played from the same pre-move position, or a benchmarked staged hybrid) remains open.
+- The evaluation-loss comparison method is confirmed as Method B (best-versus-played from the same pre-move position); its search budget and runtime implications remain to be benchmarked.
 
 These decisions are concept-level and must not be presented as a completed or validated scoring formula.
 
