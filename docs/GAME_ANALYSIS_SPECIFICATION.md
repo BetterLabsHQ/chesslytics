@@ -265,10 +265,10 @@ The project owner confirmed the following concept-level principles. They do not 
 
 **Still open — do not infer from the confirmed principles:**
 
-- Exact operational definitions, scales, normalization and combination formula for candidate-move complexity and calculation depth.
+- Exact operational scales and normalization for candidate-move complexity and calculation depth.
 - How to estimate difficulty reliably from Stockfish analysis and/or human-game evidence, including how to avoid treating search depth alone as proof of human difficulty.
 - Exact Elo conditioning model and the data needed to calibrate it.
-- How the 50/50 combination interacts with the objective evaluation-loss scale, including edge cases such as forced moves, mate transitions and engine uncertainty. The owner has separately decided that only Stockfish's first-ranked move is treated as best; alternative moves are not automatically treated as equal-best.
+- Edge-case handling for forced moves, mate transitions and engine uncertainty. The two dimensions are combined by averaging their separately normalized 0–100 scores. The owner has separately decided that only Stockfish's first-ranked move is treated as best; alternative moves are not automatically treated as equal-best.
 - Final classification labels, boundaries and thresholds remain unapproved.
 - The evaluation-loss comparison method is confirmed as Method B (best-versus-played from the same pre-move position); its search budget and runtime implications remain to be benchmarked.
 
@@ -285,7 +285,7 @@ The project owner confirmed the following additional move-classification decisio
 - **Context-sensitive classification:** adopt the general principle used by Chess.com that move quality should be interpreted using a rating-conditioned expected-points model, rather than treating raw centipawn loss as a universal classification threshold. This is a Chesslytics design decision, not a claim that Chesslytics reproduces Chess.com's proprietary model or exact thresholds.
 - **Separate human-difficulty dimension remains unchanged:** it is already owner-confirmed as 50% of the combined concept, alongside 50% objective evaluation loss. Difficulty is relative to the player's Elo and uses plausible candidate-move complexity plus required calculation depth/precision.
 
-Still open: mathematical combination of the two 50% dimensions, candidate-move and calculation-difficulty scales, classification labels and boundaries, and edge-case handling (forced moves, mate transitions, terminal positions and engine uncertainty). Expected-Points calibration and the equal-best-move policy are owner-confirmed in Section 5.5. No unapproved prototype thresholds are promoted to decisions.
+Still open: exact candidate-move and calculation-difficulty scales and normalization for the human-difficulty dimension; classification labels and boundaries; and edge-case handling (forced moves, mate transitions, terminal positions and engine uncertainty). The mathematical combination of the two dimensions and linear normalization of objective Expected-Points loss are owner-confirmed in Section 5.6. Expected-Points calibration and the first-ranked-best-move policy are owner-confirmed in Section 5.5. No unapproved prototype thresholds are promoted to decisions.
 
 
 ### 5.5 Owner-confirmed calibration and best-move selection (2026-12-31)
@@ -296,4 +296,17 @@ The project owner confirmed the following additional decisions:
 - **Human-difficulty subfactor weighting:** plausible-candidate complexity and required calculation depth/precision each contribute 50% of the human-difficulty dimension.
 - **Best-move selection:** only Stockfish's first-ranked move is treated as the best move. Other moves receive an objective loss according to their Expected-Points difference from that first-ranked move; they are not automatically treated as equivalent best moves merely because their evaluations are close.
 
-These decisions do not define the exact provisional Expected-Points function, calibration sample-size requirement, search configuration, mathematical combination of objective loss and human difficulty, or classification thresholds. Those remain open.
+These decisions do not define the exact provisional Expected-Points function, calibration sample-size requirement, search configuration, human-difficulty scales/normalization, or classification thresholds. Those remain open. The combination formula and objective-loss normalization are confirmed in Section 5.6.
+
+
+### 5.6 Owner-confirmed score combination and candidate plausibility (2026-12-31)
+
+The project owner confirmed the following additional decisions:
+
+- **Combined score:** normalize objective evaluation loss and human move-finding difficulty to a 0–100 scale, then take their arithmetic mean with equal 50/50 weighting: combined score = 0.5 × objective score + 0.5 × human-difficulty score.
+- **Objective-loss normalization:** use a linear conversion of Expected-Points loss to 0–100. A difference of 0.10 Expected Points maps to 10 points; 0.50 maps to 50 points; 1.00 maps to 100 points. Formula: objective score = 100 × (Expected Points of Stockfish's first-ranked move − Expected Points of the played move). This assumes the Expected-Points difference lies in the 0–1 range.
+- **Plausible candidate moves:** identify candidates using both Stockfish's assessment and humanly recognizable ideas, motifs, or plans. Neither engine evaluation alone nor human plausibility alone is sufficient.
+
+Still open: exact operational scales and normalization for human move-finding difficulty; objective criteria for candidate plausibility; exact provisional Expected-Points conversion and calibration sample size; Method B search budget; classification labels/boundaries; and edge cases including forced moves, mate transitions, terminal positions, and engine uncertainty.
+
+These are owner-confirmed concept decisions, not a validated or production-ready scoring implementation. No application tests were run for this documentation update.
