@@ -377,3 +377,46 @@ The project owner confirmed the following additional rules for scoring critical 
 - **Severity scale:** maintain an internal continuous 0–100 severity score and present it to users through four descriptive levels: Low, Medium, High, and Critical.
 
 Still open: the exact severity subscales and normalization; how material and broader positional consequences are combined; how immediacy is quantified; the numeric boundaries between the four display levels; and empirical validation. These are concept-level decisions, not a validated tactical scoring algorithm. No application tests were run for this documentation-only update.
+
+
+### 5.13 Owner-confirmed naming direction for move classifications (2026-12-31)
+
+The project owner confirmed the following naming constraints for Chesslytics move classifications:
+
+- Use six distinct Chesslytics classifications with original names; do not simply rename or reproduce another chess platform's taxonomy.
+- Names must be in English.
+- Naming style is modern and distinctive, with subtle chess-related identity.
+- Use a hybrid of creativity and intuitive meaning: names should be memorable while giving users a reasonable first impression of move quality. Short descriptions/tooltips may explain precise meanings.
+- Develop an independent Chesslytics taxonomy and visual language. Do not copy Chess.com's category set, distinctive visual identity, color/icon mapping, or category presentation.
+
+The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The six names are now owner-confirmed; final category mapping/order, exact definitions, thresholds, colors, symbols, and visual treatment remain open. This is a naming direction, not a final taxonomy or implementation contract.
+
+
+
+### 5.14 Owner-confirmed initial classification names and Book Move rule (2026-12-31)
+
+The project owner confirmed the following naming and product decisions:
+
+- **Six-classification naming:** all six names are accepted: **Foresight**, **Masterful**, **Precise**, **Solid**, **Dubious**, and **Disastrous**. The previously suggested name **Costly** is explicitly rejected.
+- **Naming status:** the five names are accepted preferences, but their final category mapping, ordering, exact definitions, and scoring boundaries are not yet approved. The independent Chesslytics naming and visual-design constraints in Section 5.13 remain in force.
+- **Book Move:** this is an additional marker and does not replace or count as one of the six move-quality classifications.
+- **Database requirement:** mark a move as Book Move only when the configured opening database contains the played move as a continuation from the exact position reached by the concrete preceding move sequence. A move appearing elsewhere in the database, or being generally known in opening theory, is insufficient without the position/sequence match.
+
+Still open: the category-to-name mapping and ordering; exact category definitions and thresholds; colors, symbols, and visual treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
+
+
+### 5.15 Owner-confirmed sixth classification: Disastrous (2026-12-31)
+
+The project owner selected **Disastrous** as the sixth move-classification name. The six-name set is now complete at the naming level: **Foresight**, **Masterful**, **Precise**, **Solid**, **Dubious**, and **Disastrous**. The previously rejected name **Costly** remains rejected.
+
+The owner confirmed that Disastrous may cover both:
+- An exceptionally severe objective move error.
+- A move that substantially destroys a previously winning position.
+
+For the second case, the classification may apply when the move significantly reduces the player's winning advantage even if the player remains better, and it may also apply when the position becomes approximately equal. It is not limited to moves that turn a win into a loss.
+
+The assessment should combine:
+- The loss in Expected Points (EP).
+- The change in win probability, using a rating-conditioned perspective that accounts for the player's Elo strength.
+
+The exact quantitative definition of "significantly reduces", the calibration model, and the threshold for Disastrous remain open. This is a confirmed product concept, not a validated scoring rule or implementation contract. No application tests were run for this documentation-only update.
