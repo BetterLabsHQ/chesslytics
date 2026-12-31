@@ -40,7 +40,7 @@ Do not award Book Move merely because the move is generally known in opening the
 - Exact meaning and criteria for each of the six classifications.
 - Category-to-name mapping and ordering.
 - Score boundaries and thresholds.
-- Final symbols and production UI treatment; the preliminary color direction is recorded below.
+- Exact icon construction and production UI treatment; the owner-confirmed icon motifs are recorded below. The preliminary color direction is recorded below.
 - Opening database/provider, coverage, update policy, and technical matching details.
 
 ## Guardrail
@@ -83,3 +83,37 @@ These values are a preliminary design direction for review, not a production UI 
 The owner requested a tonal progression from Precise through Solid that transitions naturally into the apricot used for Dubious. The green-to-apricot stops are a preliminary visual proposal and may be refined after viewing them in the actual interface. The generated preview is illustrative only; it does not settle exact rendering, contrast, accessibility, theme behavior, gradients, or implementation details.
 
 Still open: final category-to-score mapping and boundaries; accessibility/contrast validation; exact UI rendering and theme behavior; and whether intermediate gradient stops or additional shades are needed.
+
+
+## Owner-confirmed icon design system (2026-12-31)
+
+### Design direction
+
+- Use a hybrid icon system: one consistent Chesslytics visual foundation with distinct motif shapes for each classification.
+- Use minimalist geometry with subtle chess-related details.
+- Keep the personality balanced, modern, and premium; avoid playful or aggressively styled icons.
+- Use clear outlines with selectively filled elements for emphasis.
+
+### Accepted icon motifs
+
+| Classification / marker | Icon motif | Role |
+| --- | --- | --- |
+| Foresight | An eye with a subtle chess reference | Move-quality classification |
+| Masterful | A crown | Move-quality classification |
+| Precise | A target / bullseye | Move-quality classification |
+| Solid | A shield | Move-quality classification |
+| Dubious | A question mark | Move-quality classification |
+| Disastrous | A broken chess piece | Move-quality classification |
+| Book Move | An open book | Separate opening-theory marker, not a seventh quality classification |
+
+The motifs are owner-approved concepts, not finished icon artwork. Exact geometry, chess details, stroke widths, proportions, and filled-versus-outline balance remain open.
+
+Use the preliminary owner-confirmed palette above for previews, while treating color and icon presentation as a design draft rather than a production implementation contract.
+
+### Still open
+
+- Exact construction and distinctive details for each icon.
+- Dimensions, stroke widths, corner treatment, and optical alignment.
+- White Book Move marker contrast on light and dark surfaces.
+- Accessibility and contrast validation, including recognition without color.
+- Final component treatment in the actual interface.
