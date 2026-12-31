@@ -1,6 +1,6 @@
 # Chesslytics Move Classification — Naming Brief
 
-Status: Partially owner-confirmed; sixth category name and full classification taxonomy remain open.
+Status: Six names owner-confirmed; category mapping, definitions, scoring boundaries, and visual design remain open.
 Date: 2026-12-31
 
 ## Confirmed product decisions
@@ -46,3 +46,22 @@ Do not award Book Move merely because the move is generally known in opening the
 ## Guardrail
 
 This brief records owner-confirmed naming preferences and the Book Move recognition rule. It does not approve final classification thresholds, scoring logic, or UI implementation. Keep the final names, definitions, and visual system original and internally consistent.
+
+
+## Sixth accepted name: Disastrous
+
+The owner selected **Disastrous** as the sixth name. The complete six-name set is:
+- **Foresight**
+- **Masterful**
+- **Precise**
+- **Solid**
+- **Dubious**
+- **Disastrous**
+
+The owner confirmed that Disastrous may apply both to exceptionally severe objective move errors and to moves that substantially destroy a previously winning position. In the latter case, it may apply when the winning advantage is significantly reduced even if the player remains better, and also when the position becomes approximately equal. It is not restricted to a win-to-loss reversal.
+
+Assess this concept using a combination of:
+- Expected-Points (EP) loss.
+- Change in win probability, conditioned on the player's Elo strength.
+
+The exact quantitative threshold, operational calibration, and category mapping remain open. This is not yet a validated scoring rule or implementation contract.
