@@ -16,19 +16,20 @@ Exact calculation methods, scoring rules, normalization, and aggregation across 
 
 ## Additional requested profile statistic: average material loss
 
-The owner requested a profile statistic showing how many material points a player loses on average. This is a confirmed feature request, but the precise definition and calculation are not yet decided.
+The owner requested a profile statistic showing how many material points a player loses on average. The following calculation decisions are now confirmed:
 
-The specification must clarify at least:
-- whether the denominator is games, own moves, or another unit;
-- how to distinguish material losses attributable to the player's decisions from ordinary exchanges;
-- how to treat material later regained through recaptures or other sequences;
-- whether the statistic measures gross material lost, net material balance change, or engine-attributed avoidable material loss.
+- **Denominator:** calculate average material loss per **100 own moves**.
+- **Direct recaptures:** material regained as part of the same immediate exchange/sequence is included when calculating that sequence's net material loss. The temporal upper bound is **two of the player's own half-moves**. Stockfish must additionally assess whether the recapture is causally connected to the original material loss.
+- **Unrelated later blunders:** a later, independent opponent blunder must not retroactively offset an earlier material loss.
+- **Owner clarification of material values:** a rook is worth 5 material points and a knight 3; exchanging a rook for a knight therefore represents a net material loss of **2 points**, not 5. The statistic must account for the difference in material values, not simply count the full value of the lost piece.
 
-Do not treat any of these candidate interpretations as an owner decision until explicitly confirmed.
+The exact event-attribution algorithm and complete piece-value table remain open. The immediate-recapture rule must distinguish a connected exchange sequence from an unrelated later material gain.
 
-## Next open question
+## Remaining open questions
 
-How should average material loss be defined and calculated: per game, per own move, or another denominator, and how should ordinary exchanges and later recaptures be treated?
+- Exact event-attribution algorithm for deciding whether a recapture is causally connected to the original material loss.
+- Complete piece-value table and treatment of special cases such as promotions or exchange sequences with multiple captures.
+- Exact calculation, scoring, normalization, and aggregation methods for all five playing-style radar dimensions.
 
 ## Related documentation
 
