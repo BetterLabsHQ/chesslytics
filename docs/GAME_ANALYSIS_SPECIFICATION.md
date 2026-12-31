@@ -389,7 +389,7 @@ The project owner confirmed the following naming constraints for Chesslytics mov
 - Use a hybrid of creativity and intuitive meaning: names should be memorable while giving users a reasonable first impression of move quality. Short descriptions/tooltips may explain precise meanings.
 - Develop an independent Chesslytics taxonomy and visual language. Do not copy Chess.com's category set, distinctive visual identity, color/icon mapping, or category presentation.
 
-The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The sixth name, final category mapping/order, exact definitions, thresholds, colors, symbols, and visual treatment remain open. This is a naming direction, not a final taxonomy or implementation contract.
+The currently accepted five names and the additional Book Move marker are recorded in Section 5.14 and the companion naming brief. The six names are now owner-confirmed; final category mapping/order, exact definitions, thresholds, colors, symbols, and visual treatment remain open. This is a naming direction, not a final taxonomy or implementation contract.
 
 
 
@@ -397,12 +397,12 @@ The currently accepted five names and the additional Book Move marker are record
 
 The project owner confirmed the following naming and product decisions:
 
-- **Six-classification naming:** five names are accepted: **Foresight**, **Masterful**, **Precise**, **Solid**, and **Dubious**. The previously suggested name **Costly** is explicitly rejected. The sixth name remains open.
+- **Six-classification naming:** all six names are accepted: **Foresight**, **Masterful**, **Precise**, **Solid**, **Dubious**, and **Disastrous**. The previously suggested name **Costly** is explicitly rejected.
 - **Naming status:** the five names are accepted preferences, but their final category mapping, ordering, exact definitions, and scoring boundaries are not yet approved. The independent Chesslytics naming and visual-design constraints in Section 5.13 remain in force.
 - **Book Move:** this is an additional marker and does not replace or count as one of the six move-quality classifications.
 - **Database requirement:** mark a move as Book Move only when the configured opening database contains the played move as a continuation from the exact position reached by the concrete preceding move sequence. A move appearing elsewhere in the database, or being generally known in opening theory, is insufficient without the position/sequence match.
 
-Still open: the sixth classification name; the category-to-name mapping and ordering; exact category definitions and thresholds; colors, symbols, and visual treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
+Still open: the category-to-name mapping and ordering; exact category definitions and thresholds; colors, symbols, and visual treatment; and the opening database/provider, coverage, update policy, transposition handling, and technical matching details. This is a concept-level product decision, not a complete implementation contract. No application tests were run for this documentation-only update.
 
 
 ### 5.15 Owner-confirmed sixth classification: Disastrous (2026-12-31)
