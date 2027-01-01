@@ -19,7 +19,8 @@ Chesslytics soll eine zuverlässige, verständliche Schachanalyseplattform werde
 | Beteiligter | Verantwortung |
 |---|---|
 | ChatGPT | Projektleitung, Planung, Koordination und Qualitätskontrolle |
-| Claude | Ausschließlich Coding- und Implementierungsaufgaben |
+| Claude | Primärer Entwickler für Coding- und Implementierungsaufgaben |
+| Grok | Zusätzlicher KI-Entwicklungs- und Analyseagent; übernimmt Coding-Aufgaben bei Claude-Limit oder ausdrücklicher Zuweisung und unterstützt bei Buganalyse, technischen Lösungsansätzen, Architektur-/Produktfragen und Recherche |
 | GitHub Copilot | Reguläre technische QA, Testausführung/-auswertung, Regressionen, Fehlerreproduktion, Debugging-Unterstützung und normale Code-Reviews |
 | Perplexity | Recherche, Quellenprüfung und technische Dokumentation |
 | DeepSeek | Alleinige unabhängige Prüfinstanz für kritische Änderungen |
@@ -46,6 +47,8 @@ Jede KI muss ihre Änderungen eindeutig kennzeichnen. Für **jeden Commit** muss
 |---|---|
 | ChatGPT | `[ChatGPT]` |
 | Claude | `[Claude]` |
+| Grok | `[Grok]` |
+| Grok | `[Grok]` |
 | GitHub Copilot | `[GitHub Copilot]` |
 | Perplexity | `[Perplexity]` |
 | DeepSeek | `[DeepSeek]` |
@@ -60,6 +63,7 @@ Beispiele:
 Regeln:
 - Die Kennzeichnung steht **am Anfang** der ersten Commit-Zeile, nicht nur im Beschreibungstext.
 - Jeder Commit erhält genau eine Kennzeichnung. Bei mehreren beteiligten KIs werden getrennte Commits erstellt, damit die Urheberschaft nachvollziehbar bleibt.
+- Grok verwendet ausschließlich den Marker `[Grok]`, wenn Grok die Änderung tatsächlich vorgenommen hat.
 - Die KI, die die Änderung tatsächlich vorgenommen hat, kennzeichnet den Commit. Nicht die Person, die den Auftrag erteilt oder den Commit lediglich hochgeladen hat.
 - Pull Requests mit mehreren Commits müssen in jedem Commit die passende Kennzeichnung enthalten.
 - Fehlt die Kennzeichnung oder ist sie unbekannt, muss der Watcher den Urheber als **UNVERIFIED** melden. Er darf den Agenten nicht anhand des GitHub-Kontos erraten.
