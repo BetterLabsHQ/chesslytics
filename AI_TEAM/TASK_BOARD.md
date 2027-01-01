@@ -16,7 +16,8 @@
 
 **Aktueller Arbeitsmodus — Owner-Entscheidung vom 2027-01-01:**
 
-- Claude wird ausschließlich für Coding- und Implementierungsaufgaben eingeplant: neue Funktionen, Refactoring, Codeänderungen und Behebung bestätigter Bugs. Nicht-Coding-Aufgaben wie unabhängige QA, Review oder reine Recherche werden nicht Claude zugewiesen.
+- Claude wird primär für Coding- und Implementierungsaufgaben eingeplant: neue Funktionen, Refactoring, Codeänderungen und Behebung bestätigter Bugs. Nicht-Coding-Aufgaben wie unabhängige QA, Review oder reine Recherche werden nicht Claude zugewiesen.
+- Grok ist als vollständiger AIvenger mit fester Rolle aufgenommen: ergänzende Entwicklung und technische Analyse; übernimmt Coding-Aufgaben insbesondere dann, wenn Claude sein Wochenlimit erreicht, oder wenn der Projektverantwortliche Grok ausdrücklich zuweist. Grok ersetzt weder Copilot bei regulärer QA noch DeepSeek bei kritischen Reviews.
 - GitHub Copilot übernimmt reguläre unabhängige technische QA: Tests ausführen/auswerten, Regressionen prüfen, Fehler reproduzieren und normale Code-/PR-Reviews. Copilot kann beim Schreiben von Tests unterstützen; die Testimplementierung bleibt eine Coding-Aufgabe.
 - DeepSeek ist alleinige unabhängige Prüfinstanz für kritische Änderungen. Bei kritischen Änderungen erfolgt kein paralleles kritisches Review durch Copilot.
 - ChatGPT verantwortet Anforderungsabgleich, manuelle/produktbezogene QA, Koordination und Dokumentation.
@@ -57,7 +58,7 @@ Der bestehende DeepSeek-Auftrag für CH-014 liegt unter [`AI_TEAM/PROMPTS/CH-014
 1. Jede Aufgabe hat genau eine verantwortliche Person oder KI.
 2. Vor Arbeitsbeginn muss der aktuelle Stand des Repositorys geprüft werden.
 3. Größere Codeänderungen sollen über einen eigenen Branch und einen Pull Request erfolgen.
-4. Claude wird ausschließlich für Coding- und Implementierungsaufgaben eingesetzt. Copilot unterstützt bei regulären Tests, Debugging, Fehlerreproduktion und normalen Code-/PR-Reviews.
+4. Claude ist primärer Coding-Agent; Grok ist ergänzender Coding- und Analyseagent und kann bei Claude-Limit Coding-Aufgaben übernehmen. Copilot unterstützt bei regulären Tests, Debugging, Fehlerreproduktion und normalen Code-/PR-Reviews.
 5. DeepSeek ist alleinige unabhängige Prüfinstanz für kritische Änderungen; Copilot führt für dieselbe kritische Änderung kein paralleles kritisches Review durch.
 6. Perplexity recherchiert technische Fakten anhand möglichst offizieller und aktueller Quellen.
 7. ChatGPT koordiniert Anforderungen, Abhängigkeiten, Prioritäten und Qualitätskontrolle.
