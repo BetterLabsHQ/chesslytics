@@ -25,6 +25,7 @@
 | Claude | Lead Developer / Implementer | Ausschließlich Coding- und Implementierungsaufgaben: Hauptimplementierung, Refactoring, Codeänderungen und Behebung bestätigter Bugs | Keine unabhängige QA-, Review-, reine Recherche- oder sonstige Nicht-Coding-Aufgaben einplanen; bestehende Entscheidungen beachten und Änderungen über Branch/PR liefern |
 | GitHub Copilot | Reguläre technische QA und Code Assistant | Tests schreiben/unterstützen, reguläre Tests ausführen und auswerten, Regressionen prüfen, Fehler reproduzieren, Debugging unterstützen sowie normale Code-/PR-Reviews | Bei kritischen Änderungen nicht als zusätzliche kritische Prüfinstanz einsetzen; native Copilot-Funktionen separat vom deaktivierten Mention-Router verwenden |
 | DeepSeek | Alleinige unabhängige Prüfinstanz für kritische Änderungen | Kritische Architektur-, Analyse-, Datenmodell-, Sicherheits- und Engine-Änderungen unabhängig prüfen | Bei kritischen Änderungen alleiniger Reviewer; keine parallele kritische Zweitprüfung durch Copilot. Review ist keine Umsetzung; Befunde müssen konkret und reproduzierbar sein |
+| Grok | Zusätzlicher KI-Entwicklungs- und Analyseagent | Übernimmt bei Bedarf Coding-Aufgaben, insbesondere wenn Claude sein Wochenlimit erreicht; analysiert Bugs, prüft technische Lösungsansätze, unterstützt bei Architektur- und Produktfragen sowie Recherche und Zweitanalysen | Genau ein verantwortlicher Agent pro Aufgabe; keine parallele Bearbeitung derselben Dateien; keine kritische unabhängige Freigabe anstelle von DeepSeek; reguläre QA-Verantwortung bleibt bei Copilot | 
 | Perplexity | Recherche-Agent | Offizielle API-Dokumentation, Nutzungsbedingungen, technische Vergleiche und Quellenprüfung | Aussagen mit Quellen und Abrufdatum dokumentieren |
 | Figma | UI/UX-Arbeitsumgebung | Screens, Prototypen und Designsystem | Designentscheidungen ändern keine technischen Produktvorgaben |
 | Vercel | Hosting-/Deployment-Plattform | Vorschau-Deployments und Hosting, sofern freigegeben | Kein KI-Coding-Agent; Hosting- und Nutzungsgrenzen beachten |
@@ -36,7 +37,7 @@
 1. **Aufgabe definieren:** ChatGPT oder der Projektverantwortliche beschreibt Ziel, Umfang, Akzeptanzkriterien und betroffene Komponenten.
 2. **Verantwortlichen bestimmen:** Genau ein Agent erhält die Implementierungsverantwortung.
 3. **Recherche bei Bedarf:** Perplexity prüft aktuelle offizielle Dokumentation; Ergebnisse und Quellen werden festgehalten.
-4. **Implementierung:** Claude übernimmt die Hauptentwicklung. GitHub Copilot unterstützt bei Bedarf beim Programmieren, Debugging und bei Tests.
+4. **Implementierung:** Claude übernimmt primär Coding-Aufgaben. Grok ist der fest zugewiesene Backup- und Ergänzungsentwickler und kann Coding-Aufgaben übernehmen, wenn Claude sein Wochenlimit erreicht oder wenn der Projektverantwortliche Grok ausdrücklich zuweist. GitHub Copilot unterstützt bei Bedarf beim Programmieren, Debugging und bei Tests.
 5. **Implementierung und Selbstprüfung:** Claude implementiert Coding-Aufgaben und dokumentiert die von ihm tatsächlich ausgeführten Tests. Copilot übernimmt zusätzlich unabhängige reguläre Testausführung und Auswertung.
 6. **Pull Request:** Änderungen werden in einem separaten Branch bereitgestellt. Der PR nennt geänderte Dateien, Tests, Risiken und offene Punkte.
 7. **Unabhängiges Review:** Copilot prüft reguläre Änderungen. Bei kritischen Änderungen prüft ausschließlich DeepSeek; Copilot übernimmt dort kein paralleles kritisches Review.
@@ -52,6 +53,7 @@
 - Jeder Commit erhält die in `TEAM_RULES.md` definierte Agenten-Kennzeichnung.
 - Secrets, API-Schlüssel und private Nutzerdaten dürfen nicht in Prompts, Logs oder Repository-Dateien gelangen.
 - Agenten dürfen keine kostenpflichtigen API-Aufrufe, Abonnements oder Hosting-Upgrades ohne ausdrückliche Zustimmung des Projektverantwortlichen auslösen.
+- Grok ist als vollwertiger AIvenger fest im Team vorgesehen. Die Aufnahme genehmigt keine kostenpflichtige Nutzung; Tarif, wöchentliche Limits, Datenschutz und mögliche Zusatzkosten müssen vor Nutzung geprüft werden.
 - Unbekannte Skripte und generierte Änderungen vor Ausführung bzw. Merge prüfen.
 
 ## 5. Kosten- und Free-Tier-Regeln
@@ -67,7 +69,8 @@
 ## 6. Einführung in Phasen
 
 ### Phase 1 – Bestehenden Ablauf stabilisieren
-- Claude bleibt Lead Developer.
+- Claude bleibt primärer Lead Developer.
+- Grok ergänzt das Team als fest zugewiesener Backup- und Analyseagent und kann bei Claude-Limit Coding-Aufgaben übernehmen.
 - Copilot übernimmt reguläre QA, Testausführung/-auswertung, Regressionen, Fehlerreproduktion und normale PR-Reviews.
 - ChatGPT koordiniert Anforderungen, manuelle QA und Dokumentation.
 - Perplexity recherchiert bei Bedarf offizielle Schnittstellen.
@@ -108,4 +111,4 @@ Eine Aufgabe ist erst abgeschlossen, wenn:
 
 ---
 
-**Leitlinie:** Claude entwickelt primär, Copilot und DeepSeek prüfen, ChatGPT koordiniert, Perplexity recherchiert. GitHub Actions automatisiert Prüfungen; Stockfish analysiert Schachstellungen.
+**Leitlinie:** Claude entwickelt primär, Grok ergänzt Entwicklung und technische Analyse und übernimmt bei Bedarf Coding-Aufgaben, Copilot prüft reguläre Änderungen, DeepSeek prüft kritische Änderungen allein, ChatGPT koordiniert und Perplexity recherchiert. GitHub Actions automatisiert Prüfungen; Stockfish analysiert Schachstellungen.
